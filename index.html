@@ -4,59 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ikai (इकाई) — Bharat's AI WhatsApp Counter for Distributors</title>
-  <meta name="description" content="Keep your existing billing software. Turn your WhatsApp number into a 24x7 AI counter for Indian pharma &amp; wholesale distributors." />
+  <meta name="description" content="Built to help Indian distributors win — not replace them. Save time, speed up collections, simplify delivery, and automate GST/DL compliance on WhatsApp." />
   <link rel="canonical" href="https://getikai.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://getikai.com/" />
   <meta property="og:title" content="ikai (इकाई) — Bharat's AI WhatsApp Counter for Distributors" />
-  <meta property="og:description" content="Keep your existing billing software. Automate ledgers, bills, collections &amp; orders on WhatsApp." />
+  <meta property="og:description" content="Built to help Indian distributors win — not replace them. Faster service, collections, delivery &amp; compliance on your own WhatsApp." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --white: #ffffff;
       --paper-50: #f7f6f2;
       --paper-100: #efeee9;
-      --paper-200: #e4e3dc;
       --ink-950: #18161f;
       --ink-700: #2a2933;
       --ink-500: #52505e;
       --ink-400: #767485;
       --line: #e4e3dc;
-      --bharat: #c2410c;       /* Rich Indian terracotta-saffron */
-      --crimson: #e11d48;      /* Udaan-inspired vermilion */
-      --saffron: #f97316;
-      --bharat-soft: #fff5f0;
+      --bharat: #1d4ed8;
+      --crimson: #1d4ed8;
+      --saffron: #2563eb;
       --emerald: #0a7c42;
       --emerald-soft: #eaf7f0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      color: var(--ink-950);
-      background: var(--white);
-      line-height: 1.55;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-950); background: var(--white);
+      line-height: 1.58; overflow-x: hidden; -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-
-    /* Scroll reveal */
-    .reveal {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity .75s cubic-bezier(.16,1,.3,1), transform .75s cubic-bezier(.16,1,.3,1);
-    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .75s cubic-bezier(.16,1,.3,1), transform .75s cubic-bezier(.16,1,.3,1); }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Header */
-    header {
-      position: sticky; top: 0; z-index: 60;
-      background: rgba(255,255,255,0.86); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    header { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
     .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink-950); }
     .logo-svg { width: 36px; height: 36px; flex-shrink: 0; }
     .logo-word { display: flex; flex-direction: column; line-height: 1; }
@@ -64,124 +49,49 @@
     .logo-en span { color: var(--crimson); }
     .logo-hi { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 10.5px; font-weight: 700; color: var(--bharat); margin-top: 2px; }
 
-    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 13.5px; font-weight: 500; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 13.5px; font-weight: 500; }
     .nav-links a { color: var(--ink-500); text-decoration: none; transition: color .18s; }
     .nav-links a:hover { color: var(--ink-950); }
     .nav-right { display: flex; align-items: center; gap: 10px; }
 
-    .lang-toggle {
-      display: inline-flex; border: 1px solid var(--line); border-radius: 999px;
-      background: var(--paper-50); padding: 2px; font-size: 11.5px;
-    }
-    .lang-toggle button {
-      border: 0; background: transparent; padding: 5px 11px; border-radius: 999px;
-      cursor: pointer; color: var(--ink-500); font-weight: 600; transition: all .2s;
-    }
+    .lang-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-50); padding: 2px; font-size: 11.5px; }
+    .lang-toggle button { border: 0; background: transparent; padding: 5px 10px; border-radius: 999px; cursor: pointer; color: var(--ink-500); font-weight: 600; transition: all .2s; }
     .lang-toggle button.active { background: var(--white); color: var(--ink-950); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
 
-    /* Mozie-inspired Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border-radius: 999px; font-weight: 600; text-decoration: none; cursor: pointer;
-      transition: transform .2s cubic-bezier(.16,1,.3,1), box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      transition: transform .2s cubic-bezier(.16,1,.3,1), box-shadow .2s ease, background .2s ease;
       border: 1px solid transparent; font-size: 14px; padding: 12px 22px;
     }
     .btn:hover { transform: translateY(-1.5px); }
-    .btn:active { transform: scale(0.98); }
     .btn .arrow { display: inline-block; transition: transform .2s ease; }
     .btn:hover .arrow { transform: translateX(4px); }
-    .btn-primary {
-      background: var(--ink-950); color: var(--white);
-      box-shadow: 0 10px 24px -8px rgba(24,22,31,0.45);
-    }
-    .btn-primary:hover { background: #2a2636; }
-    .btn-bharat {
-      background: linear-gradient(135deg, var(--crimson), var(--saffron)); color: var(--white);
-      box-shadow: 0 10px 24px -8px rgba(225,29,72,0.45);
-    }
+    .btn-primary { background: var(--ink-950); color: var(--white); box-shadow: 0 10px 24px -8px rgba(24,22,31,0.45); }
+    .btn-bharat { background: linear-gradient(135deg, var(--crimson), var(--saffron)); color: var(--white); box-shadow: 0 10px 24px -8px rgba(225,29,72,0.45); }
     .btn-ghost { background: var(--white); color: var(--ink-950); border-color: var(--line); }
-    .btn-ghost:hover { background: var(--paper-50); border-color: #d1cfc6; }
-    .btn-sm { padding: 8px 16px; font-size: 13px; }
+    .btn-ghost:hover { background: var(--paper-50); }
+    .btn-sm { padding: 8px 15px; font-size: 13px; }
 
-    /* Hero with Chronicle-style breathing vertical hairlines (from Mozie HeroCinematic) */
-    .hero {
-      position: relative; background: var(--white);
-      padding: 68px 0 80px; overflow: hidden;
-    }
-    .hero-backlines {
-      position: absolute; inset: 0; pointer-events: none; z-index: 0;
-      mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-    }
-    .hero-backline {
-      position: absolute; top: 0; bottom: 0; width: 1px;
-      background: rgba(24, 22, 31, 0.055);
-      animation: breathe var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
-    }
+    .hero { position: relative; background: var(--white); padding: 68px 0 80px; overflow: hidden; }
+    .hero-backlines { position: absolute; inset: 0; pointer-events: none; z-index: 0; mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%); }
+    .hero-backline { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(24, 22, 31, 0.055); animation: breathe var(--dur, 8s) ease-in-out var(--delay, 0s) infinite; }
     @keyframes breathe { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(225,29,72,0.55); } 70% { box-shadow: 0 0 0 9px rgba(225,29,72,0); } 100% { box-shadow: 0 0 0 0 rgba(225,29,72,0); } }
 
-    .hero-grid {
-      position: relative; z-index: 2;
-      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center;
-    }
-    .eyebrow-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 600; color: var(--bharat);
-      background: var(--bharat-soft); border: 1px solid #fed7aa;
-      padding: 5px 13px; border-radius: 999px; margin-bottom: 22px;
-    }
-    .dot-live {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--crimson);
-      box-shadow: 0 0 0 0 rgba(225,29,72,0.55); animation: ping 2.2s infinite;
-    }
-    @keyframes ping {
-      0% { box-shadow: 0 0 0 0 rgba(225,29,72,0.55); }
-      70% { box-shadow: 0 0 0 9px rgba(225,29,72,0); }
-      100% { box-shadow: 0 0 0 0 rgba(225,29,72,0); }
-    }
-    h1 {
-      font-size: clamp(34px, 4.1vw, 52px);
-      line-height: 1.09; font-weight: 500; letter-spacing: -0.035em;
-      color: var(--ink-950); margin-bottom: 20px;
-    }
-    h1 em {
-      font-style: normal; font-weight: 600;
-      background: linear-gradient(135deg, var(--crimson), var(--saffron));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero-sub {
-      font-size: 16.5px; line-height: 1.62; color: var(--ink-500);
-      max-width: 500px; margin-bottom: 30px;
-    }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
-    .hero-meta {
-      display: flex; flex-wrap: wrap; gap: 20px; padding-top: 20px;
-      border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-500); font-weight: 500;
-    }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+    h1 { font-size: clamp(32px, 4vw, 50px); line-height: 1.12; font-weight: 500; letter-spacing: -0.03em; color: var(--ink-950); margin-bottom: 18px; }
+    h1 em { font-style: normal; font-weight: 600; background: linear-gradient(135deg, var(--crimson), var(--saffron)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { font-size: 16px; line-height: 1.65; color: var(--ink-500); max-width: 520px; margin-bottom: 28px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-500); font-weight: 500; }
     .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
     .hero-meta i { color: var(--emerald); font-style: normal; font-weight: 700; }
 
-    /* Hero Layered Product Tableau (Real Indian Shop + Animated Floating Execution Receipt) */
     .tableau { position: relative; padding: 14px 0 28px; }
-    .shop-frame {
-      position: relative; border-radius: 22px; overflow: hidden;
-      border: 1px solid var(--line);
-      box-shadow: 0 30px 65px -20px rgba(24,22,31,0.22);
-      background: var(--paper-50); aspect-ratio: 16 / 10;
-    }
-    .shop-frame img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform .8s cubic-bezier(.16,1,.3,1);
-    }
+    .shop-frame { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 65px -20px rgba(24,22,31,0.22); background: var(--paper-50); aspect-ratio: 16 / 10; }
+    .shop-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.16,1,.3,1); }
     .tableau:hover .shop-frame img { transform: scale(1.03); }
-    .shop-caption {
-      position: absolute; top: 14px; left: 14px;
-      background: rgba(24,22,31,0.72); backdrop-filter: blur(8px);
-      color: #fff; font-size: 11px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.16);
-    }
-
-    /* Animated Live Execution Receipt Card layered over Shop Photo */
     .receipt-card {
       position: absolute; bottom: -10px; left: -24px; right: 48px;
       background: rgba(255,255,255,0.95); backdrop-filter: blur(14px);
@@ -192,111 +102,57 @@
     }
     @keyframes floatGentle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
     .receipt-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .receipt-icon {
-      width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
-      background: var(--emerald-soft); color: var(--emerald);
-      display: grid; place-items: center; font-weight: 700; font-size: 16px;
-    }
+    .receipt-icon { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; background: var(--emerald-soft); color: var(--emerald); display: grid; place-items: center; font-weight: 700; font-size: 16px; }
     .receipt-title { font-size: 13px; font-weight: 600; color: var(--ink-950); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .receipt-sub { font-size: 11.5px; color: var(--ink-500); margin-top: 1px; }
-    .receipt-pill {
-      font-size: 11px; font-weight: 700; color: var(--emerald);
-      background: var(--emerald-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap;
-    }
+    .receipt-pill { font-size: 11px; font-weight: 700; color: var(--emerald); background: var(--emerald-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 
-    /* City Marquee Ticker */
-    .marquee-wrap {
-      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-      background: var(--white); padding: 16px 0; overflow: hidden;
-    }
-    .marquee-track {
-      display: flex; gap: 40px; width: max-content;
-      animation: scrollMarquee 28s linear infinite;
-      font-size: 12.5px; font-weight: 600; color: var(--ink-400); letter-spacing: 0.04em; text-transform: uppercase;
-    }
+    .marquee-wrap { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--white); padding: 16px 0; overflow: hidden; }
+    .marquee-track { display: flex; gap: 40px; width: max-content; animation: scrollMarquee 28s linear infinite; font-size: 12.5px; font-weight: 600; color: var(--ink-400); letter-spacing: 0.04em; text-transform: uppercase; }
     .marquee-track span { display: inline-flex; align-items: center; gap: 14px; }
     .marquee-track span::after { content: "·"; color: var(--saffron); font-size: 18px; }
     @keyframes scrollMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    /* Sections alternating White & Warm Paper (#F7F6F2) */
-    section { padding: 88px 0; }
+    section { padding: 84px 0; }
     section.paper { background: var(--paper-50); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .sec-head { max-width: 660px; margin-bottom: 48px; }
+    .sec-head { max-width: 680px; margin-bottom: 44px; }
     .sec-head.center { text-align: center; margin-left: auto; margin-right: auto; }
-    .kicker {
-      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
-      color: var(--bharat); margin-bottom: 10px;
-    }
-    .sec-head h2 {
-      font-size: clamp(26px, 3.2vw, 38px); font-weight: 500;
-      letter-spacing: -0.03em; line-height: 1.15; color: var(--ink-950); margin-bottom: 12px;
-    }
-    .sec-head p { font-size: 15.5px; color: var(--ink-500); line-height: 1.6; }
+    .sec-head h2 { font-size: clamp(26px, 3.2vw, 38px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.18; color: var(--ink-950); margin-bottom: 12px; }
+    .sec-head p { font-size: 15.5px; color: var(--ink-500); line-height: 1.65; }
 
-    /* Built for Bharat Map Section */
-    .bharat-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: center; }
-    .map-card {
-      position: relative; background: #faf8f5; border: 1px solid var(--line);
-      border-radius: 24px; overflow: hidden; padding: 12px;
-      box-shadow: 0 24px 50px -22px rgba(24,22,31,0.14);
-    }
+    /* Built for Bharat Map + 5 Pillars */
+    .bharat-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 52px; align-items: center; }
+    .map-card { position: relative; background: #faf8f5; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; padding: 12px; box-shadow: 0 24px 50px -22px rgba(24,22,31,0.14); }
     .map-card img { width: 100%; height: auto; display: block; border-radius: 16px; }
-    .map-pulse {
-      position: absolute; width: 12px; height: 12px; border-radius: 50%;
-      background: var(--crimson); border: 2px solid #fff;
-      box-shadow: 0 0 0 0 rgba(225,29,72,0.55); animation: ping 2.4s infinite;
-    }
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 28px; }
-    .kpi-card {
-      background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px;
-      transition: transform .25s ease, border-color .25s ease;
-    }
-    .kpi-card:hover { transform: translateY(-3px); border-color: #fdba74; }
-    .kpi-val { font-size: 32px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink-950); }
-    .kpi-val span { color: var(--crimson); }
-    .kpi-lbl { font-size: 13px; color: var(--ink-500); margin-top: 4px; }
+    .map-pulse { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--crimson); border: 2px solid #fff; box-shadow: 0 0 0 0 rgba(225,29,72,0.55); animation: ping 2.4s infinite; }
 
-    /* Mozie Studio-style Role Walkthrough */
+    .pillar-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 24px; }
+    .pillar { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 18px; transition: transform .2s ease, border-color .2s ease; }
+    .pillar:hover { transform: translateY(-2px); border-color: #fdba74; }
+    .pillar h4 { font-size: 14.5px; font-weight: 600; color: var(--ink-950); margin-bottom: 5px; }
+    .pillar p { font-size: 13px; color: var(--ink-500); line-height: 1.5; }
+
+    /* Role Walkthrough */
     .role-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-    .role-tab {
-      border: 1px solid var(--line); background: var(--white); color: var(--ink-500);
-      padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
-      cursor: pointer; transition: all .2s ease;
-    }
+    .role-tab { border: 1px solid var(--line); background: var(--white); color: var(--ink-500); padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all .2s ease; }
     .role-tab:hover { border-color: #c8c5ba; color: var(--ink-950); }
     .role-tab.active { background: var(--ink-950); color: var(--white); border-color: var(--ink-950); }
 
-    .role-stage {
-      background: var(--paper-50); border: 1px solid var(--line); border-radius: 24px;
-      padding: 36px; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 44px; align-items: center;
-      animation: fadeStage .35s ease;
-    }
+    .role-stage { background: var(--paper-50); border: 1px solid var(--line); border-radius: 24px; padding: 36px; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 44px; align-items: center; animation: fadeStage .35s ease; }
     @keyframes fadeStage { from { opacity: 0.4; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .role-stage h3 { font-size: clamp(22px, 2.5vw, 30px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 18px; }
+    .role-stage h3 { font-size: clamp(22px, 2.5vw, 30px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.24; margin-bottom: 18px; }
     .diff-grid { display: grid; gap: 12px; margin-bottom: 22px; }
-    .diff-row {
-      background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
-      font-size: 14px; color: var(--ink-700);
-    }
-    .diff-row .tag {
-      display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: .08em; margin-bottom: 5px;
-    }
+    .diff-row { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 14px; color: var(--ink-700); }
+    .diff-row .tag { display: inline-block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px; }
     .diff-row.before .tag { color: #b91c1c; }
     .diff-row.after .tag { color: var(--emerald); }
     .role-bullets { list-style: none; display: grid; gap: 8px; margin-bottom: 24px; font-size: 13.5px; color: var(--ink-700); }
     .role-bullets li::before { content: "→ "; color: var(--bharat); font-weight: 700; }
 
-    .phone-frame {
-      background: var(--ink-950); border-radius: 28px; padding: 10px;
-      max-width: 280px; margin: 0 auto; box-shadow: 0 28px 55px -18px rgba(24,22,31,0.34);
-    }
-    .phone-inner {
-      border-radius: 20px; overflow: hidden; background: #0f172a; aspect-ratio: 9 / 16;
-    }
+    .phone-frame { background: var(--ink-950); border-radius: 28px; padding: 10px; max-width: 280px; margin: 0 auto; box-shadow: 0 28px 55px -18px rgba(24,22,31,0.34); }
+    .phone-inner { border-radius: 20px; overflow: hidden; background: #0f172a; aspect-ratio: 9 / 16; }
     .phone-inner video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* Anonymized WhatsApp Simulator inside Chemist Role */
     .wa-sim { background: #efeae2; height: 100%; display: flex; flex-direction: column; font-size: 11.5px; }
     .wa-sim-head { background: #075e54; color: #fff; padding: 12px; display: flex; align-items: center; gap: 9px; }
     .wa-sim-av { width: 28px; height: 28px; border-radius: 50%; background: var(--saffron); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
@@ -309,61 +165,25 @@
     .wa-btns { display: flex; gap: 5px; margin-top: 6px; }
     .wa-btn { flex: 1; text-align: center; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; border-radius: 5px; padding: 4px; font-weight: 600; font-size: 10px; }
 
-    /* 4-Card Sample Video Showcase */
     .video-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .reel-card {
-      position: relative; border-radius: 20px; overflow: hidden; cursor: pointer;
-      aspect-ratio: 9 / 15; background: var(--ink-950); color: #fff;
-      border: 1px solid var(--line);
-      transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s ease;
-    }
+    .reel-card { position: relative; border-radius: 20px; overflow: hidden; cursor: pointer; aspect-ratio: 9 / 15; background: var(--ink-950); color: #fff; border: 1px solid var(--line); transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s ease; }
     .reel-card:hover { transform: translateY(-6px); box-shadow: 0 26px 46px -14px rgba(24,22,31,0.32); }
     .reel-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92; transition: transform .5s ease; }
     .reel-card:hover video { transform: scale(1.04); }
-    .reel-overlay {
-      position: relative; z-index: 2; height: 100%;
-      background: linear-gradient(180deg, rgba(24,22,31,0.68) 0%, rgba(24,22,31,0.08) 45%, rgba(24,22,31,0.92) 100%);
-      display: flex; flex-direction: column; justify-content: space-between; padding: 15px;
-    }
-    .reel-top { display: flex; justify-content: space-between; align-items: center; }
-    .reel-tag {
-      background: rgba(24,22,31,0.72); backdrop-filter: blur(6px);
-      font-size: 10.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.18);
-    }
-    .play-circle {
-      width: 48px; height: 48px; border-radius: 50%; margin: auto;
-      background: rgba(255,255,255,0.95); color: var(--ink-950);
-      display: grid; place-items: center; font-size: 16px; padding-left: 3px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.35); transition: transform .2s ease;
-    }
+    .reel-overlay { position: relative; z-index: 2; height: 100%; background: linear-gradient(180deg, rgba(24,22,31,0.22) 0%, rgba(24,22,31,0.08) 45%, rgba(24,22,31,0.92) 100%); display: flex; flex-direction: column; justify-content: space-between; padding: 15px; }
+    .play-circle { width: 48px; height: 48px; border-radius: 50%; margin: auto; background: rgba(255,255,255,0.95); color: var(--ink-950); display: grid; place-items: center; font-size: 16px; padding-left: 3px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); transition: transform .2s ease; }
     .reel-card:hover .play-circle { transform: scale(1.1); }
     .reel-title { font-size: 14.5px; font-weight: 600; line-height: 1.28; margin-bottom: 4px; }
-    .reel-meta { font-size: 11.5px; color: rgba(255,255,255,0.8); }
+    .reel-meta { font-size: 11.5px; color: rgba(255,255,255,0.82); }
 
-    /* Modal */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(24,22,31,0.78); backdrop-filter: blur(8px);
-      z-index: 100; display: none; place-items: center; padding: 20px;
-    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(24,22,31,0.78); backdrop-filter: blur(8px); z-index: 100; display: none; place-items: center; padding: 20px; }
     .modal-bg.open { display: grid; }
-    .modal-box {
-      background: var(--white); border-radius: 24px; max-width: 740px; width: 100%;
-      padding: 26px; position: relative; box-shadow: 0 32px 64px rgba(0,0,0,0.4);
-      display: grid; grid-template-columns: 250px 1fr; gap: 26px; align-items: center;
-    }
+    .modal-box { background: var(--white); border-radius: 24px; max-width: 740px; width: 100%; padding: 26px; position: relative; box-shadow: 0 32px 64px rgba(0,0,0,0.4); display: grid; grid-template-columns: 250px 1fr; gap: 26px; align-items: center; }
     .modal-video-wrap { background: #000; border-radius: 18px; overflow: hidden; aspect-ratio: 9 / 16; }
     .modal-video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .modal-close {
-      position: absolute; top: 14px; right: 16px; border: 0; background: var(--paper-100);
-      width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-weight: 700;
-    }
+    .modal-close { position: absolute; top: 14px; right: 16px; border: 0; background: var(--paper-100); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-weight: 700; }
 
-    /* ROI Calculator */
-    .roi-card {
-      max-width: 840px; margin: 0 auto; background: var(--paper-50); border: 1px solid var(--line);
-      border-radius: 24px; padding: 34px;
-    }
+    .roi-card { max-width: 840px; margin: 0 auto; background: var(--paper-50); border: 1px solid var(--line); border-radius: 24px; padding: 34px; }
     .roi-slider { width: 100%; accent-color: var(--crimson); height: 6px; cursor: pointer; margin: 18px 0; }
     .roi-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
     .roi-stat { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-align: center; }
@@ -371,112 +191,106 @@
     .roi-stat.accent .num { color: var(--emerald); }
     .roi-stat .lbl { font-size: 12.5px; color: var(--ink-500); margin-top: 4px; }
 
-    /* Dark CTA / Pilot Box */
-    .cta-box {
-      background: var(--ink-950); color: var(--white); border-radius: 28px; padding: 48px;
-      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center;
-    }
-    .price-tag { font-size: 44px; font-weight: 600; letter-spacing: -0.03em; margin: 8px 0; }
+    .cta-box { background: var(--ink-950); color: var(--white); border-radius: 28px; padding: 48px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+    .price-tag { font-size: 44px; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 8px; }
     .price-tag small { font-size: 15px; font-weight: 400; color: #9ca3af; }
     .price-list { list-style: none; display: grid; gap: 10px; margin-top: 18px; font-size: 14px; color: #d4d3dc; }
     .price-list li::before { content: "✓ "; color: #4ade80; font-weight: 700; }
 
-    /* FAQ */
     .faq-grid { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
     details.faq { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
     details.faq summary { font-weight: 600; font-size: 15px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
     details.faq summary::after { content: "+"; font-size: 20px; color: var(--ink-400); }
     details.faq[open] summary::after { content: "−"; color: var(--crimson); }
-    details.faq p { margin-top: 10px; font-size: 14px; color: var(--ink-500); line-height: 1.6; }
+    details.faq p { margin-top: 10px; font-size: 14px; color: var(--ink-500); line-height: 1.65; }
 
     footer { padding: 40px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-500); background: var(--white); }
     .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
     .foot-legal { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ink-400); }
 
     @media (max-width: 960px) {
-      .hero-grid, .bharat-grid, .role-stage, .cta-box, .roi-stats, .modal-box { grid-template-columns: 1fr; }
+      .hero-grid, .bharat-grid, .role-stage, .cta-box, .roi-stats, .modal-box, .pillar-list { grid-template-columns: 1fr; }
       .video-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
       .receipt-card { position: relative; left: 0; right: 0; bottom: 0; margin-top: 12px; }
       .modal-video-wrap { max-width: 220px; margin: 0 auto; }
     }
-    @media (max-width: 560px) {
-      .video-grid { grid-template-columns: 1fr; }
-      .cta-box { padding: 28px; }
-      .nav-cta-text { display: none; }
-    }
+    @media (max-width: 560px) { .video-grid { grid-template-columns: 1fr; } .cta-box { padding: 28px; } .nav-cta-text { display: none; } }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
       <a href="#" class="logo" aria-label="ikai">
-        <!-- Udaan-inspired Indian Emblem SVG -->
-        <svg class="logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="ikaiGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#e11d48"/>
-              <stop offset="100%" stop-color="#f97316"/>
-            </linearGradient>
-          </defs>
-          <rect width="48" height="48" rx="13" fill="url(#ikaiGrad)"/>
-          <path d="M13 15.5H35" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M24 15.5V34.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
-          <path d="M16 26.5L24 34.5L34.5 22.5" stroke="#fef08a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="34.5" cy="15.5" r="2.5" fill="#fef08a"/>
+        <svg class="logo-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="ikaiGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+          <rect width="44" height="44" rx="12" fill="url(#ikaiGrad)"/>
+          <circle cx="22" cy="12.5" r="3.4" fill="#fb923c"/>
+          <rect x="18.6" y="19" width="6.8" height="14.5" rx="3.4" fill="#ffffff"/>
         </svg>
         <div class="logo-word">
           <span class="logo-en">ikai<span>.</span></span>
-          <span class="logo-hi">इकाई · भारत का Smart Counter</span>
+          <span class="logo-hi">इकाई</span>
         </div>
       </a>
       <nav class="nav-links">
-        <a href="#bharat">Built for Bharat</a>
-        <a href="#roles">By Role</a>
-        <a href="#demos">Product Demos</a>
-        <a href="#pricing">Pilot Offer</a>
+        <a href="#bharat" data-hi-dev="डिस्ट्रीब्यूटर्स के लिए" data-hi="Why ikai" data-en="Why ikai">Why ikai</a>
+        <a href="#roles" data-hi-dev="टीम के हर रोल के लिए" data-hi="By Role" data-en="By Role">By Role</a>
+        <a href="#demos" data-hi-dev="डेमो वीडियो" data-hi="Demos" data-en="Demos">Demos</a>
+        <a href="#pricing" data-hi-dev="पायलट ऑफर" data-hi="Pilot Offer" data-en="Pilot Offer">Pilot Offer</a>
       </nav>
       <div class="nav-right">
         <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" id="btn-hi-dev" onclick="setLang('hi-dev')">हिन्दी</button>
           <button type="button" id="btn-hi" class="active" onclick="setLang('hi')">Hinglish</button>
           <button type="button" id="btn-en" onclick="setLang('en')">English</button>
         </div>
         <a class="btn btn-primary btn-sm" href="https://wa.me/917838854327?text=Hi%2C%20please%20show%20me%20the%202-min%20ikai%20demo" target="_blank" rel="noopener">
-          <span class="nav-cta-text">Book Demo</span> <span class="arrow">→</span>
+          <span class="nav-cta-text" data-hi-dev="डेमो देखें" data-hi="Book Demo" data-en="Book Demo">Book Demo</span> <span class="arrow">→</span>
         </a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero (Mozie HeroCinematic rhythm + Real Indian Shop Tableau) -->
     <section class="hero">
       <div class="hero-backlines" id="hero-backlines" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-grid">
           <div>
-            <h1 data-hi="Apna billing software wahi rakho. Apne <em>WhatsApp</em> ko 24×7 Smart Counter banao." data-en="Keep your billing software. Turn <em>WhatsApp</em> into your 24×7 Smart Counter.">
-              Apna billing software wahi rakho. Apne <em>WhatsApp</em> ko 24×7 Smart Counter banao.
+            <h1
+              data-hi-dev="डिस्ट्रीब्यूटर को हटाने नहीं, उसे <em>जिताने</em> के लिए बना है इकाई।"
+              data-hi="Distributor ko hatane nahi, use <em>jitane</em> ke liye bana hai ikai."
+              data-en="Built to help Indian distributors <em>win</em> — not replace them.">
+              Distributor ko hatane nahi, use <em>jitane</em> ke liye bana hai ikai.
             </h1>
-            <p class="hero-sub" data-hi="Chemists khud 3 second mein verified Ledger &amp; Bill PDF le lete hain. Field MRs bina office call kiye balance check kar lete hain — zero naya app, zero software switch." data-en="Chemists pull verified Ledger &amp; GST Bill PDFs in 3 seconds, and field MRs check balances without calling the desk — zero new apps, zero software switching.">
-              Chemists khud 3 second mein verified Ledger &amp; Bill PDF le lete hain. Field MRs bina office call kiye balance check kar lete hain — zero naya app, zero software switch.
+            <p class="hero-sub"
+              data-hi-dev="क्विक-कॉमर्स और मार्केटप्लेस ऐप्स के दौर में अपने लोकल डिस्ट्रीब्यूशन को सुपरफास्ट बनाएं। अपना पुराना बिलिंग सॉफ्टवेयर वही रखें — अपने WhatsApp से समय बचाएं, कलेक्शन तेज़ करें, डिलीवरी आसान करें और GST/DL कंप्लायंस ऑटोमेट करें।"
+              data-hi="Quick-commerce aur B2B apps ke daur mein apne local distribution ko superfast banao. Apna purana billing software wahi rakho — apne WhatsApp se time bachao, collections tez karo, delivery aasan karo aur GST/DL compliance automate karo."
+              data-en="Outpace quick-commerce and B2B marketplaces with your own 24×7 WhatsApp Smart Counter. Keep your existing billing software — save staff time, speed up collections, simplify delivery, and automate GST/DL compliance.">
+              Quick-commerce aur B2B apps ke daur mein apne local distribution ko superfast banao. Apna purana billing software wahi rakho — apne WhatsApp se time bachao, collections tez karo, delivery aasan karo aur GST/DL compliance automate karo.
             </p>
             <div class="hero-ctas">
-              <a class="btn btn-bharat" href="https://wa.me/917838854327?text=Hi%2C%20please%20show%20me%20the%202-min%20ikai%20demo%20for%20my%20distribution" target="_blank" rel="noopener" data-hi="2-Min Live Demo WhatsApp Pe <span class='arrow'>→</span>" data-en="Book 2-Min WhatsApp Demo <span class='arrow'>→</span>">
+              <a class="btn btn-bharat" href="https://wa.me/917838854327?text=Hi%2C%20please%20show%20me%20the%202-min%20ikai%20demo%20for%20my%20distribution" target="_blank" rel="noopener"
+                data-hi-dev="WhatsApp पर 2-मिनट डेमो देखें <span class='arrow'>→</span>"
+                data-hi="2-Min Live Demo WhatsApp Pe <span class='arrow'>→</span>"
+                data-en="Book 2-Min WhatsApp Demo <span class='arrow'>→</span>">
                 2-Min Live Demo WhatsApp Pe <span class="arrow">→</span>
               </a>
-              <a class="btn btn-ghost" href="#roles" data-hi="Apna Role Dekhein" data-en="Explore by Role">
+              <a class="btn btn-ghost" href="#roles"
+                data-hi-dev="अपना रोल चुनें"
+                data-hi="Apna Role Dekhein"
+                data-en="Explore by Role">
                 Apna Role Dekhein
               </a>
             </div>
             <div class="hero-meta">
-              <span><i>✓</i> Zero software switch</span>
-              <span><i>✓</i> ₹0 self-service replies</span>
-              <span><i>✓</i> 100% private firm data</span>
+              <span><i>✓</i> <span data-hi-dev="पुराना सॉफ्टवेयर नहीं बदलना" data-hi="Zero software switch" data-en="Zero software switch">Zero software switch</span></span>
+              <span><i>✓</i> <span data-hi-dev="तेज़ कलेक्शन और खाता मिलान" data-hi="Faster Khata Milan &amp; collections" data-en="Faster collections">Faster Khata Milan &amp; collections</span></span>
+              <span><i>✓</i> <span data-hi-dev="100% प्राइवेट पार्टी डेटा" data-hi="100% private firm data" data-en="100% private firm data">100% private firm data</span></span>
             </div>
           </div>
 
-          <!-- Layered Indian Shop + Live Animated Execution Receipt -->
           <div class="tableau">
             <div class="shop-frame">
               <img src="https://cdn.jsdelivr.net/gh/vikasgargbear/getikai-website@ab61327/images/indian-shop-counter.jpg" alt="Indian pharma distributor using WhatsApp at wholesale medical counter" />
@@ -496,7 +310,6 @@
       </div>
     </section>
 
-    <!-- Smooth Infinite City Marquee -->
     <div class="marquee-wrap" aria-label="Built for Indian distribution hubs">
       <div class="marquee-track">
         <span>Jaipur</span><span>Kota</span><span>Jodhpur</span><span>Udaipur</span><span>Indore</span><span>Ahmedabad</span><span>Delhi NCR</span><span>Surat</span><span>Pune</span><span>Nagpur</span><span>Lucknow</span><span>Bhopal</span>
@@ -504,7 +317,7 @@
       </div>
     </div>
 
-    <!-- Built for Bharat (Warm Paper + India Distribution Network Map + Animated KPIs) -->
+    <!-- Pro-Distributor Bharat Mission + 4 Core Pillars -->
     <section id="bharat" class="paper">
       <div class="container">
         <div class="bharat-grid reveal">
@@ -517,28 +330,34 @@
             <span class="map-pulse" style="top:52%;left:64%;animation-delay:.9s;" title="Kolkata"></span>
           </div>
           <div>
-            <h2 style="font-size:clamp(26px,3.2vw,38px);font-weight:500;letter-spacing:-0.03em;line-height:1.15;margin-bottom:14px;" data-hi="India ke stockists WhatsApp par business chalate hain — naye B2B apps par nahi." data-en="Indian distributors run on WhatsApp — not another B2B app.">
-              India ke stockists WhatsApp par business chalate hain — naye B2B apps par nahi.
+            <h2 style="font-size:clamp(26px,3.2vw,38px);font-weight:500;letter-spacing:-0.025em;line-height:1.18;margin-bottom:14px;"
+              data-hi-dev="मार्केटप्लेस आपको बाईपास करना चाहते हैं। इकाई आपके ग्राहक और कमाई को मज़बूत करता है।"
+              data-hi="Marketplaces aapko bypass karna chahte hain. ikai aapke customers aur margins ko mazboot karta hai."
+              data-en="Marketplaces want to bypass the local distributor. ikai gives you the tech to win.">
+              Marketplaces aapko bypass karna chahte hain. ikai aapke customers aur margins ko mazboot karta hai.
             </h2>
-            <p style="font-size:15.5px;color:var(--ink-500);line-height:1.65;" data-hi="Tier-1 ho ya Tier-3, chemist aur MR har roz WhatsApp par order, bill aur khata maangte hain. ikai aapke existing billing setup ke saath judkar un sabhi messages ka instant, verified jawab deta hai." data-en="From Tier-1 hubs to Tier-3 towns, chemists and MRs already message you on WhatsApp for bills, orders, and ledgers. ikai turns those messages into clean, verified self-service without disrupting your counter.">
-              Tier-1 ho ya Tier-3, chemist aur MR har roz WhatsApp par order, bill aur khata maangte hain. ikai aapke existing billing setup ke saath judkar un sabhi messages ka instant, verified jawab deta hai.
+            <p style="font-size:15.5px;color:var(--ink-500);line-height:1.65;"
+              data-hi-dev="आपका रिश्ता, आपका WhatsApp नंबर और आपका डेटा — सब कुछ आपका ही रहता है। इकाई बस आपके काउंटर को क्विक-कॉमर्स जितनी तेज़ी दे देता है।"
+              data-hi="Aapka rishta, aapka WhatsApp number aur aapka data — sab kuch aapka hi rehta hai. ikai bas aapke counter ko quick-commerce jitni speed de deta hai."
+              data-en="Your relationships, your WhatsApp number, and your party data stay 100% yours. ikai simply gives your counter the speed and polish of modern tech.">
+              Aapka rishta, aapka WhatsApp number aur aapka data — sab kuch aapka hi rehta hai. ikai bas aapke counter ko quick-commerce jitni speed de deta hai.
             </p>
-            <div class="kpi-grid">
-              <div class="kpi-card">
-                <div class="kpi-val"><span class="count-up" data-target="3">3</span>s</div>
-                <div class="kpi-lbl">Average Ledger &amp; Bill PDF reply time</div>
+            <div class="pillar-list">
+              <div class="pillar">
+                <h4 data-hi-dev="1. तेज़ सर्विस, ज़्यादा ऑर्डर" data-hi="1. Superfast Service" data-en="1. Superfast Service">1. Superfast Service</h4>
+                <p data-hi-dev="केमिस्ट को 3 सेकंड में बिल PDF और खाता स्टेटमेंट — बिना किसी नए ऐप के।" data-hi="Chemists ko 3 second mein Bill PDF aur Ledger — bina naye app ke." data-en="Chemists pull Bill &amp; Ledger PDFs in 3 seconds right inside WhatsApp.">Chemists ko 3 second mein Bill PDF aur Ledger — bina naye app ke.</p>
               </div>
-              <div class="kpi-card">
-                <div class="kpi-val">₹<span class="count-up" data-target="0">0</span></div>
-                <div class="kpi-lbl">Meta fee on 24h chemist self-service</div>
+              <div class="pillar">
+                <h4 data-hi-dev="2. तेज़ कलेक्शन (खाता मिलान)" data-hi="2. Faster Collections" data-en="2. Faster Collections">2. Faster Collections</h4>
+                <p data-hi-dev="वेरिफाइड स्टेटमेंट + 1-टैप Confirm/Mismatch और पेमेंट डेट से बकाया जल्दी आता है।" data-hi="Verified statement + 1-tap Confirm/Mismatch se market ka paisa jaldi aata hai." data-en="Verified statements with 1-tap Confirm/Mismatch &amp; pay-date tracking cut payment delays.">Verified statement + 1-tap Confirm/Mismatch se market ka paisa jaldi aata hai.</p>
               </div>
-              <div class="kpi-card">
-                <div class="kpi-val"><span class="count-up" data-target="58">58</span> hrs</div>
-                <div class="kpi-lbl">Counter staff time saved every month</div>
+              <div class="pillar">
+                <h4 data-hi-dev="3. आसान डिलीवरी और MR सपोर्ट" data-hi="3. Easier Delivery &amp; MRs" data-en="3. Easier Delivery &amp; MRs">3. Easier Delivery &amp; MRs</h4>
+                <p data-hi-dev="दुकान का 1-टैप GPS लोकेशन पिन और फील्ड MR के लिए 2-सेकंड पार्टी बैलेंस बॉट।" data-hi="Shop ka 1-tap GPS pin aur field MR ke liye 2-second party balance bot." data-en="1-tap shop GPS pins for delivery teams and instant party lookup for field MRs.">Shop ka 1-tap GPS pin aur field MR ke liye 2-second party balance bot.</p>
               </div>
-              <div class="kpi-card">
-                <div class="kpi-val"><span class="count-up" data-target="100">100</span>%</div>
-                <div class="kpi-lbl">Private firm data · zero marketplace sharing</div>
+              <div class="pillar">
+                <h4 data-hi-dev="4. ऑटोमेटेड GST / DL कंप्लायंस" data-hi="4. Automated Compliance &amp; KYC" data-en="4. Automated Compliance &amp; KYC">4. Automated Compliance &amp; KYC</h4>
+                <p data-hi-dev="WhatsApp के अंदर ही फॉर्म और फोटो से हर केमिस्ट का GSTIN, ड्रग लाइसेंस और मालिक का नाम ऑटो-कलेक्ट करें।" data-hi="WhatsApp ke andar hi form aur photo se GSTIN, Drug Licence aur owner name auto-collect karein." data-en="Collect missing GSTIN, Drug Licence photos, owner names &amp; shop pins automatically inside WhatsApp.">WhatsApp ke andar hi form aur photo se GSTIN, Drug Licence aur owner name auto-collect karein.</p>
               </div>
             </div>
           </div>
@@ -546,31 +365,39 @@
       </div>
     </section>
 
-    <!-- Role-Segmented Walkthrough (Mozie Studio Style) -->
+    <!-- Role-Segmented Walkthrough -->
     <section id="roles">
       <div class="container">
         <div class="sec-head reveal">
-          <h2 data-hi="Har team member ka alag dard — ek simple WhatsApp solution" data-en="Every person on your team gets their own relief">Har team member ka alag dard — ek simple WhatsApp solution</h2>
-          <p data-hi="Role select karein aur sample product walkthrough dekhein." data-en="Select a role below to inspect the exact friction removed and watch the sample workflow.">Role select karein aur sample product walkthrough dekhein.</p>
+          <h2
+            data-hi-dev="टीम के हर व्यक्ति का काम आसान — एक ही WhatsApp नंबर पर"
+            data-hi="Har team member ka alag dard — ek simple WhatsApp solution"
+            data-en="Every person on your team gets their own relief">
+            Har team member ka alag dard — ek simple WhatsApp solution
+          </h2>
+          <p
+            data-hi-dev="नीचे रोल चुनें और देखें इकाई रोज़ के काम में क्या बदलता है।"
+            data-hi="Role select karein aur sample product walkthrough dekhein."
+            data-en="Select a role below to inspect the exact friction removed and watch the sample workflow.">
+            Role select karein aur sample product walkthrough dekhein.
+          </p>
         </div>
-
         <div class="role-tabs reveal">
-          <button type="button" class="role-tab active" onclick="selectRole('owner', this)">Distributor Owner</button>
-          <button type="button" class="role-tab" onclick="selectRole('billing', this)">Billing &amp; Accounts</button>
-          <button type="button" class="role-tab" onclick="selectRole('mr', this)">Field MR / Salesman</button>
-          <button type="button" class="role-tab" onclick="selectRole('chemist', this)">Chemist / Retailer</button>
+          <button type="button" class="role-tab active" onclick="selectRole('owner', this)" data-hi-dev="डिस्ट्रीब्यूटर मालिक" data-hi="Distributor Owner" data-en="Distributor Owner">Distributor Owner</button>
+          <button type="button" class="role-tab" onclick="selectRole('billing', this)" data-hi-dev="बिलिंग व अकाउंटेंट" data-hi="Billing &amp; Accounts" data-en="Billing &amp; Accounts">Billing &amp; Accounts</button>
+          <button type="button" class="role-tab" onclick="selectRole('mr', this)" data-hi-dev="फील्ड MR / डिलीवरी" data-hi="Field MR &amp; Delivery" data-en="Field MR &amp; Delivery">Field MR &amp; Delivery</button>
+          <button type="button" class="role-tab" onclick="selectRole('chemist', this)" data-hi-dev="केमिस्ट / रिटेलर" data-hi="Chemist / Retailer" data-en="Chemist / Retailer">Chemist / Retailer</button>
         </div>
-
         <div class="role-stage reveal" id="role-stage"></div>
       </div>
     </section>
 
-    <!-- 4 Sample Product Videos -->
+    <!-- Sample Product Videos -->
     <section id="demos" class="paper">
       <div class="container">
         <div class="sec-head center reveal">
-          <h2 data-hi="Har pain point ka 15-second demo dekhein" data-en="Watch each workflow in action">Har pain point ka 15-second demo dekhein</h2>
-          <p data-hi="Kisi bhi card par tap karein — bina koi real customer data expose kiye sample workflow dekhein." data-en="Tap any card to open the full interactive walkthrough built on fictional sample data.">Kisi bhi card par tap karein — bina koi real customer data expose kiye sample workflow dekhein.</p>
+          <h2 data-hi-dev="हर समस्या का 15-सेकंड डेमो देखें" data-hi="Har pain point ka 15-second demo dekhein" data-en="Watch each workflow in action">Har pain point ka 15-second demo dekhein</h2>
+          <p data-hi-dev="किसी भी कार्ड पर टैप करें और सैंपल डेटा पर पूरा वर्कफ़्लो देखें।" data-hi="Kisi bhi card par tap karein aur sample workflow dekhein." data-en="Tap any card to open the full interactive walkthrough built on fictional sample data.">Kisi bhi card par tap karein aur sample workflow dekhein.</p>
         </div>
         <div class="video-grid reveal" id="video-grid"></div>
       </div>
@@ -580,18 +407,18 @@
     <section id="roi">
       <div class="container">
         <div class="sec-head center reveal">
-          <h2 data-hi="Aapke counter par har mahine kitna time bachega?" data-en="How much counter time do you win back each month?">Aapke counter par har mahine kitna time bachega?</h2>
+          <h2 data-hi-dev="आपके काउंटर पर हर महीने कितना समय और पैसा बचेगा?" data-hi="Aapke counter par har mahine kitna time aur paisa bachega?" data-en="How much counter time &amp; money do you save each month?">Aapke counter par har mahine kitna time aur paisa bachega?</h2>
         </div>
         <div class="roi-card reveal">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:14.5px;color:var(--ink-700);">Daily Chemist &amp; MR calls (Bills, Ledgers, Balances):</strong>
+            <strong style="font-size:14.5px;color:var(--ink-700);" data-hi-dev="रोज़ के केमिस्ट और MR कॉल (बिल / खाता / बैलेंस):" data-hi="Daily Chemist &amp; MR calls (Bills, Ledgers, Balances):" data-en="Daily Chemist &amp; MR calls (Bills, Ledgers, Balances):">Daily Chemist &amp; MR calls (Bills, Ledgers, Balances):</strong>
             <span id="calls-val" style="font-size:22px;font-weight:600;color:var(--crimson);">45 calls / day</span>
           </div>
           <input id="calls-slider" class="roi-slider" type="range" min="10" max="150" step="5" value="45" oninput="updateRoi(this.value)" />
           <div class="roi-stats">
-            <div class="roi-stat"><div class="num" id="roi-hours">58 hrs</div><div class="lbl">Staff hours saved / month</div></div>
-            <div class="roi-stat accent"><div class="num" id="roi-money">₹7,250</div><div class="lbl">Monthly staff time value saved</div></div>
-            <div class="roi-stat"><div class="num">₹1,250</div><div class="lbl">ikai cost / month (₹15,000/yr)</div></div>
+            <div class="roi-stat"><div class="num" id="roi-hours">58 hrs</div><div class="lbl" data-hi-dev="स्टाफ के घंटे बचते हैं / महीना" data-hi="Staff hours saved / month" data-en="Staff hours saved / month">Staff hours saved / month</div></div>
+            <div class="roi-stat accent"><div class="num" id="roi-money">₹7,250</div><div class="lbl" data-hi-dev="महीने की स्टाफ टाइम बचत" data-hi="Monthly staff time value saved" data-en="Monthly staff time value saved">Monthly staff time value saved</div></div>
+            <div class="roi-stat"><div class="num">₹1,250</div><div class="lbl" data-hi-dev="इकाई खर्च / महीना (₹15,000/साल)" data-hi="ikai cost / month (₹15,000/yr)" data-en="ikai cost / month (₹15,000/yr)">ikai cost / month (₹15,000/yr)</div></div>
           </div>
         </div>
       </div>
@@ -602,17 +429,25 @@
       <div class="container">
         <div class="cta-box reveal">
           <div>
-            <div class="price-tag">₹3,000 <small>/ 30-day pilot</small></div>
-            <p style="color:#d4d3dc;font-size:14.5px;max-width:460px;">100% adjusted into your ₹15,000/year per-branch plan (just ₹1,250/month) when you continue.</p>
+            <div class="price-tag">₹3,000 <small data-hi-dev="/ 30-दिन पायलट" data-hi="/ 30-day pilot" data-en="/ 30-day pilot">/ 30-day pilot</small></div>
+            <p style="color:#d4d3dc;font-size:14.5px;max-width:460px;"
+              data-hi-dev="पसंद आने पर पूरा ₹3,000 आपके ₹15,000/साल (सिर्फ़ ₹1,250/महीना) प्लान में एडजस्ट हो जाएगा।"
+              data-hi="Pasand aaye toh poora ₹3,000 aapke ₹15,000/saal (sirf ₹1,250/mahina) plan mein adjust ho jaayega."
+              data-en="100% adjusted into your ₹15,000/year per-branch plan (just ₹1,250/month) when you continue.">
+              Pasand aaye toh poora ₹3,000 aapke ₹15,000/saal (sirf ₹1,250/mahina) plan mein adjust ho jaayega.
+            </p>
             <ul class="price-list">
-              <li>Setup on your own WhatsApp Business number</li>
-              <li>Works alongside your existing billing &amp; accounting workflow</li>
-              <li>Unlimited ₹0 chemist self-service inside 24h window</li>
-              <li>MR Staff Bot, 1-Tap Khata Milan &amp; Native WhatsApp KYC</li>
+              <li data-hi-dev="आपके ही WhatsApp Business नंबर पर सेटअप" data-hi="Setup on your own WhatsApp Business number" data-en="Setup on your own WhatsApp Business number">Setup on your own WhatsApp Business number</li>
+              <li data-hi-dev="आपके मौजूदा बिलिंग और अकाउंटिंग सॉफ्टवेयर के साथ तैयार" data-hi="Works alongside your existing billing &amp; accounting workflow" data-en="Works alongside your existing billing &amp; accounting workflow">Works alongside your existing billing &amp; accounting workflow</li>
+              <li data-hi-dev="24 घंटे के अंदर अनलिमिटेड ₹0 केमिस्ट सेल्फ-सर्विस" data-hi="Unlimited ₹0 chemist self-service inside 24h window" data-en="Unlimited ₹0 chemist self-service inside 24h window">Unlimited ₹0 chemist self-service inside 24h window</li>
+              <li data-hi-dev="MR स्टाफ बॉट, 1-टैप खाता मिलान और ऑटोमेटेड GST/DL KYC" data-hi="MR Staff Bot, 1-Tap Khata Milan &amp; Automated GST/DL KYC" data-en="MR Staff Bot, 1-Tap Khata Milan &amp; Automated GST/DL KYC">MR Staff Bot, 1-Tap Khata Milan &amp; Automated GST/DL KYC</li>
             </ul>
           </div>
           <div style="display:flex;flex-direction:column;gap:12px;">
-            <a class="btn btn-bharat" style="width:100%;padding:15px 22px;font-size:15px;" href="https://wa.me/917838854327?text=Hi%2C%20I%20want%20to%20book%20the%20Rs%203000%2030-day%20ikai%20pilot" target="_blank" rel="noopener">
+            <a class="btn btn-bharat" style="width:100%;padding:15px 22px;font-size:15px;" href="https://wa.me/917838854327?text=Hi%2C%20I%20want%20to%20book%20the%20Rs%203000%2030-day%20ikai%20pilot" target="_blank" rel="noopener"
+              data-hi-dev="WhatsApp पर 30-दिन पायलट बुक करें <span class='arrow'>→</span>"
+              data-hi="Book 30-Day Pilot on WhatsApp <span class='arrow'>→</span>"
+              data-en="Book 30-Day Pilot on WhatsApp <span class='arrow'>→</span>">
               Book 30-Day Pilot on WhatsApp <span class="arrow">→</span>
             </a>
             <div style="text-align:center;font-size:12.5px;color:#9ca3af;">Direct WhatsApp / Call: +91 78388 54327</div>
@@ -624,19 +459,19 @@
     <!-- FAQ -->
     <section>
       <div class="container">
-        <div class="sec-head center reveal"><h2>Common questions from Indian distributors</h2></div>
+        <div class="sec-head center reveal"><h2 data-hi-dev="अक्सर पूछे जाने वाले सवाल" data-hi="Common questions from Indian distributors" data-en="Common questions from Indian distributors">Common questions from Indian distributors</h2></div>
         <div class="faq-grid reveal">
           <details class="faq" open>
-            <summary>Kya mujhe apna purana billing ya accounting software chhodna padega?</summary>
-            <p>Bilkul nahi. Aapka billing operator aur accountant wahi software use karte rahenge jo aaj chalate hain. ikai standard exports aur workflows ke saath aapke WhatsApp counter ko automate karta hai.</p>
+            <summary data-hi-dev="क्या मुझे अपना पुराना बिलिंग या अकाउंटिंग सॉफ्टवेयर छोड़ना पड़ेगा?" data-hi="Kya mujhe apna purana billing ya accounting software chhodna padega?" data-en="Do I have to replace my existing billing or accounting software?">Kya mujhe apna purana billing ya accounting software chhodna padega?</summary>
+            <p data-hi-dev="बिल्कुल नहीं। आपका बिलिंग ऑपरेटर और अकाउंटेंट वही सॉफ्टवेयर चलाते रहेंगे। इकाई स्टैंडर्ड एक्सपोर्ट्स और वर्कफ़्लो के साथ आपके WhatsApp काउंटर को ऑटोमेट करता है।" data-hi="Bilkul nahi. Aapka billing operator aur accountant wahi software use karte rahenge jo aaj chalate hain. ikai standard exports aur workflows ke saath aapke WhatsApp counter ko automate karta hai." data-en="Never. Your billing operator and accountant keep using their existing software. ikai works alongside standard exports and workflows to automate your WhatsApp desk.">Bilkul nahi. Aapka billing operator aur accountant wahi software use karte rahenge jo aaj chalate hain. ikai standard exports aur workflows ke saath aapke WhatsApp counter ko automate karta hai.</p>
           </details>
           <details class="faq">
-            <summary>Mere billing software mein manual WhatsApp share hai — phir ikai kyun?</summary>
-            <p>Manual share mein staff ko har call par PDF bhejna padta hai. Jab chemist raat 10 baje puche 'mera khata bhejo' ya MR field se puche 'party balance', toh ikai 24×7 apne aap verified reply deta hai.</p>
+            <summary data-hi-dev="क्या इकाई कोई B2B मार्केटप्लेस है जो मेरे ग्राहकों को दूसरी कंपनी को दिखाएगा?" data-hi="Kya ikai koi B2B marketplace hai jo mere customers kisi aur ko dikhayega?" data-en="Is ikai a B2B marketplace that shares my customers with competitors?">Kya ikai koi B2B marketplace hai jo mere customers kisi aur ko dikhayega?</summary>
+            <p data-hi-dev="बिल्कुल नहीं। हम डिस्ट्रीब्यूटर को हटाने नहीं, उसे मज़बूत करने के लिए बने हैं। आपकी पार्टी लिस्ट, रेट्स और खाता 100% आपके प्राइवेट अकाउंट में रहते हैं।" data-hi="Bilkul nahi. Hum distributor ko hatane nahi, use mazboot karne ke liye bane hain. Aapki party list, rates aur khata 100% aapke private workspace mein rehta hai." data-en="Never. We are built to strengthen local distributors, not bypass them. Your party list, rates, and ledgers stay 100% isolated in your private workspace.">Bilkul nahi. Hum distributor ko hatane nahi, use mazboot karne ke liye bane hain. Aapki party list, rates aur khata 100% aapke private workspace mein rehta hai.</p>
           </details>
           <details class="faq">
-            <summary>Meri party list aur rates safe rahenge?</summary>
-            <p>100% safe. Har distributor ka data completely isolated private workspace mein rehta hai. Hum koi B2B marketplace nahi hain aur aapka data kabhi kisi doosre distributor ke saath share nahi hota.</p>
+            <summary data-hi-dev="कस्टमर से GST, ड्रग लाइसेंस और लोकेशन कैसे कलेक्ट होता है?" data-hi="Customers se GST, Drug Licence aur location kaise collect hota hai?" data-en="How does automated customer compliance &amp; KYC collection work?">Customers se GST, Drug Licence aur location kaise collect hota hai?</summary>
+            <p data-hi-dev="बिना किसी बाहरी लिंक के — केमिस्ट को WhatsApp के अंदर ही एक आसान फॉर्म मिलता है जहाँ वे 30 सेकंड में मालिक का नाम, GSTIN, ड्रग लाइसेंस फोटो और दुकान का GPS पिन भेज देते हैं।" data-hi="Bina kisi suspicious link ke — chemist ko WhatsApp ke andar hi ek sundar form milta hai jahan woh 30 second mein owner name, GSTIN, DL photo aur shop GPS pin bhej dete hain." data-en="With zero external links — chemists fill a native 30-second form right inside WhatsApp to submit their owner name, GSTIN, Drug Licence photo, and 1-tap GPS shop pin.">Bina kisi suspicious link ke — chemist ko WhatsApp ke andar hi ek sundar form milta hai jahan woh 30 second mein owner name, GSTIN, DL photo aur shop GPS pin bhej dete hain.</p>
           </details>
         </div>
       </div>
@@ -663,8 +498,6 @@
 
   <script>
     const CDN = 'https://cdn.jsdelivr.net/gh/vikasgargbear/getikai-website@main/videos/';
-
-    // Chronicle-style breathing vertical hairlines (22 lines)
     const blWrap = document.getElementById('hero-backlines');
     for (let i = 0; i < 22; i++) {
       const s = document.createElement('span');
@@ -675,11 +508,10 @@
       blWrap.appendChild(s);
     }
 
-    // Live cycling hero receipt card
     const receipts = [
       { icon: '✓', title: 'Ledger PDF sent to Shree Balaji Medical', sub: 'Verified balance ₹48,600 · Auto-replied on WhatsApp', pill: '2.4s' },
       { icon: '⚡', title: 'WhatsApp Order parsed · 4 of 4 lines matched', sub: 'Pradeep Medical · Ready for review (₹1,864)', pill: '0 retyping' },
-      { icon: '📍', title: '30s Native WhatsApp KYC completed', sub: 'Owner name, GSTIN, DL photo & shop GPS pin saved', pill: 'In-app' },
+      { icon: '📍', title: '30s Native WhatsApp KYC completed', sub: 'Owner name, GSTIN, DL photo & shop GPS pin saved', pill: 'Compliant' },
       { icon: '🛵', title: 'Field MR balance lookup delivered', sub: 'Navjeevan Chemist · ₹24,800 · Phone & Statement PDF', pill: '1.9s' }
     ];
     let rcIdx = 0;
@@ -692,42 +524,19 @@
       document.getElementById('rc-pill').textContent = r.pill;
     }, 3400);
 
-    const chemistSimHtml = `
-      <div class="wa-sim">
-        <div class="wa-sim-head">
-          <div class="wa-sim-av">A</div>
-          <div>
-            <div style="font-weight:700;font-size:12px;">Apex Pharma Desk</div>
-            <div style="font-size:10px;opacity:.85;">Sample Chemist Demo · 24×7</div>
-          </div>
-        </div>
-        <div class="wa-sim-body">
-          <div class="wa-b in">ledger</div>
-          <div class="wa-b out">
-            <div class="wa-pdf">
-              <div class="wa-pdf-ic">PDF</div>
-              <div><div style="font-weight:600;font-size:10.5px;">Account_Statement_Sample.pdf</div><div style="font-size:9.5px;color:#64748b;">Verified Statement · Sample Data</div></div>
-            </div>
-            Namaste <strong>Shree Balaji Medical</strong> ji,<br/>Aapka verified balance <strong>₹48,600.00</strong> hai. Kripya check karein:
-            <div class="wa-btns"><div class="wa-btn">✓ Confirm</div><div class="wa-btn">✕ Mismatch</div></div>
-          </div>
-          <div class="wa-b in">Shop Location Pin Shared</div>
-          <div class="wa-b out"><strong>30s KYC Complete.</strong> Owner name, GSTIN &amp; DL saved inside WhatsApp.</div>
-        </div>
-      </div>
-    `;
+    const chemistSimHtml = '<div class="wa-sim"><div class="wa-sim-head"><div class="wa-sim-av">A</div><div><div style="font-weight:700;font-size:12px;">Apex Pharma Desk</div><div style="font-size:10px;opacity:.85;">Sample Chemist Demo · 24×7</div></div></div><div class="wa-sim-body"><div class="wa-b in">ledger</div><div class="wa-b out"><div class="wa-pdf"><div class="wa-pdf-ic">PDF</div><div><div style="font-weight:600;font-size:10.5px;">Account_Statement_Sample.pdf</div><div style="font-size:9.5px;color:#64748b;">Verified Statement · Sample Data</div></div></div>Namaste <strong>Shree Balaji Medical</strong> ji,<br/>Aapka verified balance <strong>₹48,600.00</strong> hai. Kripya check karein:<div class="wa-btns"><div class="wa-btn">✓ Confirm</div><div class="wa-btn">✕ Mismatch</div></div></div><div class="wa-b in">Shop Location Pin Shared</div><div class="wa-b out"><strong>30s KYC Complete.</strong> Owner name, GSTIN &amp; DL saved inside WhatsApp.</div></div></div>';
 
     const roleData = {
       owner: {
-        title: 'Payment rokne ke bahane aur dead-stock ka nuksaan band karo',
-        before: '“Pehle statement bhejo, hisaab match nahi ho raha” — lakhon rupaye market mein atke rehte hain, aur near-expiry stock pata chale bina expire ho jaata hai.',
-        after: 'Har party ko verified Ledger PDF + 1-Tap Confirm/Mismatch milta hai. Near-expiry batches time se pehle highlight hote hain.',
-        bullets: ['Fail-closed balance guard — never sends an unverified ₹0.00 balance', '1-Tap Khata Milan accelerates overdue collections', 'Near-expiry & dead-stock alerts before write-offs hit'],
+        title: 'Payment rokne ke bahane, dead-stock aur compliance ka tension khatam',
+        before: '“Pehle statement bhejo, hisaab match nahi ho raha” — lakhon rupaye market mein atke rehte hain, aur kai parties ke GST/DL records adhure rehte hain.',
+        after: 'Har party ko verified Ledger PDF + 1-Tap Confirm/Mismatch milta hai, aur automated WhatsApp KYC se missing GSTIN, DL photo aur GPS pin collect ho jaata hai.',
+        bullets: ['1-Tap Khata Milan accelerates overdue collections', 'Automated GSTIN, Drug Licence & owner-name KYC inside WhatsApp', 'Near-expiry alerts before stock becomes a write-off'],
         video: CDN + 'insert-collections.mp4',
         cta: 'Book Owner Demo'
       },
       billing: {
-        title: 'Subah 11 baje ke 50 “bill bhejo” calls aur manual order re-typing khatam',
+        title: 'Subah 11 baje ke 50 “bill bhejo” calls aur manual order re-typing band',
         before: 'Operator bill bana raha hota hai aur har 5 minute mein phone bajta hai — plus WhatsApp orders haath se type karne padte hain.',
         after: 'Chemists khud WhatsApp par Bill PDF & Ledger le lete hain, aur AI messy WhatsApp orders ko clean matched list bana deta hai.',
         bullets: ['Keep your existing billing & accounting software', 'WhatsApp text/photo orders → structured matched lines', 'Instant 24×7 GST Invoice & Ledger PDF delivery'],
@@ -735,10 +544,10 @@
         cta: 'See Billing Desk Demo'
       },
       mr: {
-        title: 'Field MR ko dukaan ke bahar se office phone karne ki zaroorat nahi',
-        before: 'MR party ki dukaan par pahunch kar office call karta hai: “Balance kitna hai? Phone number dena? Ye item stock mein hai?”',
-        after: 'Authorized MR WhatsApp par party name likhta hai — 2 second mein balance, phone, address aur out-of-stock list uske phone par.',
-        bullets: ['1-on-1 Staff Bot on your existing WhatsApp number', 'Instant party balance, phone & Statement PDF', '1-click owner control to add or revoke MR access'],
+        title: 'Field MR aur delivery team ko office phone karne ki zaroorat nahi',
+        before: 'MR ya delivery boy dukaan ke bahar se office call karta hai: “Balance kitna hai? Phone number aur location bhejo? Ye item stock mein hai?”',
+        after: 'Authorized MR WhatsApp par party name likhta hai — 2 second mein balance, phone, shop GPS pin aur out-of-stock list uske phone par.',
+        bullets: ['1-on-1 Staff Bot on your existing WhatsApp number', 'Instant party balance, phone, GPS pin & Statement PDF', '1-click owner control to add or revoke MR access'],
         video: CDN + 'insert-stock.mp4',
         cta: 'Try MR Staff Bot'
       },
@@ -753,10 +562,10 @@
     };
 
     const videoCatalog = [
-      { roleLabel: 'Billing Desk', title: 'WhatsApp Order → Bill-Ready', desc: 'Messy WhatsApp text matched into priced order lines.', before: 'Operators spend 2+ hrs every evening re-typing WhatsApp orders.', after: 'AI parses abbreviated medicine names & quantities in seconds.', src: CDN + 'whatsapp-order-demo.mp4' },
-      { roleLabel: 'Owner', title: '1-Tap Overdue Collections', desc: 'Priority overdue queue with polite 1-tap WhatsApp reminders.', before: 'Payments stall for weeks over missed follow-ups and disputes.', after: 'Verified statement + 1-tap Confirm/Mismatch speeds recovery.', src: CDN + 'insert-collections.mp4' },
-      { roleLabel: 'Field MR', title: 'Instant Stock & Shortages', desc: 'Zero godown calls — instant out-of-stock list on mobile.', before: 'MRs wait on hold while counter staff check stock screens.', after: 'Shareable stock & shortage list on WhatsApp in 1 tap.', src: CDN + 'insert-stock.mp4' },
-      { roleLabel: 'Owner', title: 'Near-Expiry Protection', desc: 'Spot <90-day expiring batches before they become write-offs.', before: 'Near-expiry strips sit unnoticed on shelves until too late.', after: 'Automated near-expiry alerts give time to push or return.', src: CDN + 'insert-expiry.mp4' }
+      { title: 'WhatsApp Order → Bill-Ready', desc: 'Messy WhatsApp text matched into priced order lines.', before: 'Operators spend 2+ hrs every evening re-typing WhatsApp orders.', after: 'AI parses abbreviated medicine names & quantities in seconds.', src: CDN + 'whatsapp-order-demo.mp4' },
+      { title: '1-Tap Overdue Collections', desc: 'Priority overdue queue with polite 1-tap WhatsApp reminders.', before: 'Payments stall for weeks over missed follow-ups and disputes.', after: 'Verified statement + 1-tap Confirm/Mismatch speeds recovery.', src: CDN + 'insert-collections.mp4' },
+      { title: 'Instant Stock & Shortages', desc: 'Zero godown calls — instant out-of-stock list on mobile.', before: 'MRs wait on hold while counter staff check stock screens.', after: 'Shareable stock & shortage list on WhatsApp in 1 tap.', src: CDN + 'insert-stock.mp4' },
+      { title: 'Near-Expiry Protection', desc: 'Spot <90-day expiring batches before they become write-offs.', before: 'Near-expiry strips sit unnoticed on shelves until too late.', after: 'Automated near-expiry alerts give time to push or return.', src: CDN + 'insert-expiry.mp4' }
     ];
 
     function selectRole(key, btn) {
@@ -766,79 +575,36 @@
       const mediaHtml = r.htmlMedia ? r.htmlMedia : '<video autoplay muted loop playsinline controls src="' + r.video + '"></video>';
       const stage = document.getElementById('role-stage');
       stage.style.animation = 'none'; stage.offsetHeight; stage.style.animation = null;
-      stage.innerHTML =
-        '<div><h3>' + r.title + '</h3>' +
-        '<div class="diff-grid">' +
-          '<div class="diff-row before"><span class="tag">The Friction</span><div>' + r.before + '</div></div>' +
-          '<div class="diff-row after"><span class="tag">With ikai</span><div>' + r.after + '</div></div>' +
-        '</div>' +
-        '<ul class="role-bullets">' + r.bullets.map(b => '<li>' + b + '</li>').join('') + '</ul>' +
-        '<a class="btn btn-primary" href="https://wa.me/917838854327?text=Hi%2C%20show%20me%20the%20ikai%20demo%20for%20' + encodeURIComponent(key) + '" target="_blank" rel="noopener">' + r.cta + ' <span class="arrow">→</span></a></div>' +
-        '<div><div class="phone-frame"><div class="phone-inner">' + mediaHtml + '</div></div></div>';
+      stage.innerHTML = '<div><h3>' + r.title + '</h3><div class="diff-grid"><div class="diff-row before"><span class="tag">The Friction</span><div>' + r.before + '</div></div><div class="diff-row after"><span class="tag">With ikai</span><div>' + r.after + '</div></div></div><ul class="role-bullets">' + r.bullets.map(b => '<li>' + b + '</li>').join('') + '</ul><a class="btn btn-primary" href="https://wa.me/917838854327?text=Hi%2C%20show%20me%20the%20ikai%20demo%20for%20' + encodeURIComponent(key) + '" target="_blank" rel="noopener">' + r.cta + ' <span class="arrow">→</span></a></div><div><div class="phone-frame"><div class="phone-inner">' + mediaHtml + '</div></div></div>';
     }
 
     document.getElementById('video-grid').innerHTML = videoCatalog.map((v, idx) =>
-      '<div class="reel-card" onclick="openVideoModal(' + idx + ')">' +
-        '<video autoplay muted loop playsinline preload="metadata" src="' + v.src + '"></video>' +
-        '<div class="reel-overlay"><div></div>' +
-        '<div class="play-circle">▶</div><div><div class="reel-title">' + v.title + '</div><div class="reel-meta">' + v.desc + '</div></div></div></div>'
+      '<div class="reel-card" onclick="openVideoModal(' + idx + ')"><video autoplay muted loop playsinline preload="metadata" src="' + v.src + '"></video><div class="reel-overlay"><div></div><div class="play-circle">▶</div><div><div class="reel-title">' + v.title + '</div><div class="reel-meta">' + v.desc + '</div></div></div></div>'
     ).join('');
 
     function openVideoModal(i) {
       const v = videoCatalog[i];
       const mv = document.getElementById('modal-video');
       mv.src = v.src; mv.muted = false; mv.currentTime = 0;
-      document.getElementById('modal-details').innerHTML =
-        '<h3 style="font-size:22px;font-weight:600;margin-bottom:14px;">' + v.title + '</h3>' +
-        '<div class="diff-grid">' +
-          '<div class="diff-row before"><span class="tag">Before ikai</span><div>' + v.before + '</div></div>' +
-          '<div class="diff-row after"><span class="tag">With ikai</span><div>' + v.after + '</div></div>' +
-        '</div>' +
-        '<a class="btn btn-bharat" style="width:100%;" href="https://wa.me/917838854327?text=Hi%2C%20I%20watched%20' + encodeURIComponent(v.title) + '" target="_blank" rel="noopener">Book This Setup on WhatsApp <span class="arrow">→</span></a>';
+      document.getElementById('modal-details').innerHTML = '<h3 style="font-size:22px;font-weight:600;margin-bottom:14px;">' + v.title + '</h3><div class="diff-grid"><div class="diff-row before"><span class="tag">Before ikai</span><div>' + v.before + '</div></div><div class="diff-row after"><span class="tag">With ikai</span><div>' + v.after + '</div></div></div><a class="btn btn-bharat" style="width:100%;" href="https://wa.me/917838854327?text=Hi%2C%20I%20watched%20' + encodeURIComponent(v.title) + '" target="_blank" rel="noopener">Book This Setup on WhatsApp <span class="arrow">→</span></a>';
       document.getElementById('video-modal').classList.add('open');
       mv.play().catch(() => {});
     }
-    function closeVideoModal() {
-      const mv = document.getElementById('modal-video');
-      mv.pause(); mv.removeAttribute('src'); mv.load();
-      document.getElementById('video-modal').classList.remove('open');
-    }
-    function updateRoi(calls) {
-      const c = Number(calls);
-      document.getElementById('calls-val').textContent = c + ' calls / day';
-      const hrs = Math.round((c * 3 * 26) / 60);
-      const money = hrs * 125;
-      document.getElementById('roi-hours').textContent = hrs + ' hrs';
-      document.getElementById('roi-money').textContent = '₹' + money.toLocaleString('en-IN');
-    }
+    function closeVideoModal() { const mv = document.getElementById('modal-video'); mv.pause(); mv.removeAttribute('src'); mv.load(); document.getElementById('video-modal').classList.remove('open'); }
+    function updateRoi(calls) { const c = Number(calls); document.getElementById('calls-val').textContent = c + ' calls / day'; const hrs = Math.round((c * 3 * 26) / 60); const money = hrs * 125; document.getElementById('roi-hours').textContent = hrs + ' hrs'; document.getElementById('roi-money').textContent = '₹' + money.toLocaleString('en-IN'); }
+
     function setLang(lang) {
-      document.querySelectorAll('[data-hi]').forEach(el => {
-        el.innerHTML = el.getAttribute(lang === 'hi' ? 'data-hi' : 'data-en');
+      const attr = lang === 'hi-dev' ? 'data-hi-dev' : (lang === 'hi' ? 'data-hi' : 'data-en');
+      document.querySelectorAll('[' + attr + ']').forEach(el => {
+        el.innerHTML = el.getAttribute(attr);
       });
+      document.getElementById('btn-hi-dev').classList.toggle('active', lang === 'hi-dev');
       document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
     }
 
-    // Scroll reveal + KPI count-up
     const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          e.target.querySelectorAll('.count-up').forEach(el => {
-            if (el.dataset.done) return;
-            el.dataset.done = '1';
-            const target = Number(el.dataset.target);
-            if (target === 0) return;
-            let cur = 0;
-            const step = Math.max(1, Math.ceil(target / 24));
-            const t = setInterval(() => {
-              cur = Math.min(target, cur + step);
-              el.textContent = cur;
-              if (cur >= target) clearInterval(t);
-            }, 28);
-          });
-        }
-      });
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
