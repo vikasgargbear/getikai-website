@@ -836,7 +836,7 @@
             <div class="form-success" id="form-success">
               <h4 data-i18n="ok_h4"></h4>
               <p data-i18n="ok_p"></p>
-              <a class="btn btn-primary btn-sm" id="form-wa-fallback" href="https://wa.me/917838854327" target="_blank" rel="noopener" style="margin-top:16px;">Message us on WhatsApp →</a>
+              <a class="btn btn-primary btn-sm" href="mailto:ikaisupport@gmail.com?subject=Ikai%20trial%20support" style="margin-top:16px;">Email Ikai support</a>
             </div>
           </div>
         </div>
@@ -919,7 +919,7 @@
       <div class="form-success" id="modal-form-success">
         <h4 data-i18n="ok_h4"></h4>
         <p data-i18n="ok_p"></p>
-        <a class="btn btn-primary btn-sm" id="modal-wa-fallback" href="https://wa.me/917838854327" target="_blank" rel="noopener" style="margin-top:16px;">Message us on WhatsApp →</a>
+        <a class="btn btn-primary btn-sm" href="mailto:ikaisupport@gmail.com?subject=Ikai%20trial%20support" style="margin-top:16px;">Email Ikai support</a>
       </div>
     </div>
   </div>
@@ -1263,6 +1263,7 @@
       e.preventDefault();
       const form = e.target;
       const btn = form.querySelector('button[type="submit"]');
+      const submitLabel = btn?.textContent;
       if (btn) {
         btn.disabled = true;
         btn.textContent = 'Submitting...';
@@ -1287,19 +1288,15 @@
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(payload)
         });
-        if (!res.ok) throw new Error('Request failed');
+        if (!res.ok || String((await res.json()).success) !== 'true') throw new Error('Request failed');
       } catch (err) {
-        console.error('Signup submit error:', err);
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = submitLabel;
+        }
+        alert('Please retry or email ikaisupport@gmail.com for help.');
+        return;
       }
-
-      const waText = encodeURIComponent(
-        'Hi ikai team, please activate my 1-month free trial. Firm: ' + (data.firm || '') +
-        ', Name: ' + (data.name || '') +
-        ', City: ' + (data.city || '') +
-        ', Software: ' + (data.software || '')
-      );
-      const waLink = document.getElementById(source === 'modal' ? 'modal-wa-fallback' : 'form-wa-fallback');
-      if (waLink) waLink.href = 'https://wa.me/917838854327?text=' + waText;
 
       form.style.display = 'none';
       const successId = source === 'modal' ? 'modal-form-success' : 'form-success';
