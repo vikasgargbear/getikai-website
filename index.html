@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ikai Pharma — Billing, Ledger &amp; Order Automation for Pharma Distributors</title>
-  <meta name="description" content="Stop losing 3 hours a day to bill PDF calls, manual WhatsApp order typing, and slow khata reconciliation. Keep Marg or Tally. 1 month free, then ₹499/month.">
+  <meta name="description" content="Spend less time on bill PDF calls, manual WhatsApp order typing, and slow khata reconciliation. Keep Marg or Tally. 1 month free, then ₹499/month.">
   <link rel="canonical" href="https://getikai.com/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ccircle cx='16' cy='9' r='2.8' fill='%23fb923c'/%3E%3Crect x='13.2' y='14.2' width='5.6' height='11.2' rx='2.8' fill='%23fff'/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://getikai.com/">
   <meta property="og:title" content="ikai — Billing, Ledger &amp; Order Automation for Pharma Distributors">
-  <meta property="og:description" content="Stop losing 3 hours a day to bill PDF calls, manual WhatsApp order typing, and slow khata reconciliation. Keep Marg or Tally. 1 month free, then ₹499/month.">
+  <meta property="og:description" content="Spend less time on bill PDF calls, manual WhatsApp order typing, and slow khata reconciliation. Keep Marg or Tally. 1 month free, then ₹499/month.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -623,6 +623,34 @@
       .hook-cell, .plan-card, .signup-card { padding: 22px 20px; }
     }
   </style>
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Ikai Pharma",
+      "url": "https://getikai.com/",
+      "@id": "https://getikai.com/#org"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Ikai Pharma",
+      "url": "https://getikai.com/",
+      "publisher": {
+        "@id": "https://getikai.com/#org"
+      },
+      "applicationCategory": "BusinessApplication",
+      "offers": {
+        "@type": "Offer",
+        "name": "WhatsApp plan per branch per month",
+        "price": "499",
+        "priceCurrency": "INR",
+        "url": "https://getikai.com/pricing/"
+      }
+    }
+  ]
+}</script>
 </head>
 <body>
 
@@ -640,10 +668,10 @@
       </a>
 
       <nav class="nav-mid">
-        <a href="#reality" data-i18n="nav_reality"></a>
-        <a href="#product" data-i18n="nav_product"></a>
-        <a href="#signup" data-i18n="nav_pricing"></a>
-        <a href="#faq" data-i18n="nav_faq"></a>
+        <a href="#reality" data-i18n="nav_reality">Why ikai</a>
+        <a href="#product" data-i18n="nav_product">Demos</a>
+        <a href="#signup" data-i18n="nav_pricing">Pricing</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
       </nav>
 
       <div class="nav-end">
@@ -652,7 +680,7 @@
           <option value="hi">Hinglish</option>
           <option value="hi-dev">हिन्दी</option>
         </select>
-        <button type="button" class="btn btn-primary btn-sm" onclick="openTrialModal()" data-i18n="nav_cta"></button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openTrialModal()" data-i18n="nav_cta">Try for free</button>
       </div>
     </div>
   </header>
@@ -662,19 +690,20 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <h1 data-i18n="hero_h1"></h1>
-          <p class="hero-lead" data-i18n="hero_sub"></p>
+          <h1 data-i18n="hero_h1">WhatsApp orders and bill copies for pharma stockists</h1>
+          <p class="hero-lead" data-i18n="hero_sub">Keep Marg or Tally. Give chemists Bill & Ledger PDFs on your own WhatsApp, turn messy evening orders into clean drafts, and keep collections moving.</p>
 
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary" onclick="openTrialModal()" data-i18n="hero_cta_1"></button>
-            <a class="btn btn-secondary" href="#product" data-i18n="hero_cta_2"></a>
+            <button type="button" class="btn btn-primary" onclick="openTrialModal()" data-i18n="hero_cta_1">Try for free →</button>
+            <a class="btn btn-secondary" href="#product" data-i18n="hero_cta_2">Watch 15-sec demos</a>
           </div>
-          <div class="hero-fine" data-i18n="hero_fine"></div>
+          <a href="/whatsapp-invoice-copy/" style="display:inline-block;padding:12px 0;color:#1d4ed8">Need a copy of your invoice?</a>
+          <div class="hero-fine" data-i18n="hero_fine">₹0 for 30 days · Then ₹499/month · No card, no annual lock-in</div>
 
           <div class="hero-facts">
-            <span data-i18n="fact_1"></span>
-            <span data-i18n="fact_2"></span>
-            <span data-i18n="fact_3"></span>
+            <span data-i18n="fact_1">Keep Marg or Tally</span>
+            <span data-i18n="fact_2">Runs on your own WhatsApp</span>
+            <span data-i18n="fact_3">private party data</span>
           </div>
         </div>
 
@@ -691,7 +720,7 @@
               <div class="phone-homebar"></div>
             </div>
           </div>
-          <div class="device-caption" data-i18n="hero_cap"></div>
+          <div class="device-caption" data-i18n="hero_cap">Tap screen to play · WhatsApp order parsing demo</div>
         </div>
       </div>
     </section>
@@ -699,29 +728,29 @@
     <!-- REAL COUNTER PAIN-POINT HOOKS -->
     <section id="reality" class="hooks-sec">
       <div class="wrap">
-        <h2 class="sec-title" data-i18n="hk_h2"></h2>
-        <p class="sec-sub" data-i18n="hk_sub"></p>
+        <h2 class="sec-title" data-i18n="hk_h2">Every pharma stockist loses margin to the same four daily bottlenecks.</h2>
+        <p class="sec-sub" data-i18n="hk_sub">In a 2–3% net-margin business, wasted counter hours, delayed khata reconciliation, and unnoticed expiry quietly eat your profit.</p>
 
         <div class="hooks-grid">
           <div class="hook-cell">
-            <div class="hook-time" data-i18n="hk_1_t"></div>
-            <div class="hook-pain" data-i18n="hk_1_p"></div>
-            <div class="hook-fix" data-i18n="hk_1_f"></div>
+            <div class="hook-time" data-i18n="hk_1_t">11:00 AM · BILLING DESK</div>
+            <div class="hook-pain" data-i18n="hk_1_p">“Purana bill bhejo, ledger bhejo, balance kitna hai?”</div>
+            <div class="hook-fix" data-i18n="hk_1_f"><strong>With ikai:</strong> Chemists message your WhatsApp and get verified GST Bill & Ledger PDFs—your operator stays focused on billing.</div>
           </div>
           <div class="hook-cell">
-            <div class="hook-time" data-i18n="hk_2_t"></div>
-            <div class="hook-pain" data-i18n="hk_2_p"></div>
-            <div class="hook-fix" data-i18n="hk_2_f"></div>
+            <div class="hook-time" data-i18n="hk_2_t">7:30 PM · DISPATCH CRUNCH</div>
+            <div class="hook-pain" data-i18n="hk_2_p">Delivery is waiting while your operator re-types WhatsApp orders by hand.</div>
+            <div class="hook-fix" data-i18n="hk_2_f"><strong>With ikai:</strong> Abbreviated Hinglish messages and handwritten order photos convert into clean, SKU-matched order drafts in seconds.</div>
           </div>
           <div class="hook-cell">
-            <div class="hook-time" data-i18n="hk_3_t"></div>
-            <div class="hook-pain" data-i18n="hk_3_p"></div>
-            <div class="hook-fix" data-i18n="hk_3_f"></div>
+            <div class="hook-time" data-i18n="hk_3_t">CREDIT CYCLE · WORKING CAPITAL</div>
+            <div class="hook-pain" data-i18n="hk_3_p">Payments slip simply because the chemist doesn’t have an updated statement.</div>
+            <div class="hook-fix" data-i18n="hk_3_f"><strong>With ikai:</strong> Instant access to verified bills and ledgers with 1-tap confirmation keeps accounts clear and speeds up collections.</div>
           </div>
           <div class="hook-cell">
-            <div class="hook-time" data-i18n="hk_4_t"></div>
-            <div class="hook-pain" data-i18n="hk_4_p"></div>
-            <div class="hook-fix" data-i18n="hk_4_f"></div>
+            <div class="hook-time" data-i18n="hk_4_t">MONTH-END · SILENT LEAKAGE</div>
+            <div class="hook-pain" data-i18n="hk_4_p">Short-expiry strips (<90 days) sit unnoticed until the return window closes, and DL/GST files stay incomplete.</div>
+            <div class="hook-fix" data-i18n="hk_4_f"><strong>With ikai:</strong> Automatic near-expiry batch alerts protect margin, and a 30-second WhatsApp form collects GSTIN, Drug Licence photos & shop GPS pins.</div>
           </div>
         </div>
       </div>
@@ -730,8 +759,8 @@
     <!-- INTERACTIVE PRODUCT WALKTHROUGH -->
     <section id="product" class="walkthrough">
       <div class="wrap">
-        <h2 class="sec-title" data-i18n="wt_h2"></h2>
-        <p class="sec-sub" data-i18n="wt_sub"></p>
+        <h2 class="sec-title" data-i18n="wt_h2">See each workflow run on sample distributor data.</h2>
+        <p class="sec-sub" data-i18n="wt_sub">Click any item on the left to play the walkthrough.</p>
 
         <div class="wt-grid">
           <div class="wt-list" id="wt-list"></div>
@@ -758,69 +787,69 @@
     <!-- UPGRADED PRICING + DIRECT SIGN-UP -->
     <section id="signup" class="pricing-sec">
       <div class="wrap">
-        <h2 class="sec-title" data-i18n="pr_h2"></h2>
-        <p class="sec-sub" data-i18n="pr_sub"></p>
+        <h2 class="sec-title" data-i18n="pr_h2">Simple pricing. Zero risk.</h2>
+        <p class="sec-sub" data-i18n="pr_sub">Run ikai on your real counter for a full month before paying a single rupee.</p>
 
         <div class="pricing-grid">
           <div class="plan-card">
             <div>
               <div class="plan-phases">
                 <div class="phase first">
-                  <div class="phase-lbl" data-i18n="ph1_lbl"></div>
+                  <div class="phase-lbl" data-i18n="ph1_lbl">FIRST 30 DAYS</div>
                   <div class="phase-amt">₹0</div>
-                  <div class="phase-sub" data-i18n="ph1_sub"></div>
+                  <div class="phase-sub" data-i18n="ph1_sub">Full access on your real data</div>
                 </div>
                 <div class="phase">
-                  <div class="phase-lbl" data-i18n="ph2_lbl"></div>
-                  <div class="phase-amt">₹499 <small data-i18n="ph2_unit"></small></div>
-                  <div class="phase-sub" data-i18n="ph2_sub"></div>
+                  <div class="phase-lbl" data-i18n="ph2_lbl">MONTH 2 ONWARDS</div>
+                  <div class="phase-amt">₹499 <small data-i18n="ph2_unit">/ month</small></div>
+                  <div class="phase-sub" data-i18n="ph2_sub">Per branch · Less than ₹17/day</div>
                 </div>
               </div>
 
-              <div class="inc-heading" data-i18n="inc_head"></div>
+              <div class="inc-heading" data-i18n="inc_head">EVERYTHING INCLUDED IN ONE PLAN</div>
               <ul class="inc-grid">
-                <li data-i18n="inc_1"></li>
-                <li data-i18n="inc_2"></li>
-                <li data-i18n="inc_3"></li>
-                <li data-i18n="inc_4"></li>
-                <li data-i18n="inc_5"></li>
-                <li data-i18n="inc_6"></li>
-                <li data-i18n="inc_7"></li>
-                <li data-i18n="inc_8"></li>
+                <li data-i18n="inc_1">Setup on your own WhatsApp Business number</li>
+                <li data-i18n="inc_2">Marg & Tally export integration</li>
+                <li data-i18n="inc_3">Unlimited chemist Bill & Ledger PDFs</li>
+                <li data-i18n="inc_4">1-Tap Khata Milan & overdue reminders</li>
+                <li data-i18n="inc_5">WhatsApp text & photo order parsing</li>
+                <li data-i18n="inc_6">Field MR & delivery balance bot</li>
+                <li data-i18n="inc_7">Near-expiry (<90 days) batch alerts</li>
+                <li data-i18n="inc_8">In-WhatsApp GSTIN, DL & GPS KYC</li>
               </ul>
             </div>
 
-            <div class="plan-guarantee" data-i18n="pr_guar"></div>
+            <div class="plan-guarantee" data-i18n="pr_guar">No advance payment, no credit card, and no annual contract. If your team doesn’t love it after 30 days, stop with one message—₹0 owed.</div>
           </div>
 
           <div class="signup-card">
             <form id="trial-form" onsubmit="handleSignup(event, 'inline')">
-              <h3 data-i18n="form_h3"></h3>
-              <p class="form-sub" data-i18n="form_sub"></p>
+              <h3 data-i18n="form_h3">Start your 1-month free trial</h3>
+              <p class="form-sub" data-i18n="form_sub">Share your firm details — we will activate your trial in 30 minutes.</p>
 
               <div class="field">
-                <label for="f-firm" data-i18n="lbl_firm"></label>
+                <label for="f-firm" data-i18n="lbl_firm">Distributor / Firm Name</label>
                 <input id="f-firm" name="firm" type="text" required placeholder="e.g. Shree Balaji Pharma">
               </div>
 
               <div class="field-row">
                 <div class="field">
-                  <label for="f-name" data-i18n="lbl_name"></label>
+                  <label for="f-name" data-i18n="lbl_name">Your Name</label>
                   <input id="f-name" name="name" type="text" required placeholder="e.g. Rajesh Gupta">
                 </div>
                 <div class="field">
-                  <label for="f-phone" data-i18n="lbl_phone"></label>
+                  <label for="f-phone" data-i18n="lbl_phone">WhatsApp Number</label>
                   <input id="f-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
                 </div>
               </div>
 
               <div class="field-row">
                 <div class="field">
-                  <label for="f-city" data-i18n="lbl_city"></label>
+                  <label for="f-city" data-i18n="lbl_city">City</label>
                   <input id="f-city" name="city" type="text" required placeholder="e.g. Jaipur">
                 </div>
                 <div class="field">
-                  <label for="f-erp" data-i18n="lbl_erp"></label>
+                  <label for="f-erp" data-i18n="lbl_erp">Billing Software</label>
                   <select id="f-erp" name="software">
                     <option value="Marg">Marg ERP</option>
                     <option value="Tally">Tally</option>
@@ -829,14 +858,17 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-primary" id="submit-btn" style="width:100%;margin-top:4px;" data-i18n="form_btn"></button>
-              <div class="form-fine" data-i18n="form_fine"></div>
+              <label style="display:block;margin:14px 0">Where did you hear about Ikai? (optional)
+              <select name="discovery"><option value="">Choose</option><option>ChatGPT</option><option>Gemini</option><option>Other AI</option><option>Search</option><option>Referral</option><option>Other</option></select>
+            </label>
+            <button type="submit" class="btn btn-primary" id="submit-btn" style="width:100%;margin-top:4px;" data-i18n="form_btn">Try for free →</button>
+              <div class="form-fine" data-i18n="form_fine">₹0 today · ₹499/mo after 30 days · Cancel anytime</div>
             </form>
 
             <div class="form-success" id="form-success">
-              <h4 data-i18n="ok_h4"></h4>
-              <p data-i18n="ok_p"></p>
-              <a class="btn btn-primary btn-sm" id="form-wa-fallback" href="https://wa.me/917838854327" target="_blank" rel="noopener" style="margin-top:16px;">Message us on WhatsApp →</a>
+              <h4 data-i18n="ok_h4">Trial request received</h4>
+              <p data-i18n="ok_p">Thank you. Our team will message you on WhatsApp shortly to connect your billing exports and activate your 1-month free trial.</p>
+              <a class="btn btn-primary btn-sm" href="mailto:ikaisupport@gmail.com?subject=Ikai%20trial%20support" style="margin-top:16px;">Email Ikai support</a>
             </div>
           </div>
         </div>
@@ -847,25 +879,25 @@
     <section id="faq" class="faq-sec">
       <div class="wrap faq-split">
         <div>
-          <h2 class="sec-title" data-i18n="faq_h2"></h2>
-          <p style="font-size:14.5px;color:var(--ink-2);" data-i18n="faq_sub"></p>
+          <h2 class="sec-title" data-i18n="faq_h2">Common questions</h2>
+          <p style="font-size:14.5px;color:var(--ink-2);" data-i18n="faq_sub">Straight answers before you start your free month.</p>
         </div>
         <div class="faq-list">
           <details class="faq" open>
-            <summary data-i18n="faq_1_q"></summary>
-            <p data-i18n="faq_1_a"></p>
+            <summary data-i18n="faq_1_q">Do I have to replace Marg or Tally?</summary>
+            <p data-i18n="faq_1_a">No. Your billing operator and accountant continue using their exact existing software. ikai connects via standard exports to automate your counter desk.</p>
           </details>
           <details class="faq">
-            <summary data-i18n="faq_2_q"></summary>
-            <p data-i18n="faq_2_a"></p>
+            <summary data-i18n="faq_2_q">Is there any advance fee, card, or annual lock-in?</summary>
+            <p data-i18n="faq_2_a">No. Your first 30 days are completely free with ₹0 upfront. After that it is a simple ₹499/month—stop anytime with one message.</p>
           </details>
           <details class="faq">
-            <summary data-i18n="faq_3_q"></summary>
-            <p data-i18n="faq_3_a"></p>
+            <summary data-i18n="faq_3_q">Is ikai a B2B marketplace that exposes my buyers?</summary>
+            <p data-i18n="faq_3_a">Never. Your party list, rates, and ledgers remain private to your firm. We never share your chemists with other distributors.</p>
           </details>
           <details class="faq">
-            <summary data-i18n="faq_4_q"></summary>
-            <p data-i18n="faq_4_a"></p>
+            <summary data-i18n="faq_4_q">How do chemists and MRs use it? Do they need a new app?</summary>
+            <p data-i18n="faq_4_a">Zero app downloads. Both chemists and your field MRs use their regular WhatsApp to message your existing business number.</p>
           </details>
         </div>
       </div>
@@ -878,32 +910,32 @@
     <div class="modal-card">
       <button type="button" class="modal-close" onclick="closeTrialModal()" aria-label="Close">✕</button>
       <form id="modal-trial-form" onsubmit="handleSignup(event, 'modal')">
-        <h3 id="modal-title" style="font-size:19px;font-weight:600;margin-bottom:4px;" data-i18n="form_h3"></h3>
-        <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:20px;" data-i18n="form_sub"></p>
+        <h3 id="modal-title" style="font-size:19px;font-weight:600;margin-bottom:4px;" data-i18n="form_h3">Start your 1-month free trial</h3>
+        <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:20px;" data-i18n="form_sub">Share your firm details — we will activate your trial in 30 minutes.</p>
 
         <div class="field">
-          <label for="m-firm" data-i18n="lbl_firm"></label>
+          <label for="m-firm" data-i18n="lbl_firm">Distributor / Firm Name</label>
           <input id="m-firm" name="firm" type="text" required placeholder="e.g. Shree Balaji Pharma">
         </div>
 
         <div class="field-row">
           <div class="field">
-            <label for="m-name" data-i18n="lbl_name"></label>
+            <label for="m-name" data-i18n="lbl_name">Your Name</label>
             <input id="m-name" name="name" type="text" required placeholder="e.g. Rajesh Gupta">
           </div>
           <div class="field">
-            <label for="m-phone" data-i18n="lbl_phone"></label>
+            <label for="m-phone" data-i18n="lbl_phone">WhatsApp Number</label>
             <input id="m-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
           </div>
         </div>
 
         <div class="field-row">
           <div class="field">
-            <label for="m-city" data-i18n="lbl_city"></label>
+            <label for="m-city" data-i18n="lbl_city">City</label>
             <input id="m-city" name="city" type="text" required placeholder="e.g. Jaipur">
           </div>
           <div class="field">
-            <label for="m-erp" data-i18n="lbl_erp"></label>
+            <label for="m-erp" data-i18n="lbl_erp">Billing Software</label>
             <select id="m-erp" name="software">
               <option value="Marg">Marg ERP</option>
               <option value="Tally">Tally</option>
@@ -912,23 +944,27 @@
           </div>
         </div>
 
-        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;" data-i18n="form_btn"></button>
-        <div class="form-fine" data-i18n="form_fine"></div>
+        <label style="display:block;margin:14px 0">Where did you hear about Ikai? (optional)
+              <select name="discovery"><option value="">Choose</option><option>ChatGPT</option><option>Gemini</option><option>Other AI</option><option>Search</option><option>Referral</option><option>Other</option></select>
+            </label>
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;" data-i18n="form_btn">Try for free →</button>
+        <div class="form-fine" data-i18n="form_fine">₹0 today · ₹499/mo after 30 days · Cancel anytime</div>
       </form>
 
       <div class="form-success" id="modal-form-success">
-        <h4 data-i18n="ok_h4"></h4>
-        <p data-i18n="ok_p"></p>
-        <a class="btn btn-primary btn-sm" id="modal-wa-fallback" href="https://wa.me/917838854327" target="_blank" rel="noopener" style="margin-top:16px;">Message us on WhatsApp →</a>
+        <h4 data-i18n="ok_h4">Trial request received</h4>
+        <p data-i18n="ok_p">Thank you. Our team will message you on WhatsApp shortly to connect your billing exports and activate your 1-month free trial.</p>
+        <a class="btn btn-primary btn-sm" href="mailto:ikaisupport@gmail.com?subject=Ikai%20trial%20support" style="margin-top:16px;">Email Ikai support</a>
       </div>
     </div>
   </div>
 
   <footer>
     <div class="wrap">
+      <nav class="guides" aria-label="Ikai guides"><a href="/pricing/">Pricing</a><a href="/whatsapp-invoice-copy/">Invoice help</a><a href="/integrations/marg/">Marg</a><a href="/integrations/tally/">Tally</a><a href="/pharma-erp/">Mobile ERP</a><a href="/security/">Data access</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
       <div class="foot-top">
         <div><strong>ikai</strong> · Smart counter automation for Indian pharma distributors</div>
-        <div><button type="button" onclick="openTrialModal()" style="background:none;border:0;font:inherit;color:var(--ink);font-weight:500;cursor:pointer;" data-i18n="nav_cta"></button></div>
+        <div><button type="button" onclick="openTrialModal()" style="background:none;border:0;font:inherit;color:var(--ink);font-weight:500;cursor:pointer;" data-i18n="nav_cta">Try for free</button></div>
       </div>
       <div class="foot-legal">
         ikai is an independent software platform and is not affiliated with Marg, Tally, or any third-party accounting or billing software vendor. All demos show sample data.
@@ -947,23 +983,23 @@
     const T = {
       en: {
         nav_reality: 'Why ikai', nav_product: 'Demos', nav_pricing: 'Pricing', nav_faq: 'FAQ', nav_cta: 'Try for free',
-        hero_h1: 'Stop losing 3 hours a day to “bill bhejo” calls and manual order typing.',
-        hero_sub: 'Keep Marg or Tally. Give chemists 3-second Bill & Ledger PDFs on your own WhatsApp, turn messy evening orders into clean drafts, and keep collections moving.',
+        hero_h1: 'WhatsApp orders and bill copies for pharma stockists',
+        hero_sub: 'Keep Marg or Tally. Give chemists Bill & Ledger PDFs on your own WhatsApp, turn messy evening orders into clean drafts, and keep collections moving.',
         hero_cta_1: 'Try for free →', hero_cta_2: 'Watch 15-sec demos',
         hero_fine: '₹0 for 30 days · Then ₹499/month · No card, no annual lock-in',
-        fact_1: 'Keep Marg or Tally', fact_2: 'Runs on your own WhatsApp', fact_3: '100% private party data',
+        fact_1: 'Keep Marg or Tally', fact_2: 'Runs on your own WhatsApp', fact_3: 'private party data',
         hero_cap: 'Tap screen to play · WhatsApp order parsing demo',
 
         hk_h2: 'Every pharma stockist loses margin to the same four daily bottlenecks.',
         hk_sub: 'In a 2–3% net-margin business, wasted counter hours, delayed khata reconciliation, and unnoticed expiry quietly eat your profit.',
         hk_1_t: '11:00 AM · BILLING DESK',
-        hk_1_p: '40+ interruptions a day: “Purana bill bhejo, ledger bhejo, balance kitna hai?”',
-        hk_1_f: '<strong>With ikai:</strong> Chemists message your WhatsApp and get verified GST Bill & Ledger PDFs in 3 seconds—your operator stays focused on billing.',
+        hk_1_p: '“Purana bill bhejo, ledger bhejo, balance kitna hai?”',
+        hk_1_f: '<strong>With ikai:</strong> Chemists message your WhatsApp and get verified GST Bill & Ledger PDFs—your operator stays focused on billing.',
         hk_2_t: '7:30 PM · DISPATCH CRUNCH',
-        hk_2_p: 'Delivery is waiting while your operator re-types 60 messy WhatsApp orders by hand.',
+        hk_2_p: 'Delivery is waiting while your operator re-types WhatsApp orders by hand.',
         hk_2_f: '<strong>With ikai:</strong> Abbreviated Hinglish messages and handwritten order photos convert into clean, SKU-matched order drafts in seconds.',
         hk_3_t: 'CREDIT CYCLE · WORKING CAPITAL',
-        hk_3_p: 'Payments slip by 10–15 days simply because the chemist doesn’t have an updated statement.',
+        hk_3_p: 'Payments slip simply because the chemist doesn’t have an updated statement.',
         hk_3_f: '<strong>With ikai:</strong> Instant access to verified bills and ledgers with 1-tap confirmation keeps accounts clear and speeds up collections.',
         hk_4_t: 'MONTH-END · SILENT LEAKAGE',
         hk_4_p: 'Short-expiry strips (<90 days) sit unnoticed until the return window closes, and DL/GST files stay incomplete.',
@@ -1002,26 +1038,26 @@
         faq_2_q: 'Is there any advance fee, card, or annual lock-in?',
         faq_2_a: 'No. Your first 30 days are completely free with ₹0 upfront. After that it is a simple ₹499/month—stop anytime with one message.',
         faq_3_q: 'Is ikai a B2B marketplace that exposes my buyers?',
-        faq_3_a: 'Never. Your party list, rates, and ledgers remain 100% private to your firm. We never share your chemists with other distributors.',
+        faq_3_a: 'Never. Your party list, rates, and ledgers remain private to your firm. We never share your chemists with other distributors.',
         faq_4_q: 'How do chemists and MRs use it? Do they need a new app?',
         faq_4_a: 'Zero app downloads. Both chemists and your field MRs use their regular WhatsApp to message your existing business number.'
       },
       hi: {
         nav_reality: 'Kyun ikai', nav_product: 'Demos', nav_pricing: 'Pricing', nav_faq: 'FAQ', nav_cta: 'Try for free',
-        hero_h1: 'Roz ke 3 ghante “bill bhejo” calls aur manual order typing mein mat gawayein.',
-        hero_sub: 'Marg ya Tally wahi rakhein. Apne WhatsApp par chemists ko 3 sec mein Bill/Ledger PDF dein, messy orders ko clean draft banayein, aur collections tez karein.',
+        hero_h1: 'Apna waqt “bill bhejo” calls aur manual order typing mein mat gawayein.',
+        hero_sub: 'Marg ya Tally wahi rakhein. Apne WhatsApp par chemists ko Bill/Ledger PDF dein, messy orders ko clean draft banayein, aur collections tez karein.',
         hero_cta_1: 'Try for free →', hero_cta_2: '15-sec demos dekhein',
         hero_fine: 'Pehle 30 din ₹0 · Uske baad sirf ₹499/mahina · Koi lock-in nahi',
-        fact_1: 'Marg ya Tally wahi rahega', fact_2: 'Aapke apne WhatsApp par', fact_3: '100% private party data',
+        fact_1: 'Marg ya Tally wahi rahega', fact_2: 'Aapke apne WhatsApp par', fact_3: 'private party data',
         hero_cap: 'Play karne ke liye tap karein · WhatsApp order demo',
 
         hk_h2: 'Har pharma distributor ka margin inhi 4 roz ki dikkato mein atakta hai.',
         hk_sub: '2–3% net-margin ke business mein counter ka waste time, slow khata milan, aur short-expiry seedha profit kha jaate hain.',
         hk_1_t: 'SUBAH 11:00 · BILLING DESK',
-        hk_1_p: 'Roz 40+ calls: “Purana bill bhejo, ledger bhejo, balance kitna hai?”',
-        hk_1_f: '<strong>ikai ke saath:</strong> Chemist aapke WhatsApp par message karta hai aur 3 second mein verified Bill & Ledger PDF le leta hai—operator ka flow nahi toot’ta.',
+        hk_1_p: '“Purana bill bhejo, ledger bhejo, balance kitna hai?”',
+        hk_1_f: '<strong>ikai ke saath:</strong> Chemist aapke WhatsApp par message karta hai aur verified Bill & Ledger PDF le leta hai—operator ka flow nahi toot’ta.',
         hk_2_t: 'SHAAM 7:30 · DISPATCH CRUNCH',
-        hk_2_p: 'Delivery boy wait kar raha hai aur operator 60 messy WhatsApp orders haath se type kar raha hai.',
+        hk_2_p: 'Delivery boy wait kar raha hai aur operator WhatsApp orders haath se type kar raha hai.',
         hk_2_f: '<strong>ikai ke saath:</strong> Short Hinglish messages aur haath se likhe order photos seconds mein clean, SKU-matched draft ban jaate hain.',
         hk_3_t: 'CREDIT CYCLE · WORKING CAPITAL',
         hk_3_p: 'Updated statement time par na milne se market ka paisa 10–15 din late aata hai.',
@@ -1063,24 +1099,24 @@
         faq_2_q: 'Kya koi advance, card ya annual lock-in hai?',
         faq_2_a: 'Nahi. Pehle 30 din ₹0 hain. Uske baad sirf ₹499/mahina—jab chahein 1 message mein band kar sakte hain.',
         faq_3_q: 'Kya ikai koi B2B marketplace hai jo mere customers kisi aur ko dikhayega?',
-        faq_3_a: 'Kabhi nahi. Aapki party list, rates aur khata 100% private rehta hai. Hum kabhi aapke chemists kisi aur distributor ko nahi dikhate.',
+        faq_3_a: 'Kabhi nahi. Aapki party list, rates aur khata private rehta hai. Hum kabhi aapke chemists kisi aur distributor ko nahi dikhate.',
         faq_4_q: 'Kya chemists ya MRs ko koi naya app download karna padega?',
         faq_4_a: 'Bilkul nahi. Chemists aur field MRs apne normal WhatsApp se hi aapke business number par message karte hain.'
       },
       'hi-dev': {
         nav_reality: 'क्यों इकाई', nav_product: 'डेमो', nav_pricing: 'कीमत', nav_faq: 'सवाल', nav_cta: 'फ्री ट्राय करें',
-        hero_h1: 'रोज़ के 3 घंटे “बिल भेजो” कॉल और मैनुअल ऑर्डर टाइपिंग में न गंवाएं।',
-        hero_sub: 'Marg या Tally वही रखें। अपने WhatsApp पर केमिस्ट को 3 सेकंड में बिल/खाता PDF दें, WhatsApp ऑर्डर साफ ड्राफ्ट बनाएं, और कलेक्शन तेज़ करें।',
+        hero_h1: 'अपना समय “बिल भेजो” कॉल और मैनुअल ऑर्डर टाइपिंग में न गंवाएं।',
+        hero_sub: 'Marg या Tally वही रखें। अपने WhatsApp पर केमिस्ट को बिल/खाता PDF दें, WhatsApp ऑर्डर साफ ड्राफ्ट बनाएं, और कलेक्शन तेज़ करें।',
         hero_cta_1: 'फ्री ट्राय करें →', hero_cta_2: '15-सेकंड डेमो देखें',
         hero_fine: 'पहले 30 दिन ₹0 · उसके बाद सिर्फ़ ₹499/महीना · कोई लॉक-इन नहीं',
-        fact_1: 'Marg या Tally वही रहेगा', fact_2: 'आपके अपने WhatsApp नंबर पर', fact_3: '100% प्राइवेट पार्टी डेटा',
+        fact_1: 'Marg या Tally वही रहेगा', fact_2: 'आपके अपने WhatsApp नंबर पर', fact_3: 'प्राइवेट पार्टी डेटा',
         hero_cap: 'प्ले करने के लिए टैप करें · WhatsApp ऑर्डर डेमो',
 
         hk_h2: 'हर फार्मा डिस्ट्रीब्यूटर का मुनाफ़ा इन्हीं 4 रोज़ की दिक्कतों में अटकता है।',
         hk_sub: '2–3% नेट-मार्जिन के काम में काउंटर का बर्बाद समय, देरी से खाता मिलान और शॉर्ट-एक्सपायरी सीधा मुनाफ़ा कम करते हैं।',
         hk_1_t: 'सुबह 11:00 · बिलिंग डेस्क',
-        hk_1_p: 'रोज़ 40+ कॉल: “पुराना बिल भेजो, खाता भेजो, बैलेंस कितना है?”',
-        hk_1_f: '<strong>इकाई के साथ:</strong> केमिस्ट आपके WhatsApp पर मैसेज करता है और 3 सेकंड में वेरिफाइड बिल व खाता PDF पा लेता है—ऑपरेटर का काम नहीं रुकता।',
+        hk_1_p: '“पुराना बिल भेजो, खाता भेजो, बैलेंस कितना है?”',
+        hk_1_f: '<strong>इकाई के साथ:</strong> केमिस्ट आपके WhatsApp पर मैसेज करता है और वेरिफाइड बिल व खाता PDF पा लेता है—ऑपरेटर का काम नहीं रुकता।',
         hk_2_t: 'शाम 7:30 · डिस्पैच का समय',
         hk_2_p: 'डिलीवरी बॉय इंतज़ार कर रहा है और ऑपरेटर 60 WhatsApp ऑर्डर हाथ से टाइप कर रहा है।',
         hk_2_f: '<strong>इकाई के साथ:</strong> शॉर्ट Hinglish मैसेज और हाथ से लिखे ऑर्डर फोटो सेकंडों में साफ, SKU-मैच्ड ड्राफ्ट बन जाते हैं।',
@@ -1124,7 +1160,7 @@
         faq_2_q: 'क्या कोई एडवांस, कार्ड या सालाना लॉक-इन है?',
         faq_2_a: 'नहीं। पहले 30 दिन बिल्कुल फ्री हैं। उसके बाद सिर्फ़ ₹499/महीना—जब चाहें 1 मैसेज में बंद कर सकते हैं।',
         faq_3_q: 'क्या इकाई कोई B2B मार्केटप्लेस है जो मेरे ग्राहक दूसरों को दिखाएगा?',
-        faq_3_a: 'कभी नहीं। आपकी पार्टी लिस्ट, रेट्स और खाता 100% प्राइवेट रहता है। हम आपके केमिस्ट कभी किसी दूसरे डिस्ट्रीब्यूटर को नहीं दिखाते।',
+        faq_3_a: 'कभी नहीं। आपकी पार्टी लिस्ट, रेट्स और खाता प्राइवेट रहता है। हम आपके केमिस्ट कभी किसी दूसरे डिस्ट्रीब्यूटर को नहीं दिखाते।',
         faq_4_q: 'क्या केमिस्ट या MR को कोई नया ऐप डाउनलोड करना पड़ेगा?',
         faq_4_a: 'बिल्कुल नहीं। केमिस्ट और फील्ड MR अपने सामान्य WhatsApp से ही आपके बिज़नेस नंबर पर मैसेज करते हैं।'
       }
@@ -1263,12 +1299,15 @@
       e.preventDefault();
       const form = e.target;
       const btn = form.querySelector('button[type="submit"]');
+      const submitLabel = btn?.textContent;
       if (btn) {
         btn.disabled = true;
         btn.textContent = 'Submitting...';
       }
 
       const data = Object.fromEntries(new FormData(form).entries());
+      const guide = new URLSearchParams(location.search).get('from');
+      const referrer = document.referrer ? new URL(document.referrer).hostname : '';
       const payload = {
         _subject: 'New ikai Free Trial Request — ' + (data.firm || 'Distributor'),
         _template: 'table',
@@ -1278,6 +1317,9 @@
         whatsapp_number: data.phone,
         city: data.city,
         billing_software: data.software,
+        discovery: data.discovery || 'Unspecified',
+        guide: ["pricing", "whatsapp-invoice-copy", "integrations/marg", "integrations/tally", "pharma-erp", "security"].includes(guide) ? guide : 'home',
+        referral_host: referrer,
         language: lang
       };
 
@@ -1287,19 +1329,15 @@
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(payload)
         });
-        if (!res.ok) throw new Error('Request failed');
+        if (!res.ok || String((await res.json()).success) !== 'true') throw new Error('Request failed');
       } catch (err) {
-        console.error('Signup submit error:', err);
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = submitLabel;
+        }
+        alert('Please retry or email ikaisupport@gmail.com for help.');
+        return;
       }
-
-      const waText = encodeURIComponent(
-        'Hi ikai team, please activate my 1-month free trial. Firm: ' + (data.firm || '') +
-        ', Name: ' + (data.name || '') +
-        ', City: ' + (data.city || '') +
-        ', Software: ' + (data.software || '')
-      );
-      const waLink = document.getElementById(source === 'modal' ? 'modal-wa-fallback' : 'form-wa-fallback');
-      if (waLink) waLink.href = 'https://wa.me/917838854327?text=' + waText;
 
       form.style.display = 'none';
       const successId = source === 'modal' ? 'modal-form-success' : 'form-success';
