@@ -651,6 +651,8 @@
     }
   ]
 }</script>
+<link rel="stylesheet" href="/counter.css">
+  <script defer src="/counter.js"></script>
 </head>
 <body>
 
@@ -690,12 +692,12 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <h1 data-i18n="hero_h1">WhatsApp orders and bill copies for pharma stockists</h1>
-          <p class="hero-lead" data-i18n="hero_sub">Keep Marg or Tally. Give chemists Bill & Ledger PDFs on your own WhatsApp, turn messy evening orders into clean drafts, and keep collections moving.</p>
+          <h1 data-i18n="hero_h1">Pharma orders in. <em>Less typing.</em></h1>
+          <p class="hero-lead" data-i18n="hero_sub">Turn WhatsApp orders into drafts and let chemists request bills and ledgers from their phones. Keep billing in Marg or Tally.</p>
 
           <div class="hero-actions">
             <button type="button" class="btn btn-primary" onclick="openTrialModal()" data-i18n="hero_cta_1">Try for free →</button>
-            <a class="btn btn-secondary" href="#product" data-i18n="hero_cta_2">Watch 15-sec demos</a>
+            <a class="btn btn-secondary" href="#counter" data-i18n="hero_cta_2">Try a sample</a>
           </div>
           <a href="/whatsapp-invoice-copy/" style="display:inline-block;padding:12px 0;color:#1d4ed8">Need a copy of your invoice?</a>
           <div class="hero-fine" data-i18n="hero_fine">₹0 for 30 days · Then ₹499/month · No card, no annual lock-in</div>
@@ -707,20 +709,48 @@
           </div>
         </div>
 
-        <div class="device-col">
-          <div class="phone-chassis">
-            <div class="phone-screen" role="button" tabindex="0" aria-label="Play WhatsApp order demo" onclick="togglePhonePlay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePhonePlay(this);}">
-              <div class="phone-status">
-                <span>9:41</span>
-                <span class="phone-island"></span>
-                <span class="phone-icons"><svg width="13" height="10" viewBox="0 0 13 10" fill="currentColor"><rect x="0" y="6.5" width="2.1" height="3.5" rx="0.5"/><rect x="3.4" y="4.5" width="2.1" height="5.5" rx="0.5"/><rect x="6.8" y="2.2" width="2.1" height="7.8" rx="0.5"/><rect x="10.2" y="0" width="2.1" height="10" rx="0.5"/></svg><svg width="12" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 3.2C4.3 0.3 9.7 0.3 13 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M3.4 5.7C5.4 3.9 8.6 3.9 10.6 5.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7" cy="8.5" r="1.2" fill="currentColor"/></svg><svg width="19" height="10" viewBox="0 0 21 11" fill="none"><rect x="0.7" y="0.7" width="16.6" height="9.6" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="12.2" height="6.2" rx="1.1" fill="currentColor"/><path d="M19 3.6v3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-              </div>
-              <video playsinline muted loop preload="metadata" src="https://cdn.jsdelivr.net/gh/vikasgargbear/getikai-website@main/videos/whatsapp-order-demo.mp4#t=8"></video>
-              <div class="phone-play"><div class="phone-play-btn">▶</div></div>
-              <div class="phone-homebar"></div>
-            </div>
-          </div>
-          <div class="device-caption" data-i18n="hero_cap">Tap screen to play · WhatsApp order parsing demo</div>
+        <figure class="portrait">
+          <img src="images/stockist.webp" width="1050" height="1050" alt="A stockist reading an order at her billing desk">
+          <figcaption><strong>City Medical · 6:14 PM</strong>10 cotton rolls, 6 bandages bhej do</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="counter">
+      <div class="wrap">
+        <span class="counter-label" data-i18n="sample">Interactive demo · Sample data only</span>
+        <h2 data-i18n="try">What’s on your desk today?</h2>
+        <div class="roles">
+          <button data-role="stockist" aria-pressed="true" data-i18n="orders">Orders</button>
+          <button data-role="chemist" aria-pressed="false" data-i18n="bills">Bill copies</button>
+          <button data-role="field" aria-pressed="false" data-i18n="field">Field sales</button>
+        </div>
+        <div class="stage">
+          <img src="images/stockist.webp" alt="">
+          <form id="stockist">
+            <label><span data-i18n="message">Edit the WhatsApp order. End each line with a quantity and unit.</span>
+              <textarea name="message" rows="3" maxlength="420">Cotton 10 rolls
+Bandages 6 pcs</textarea>
+            </label>
+            <button class="btn btn-primary" data-i18n="draft">Preview draft</button>
+            <output aria-live="polite"></output>
+          </form>
+          <form id="chemist" hidden>
+            <label><span data-i18n="lookup">Enter sample bill number 1248 or 1251</span>
+              <input name="bill" inputmode="numeric" value="1248" maxlength="8">
+            </label>
+            <button class="btn btn-primary" data-i18n="find">Find sample invoice</button>
+            <output aria-live="polite"></output>
+          </form>
+          <form id="field" hidden>
+            <label><span data-i18n="item">Item</span>
+              <select name="item"><option value="cotton">Cotton rolls</option><option value="bandage">Bandages</option></select>
+            </label>
+            <label><span data-i18n="quantity">Quantity requested</span>
+              <input type="number" required min="1" max="9999" value="10" name="qty">
+            </label>
+            <button class="btn btn-primary" data-i18n="check">Check batches</button>
+            <output aria-live="polite"></output>
+          </form>
         </div>
       </div>
     </section>
@@ -728,8 +758,8 @@
     <!-- REAL COUNTER PAIN-POINT HOOKS -->
     <section id="reality" class="hooks-sec">
       <div class="wrap">
-        <h2 class="sec-title" data-i18n="hk_h2">Every pharma stockist loses margin to the same four daily bottlenecks.</h2>
-        <p class="sec-sub" data-i18n="hk_sub">In a 2–3% net-margin business, wasted counter hours, delayed khata reconciliation, and unnoticed expiry quietly eat your profit.</p>
+        <h2 class="sec-title" data-i18n="hk_h2">A day at the stockist’s counter</h2>
+        <p class="sec-sub" data-i18n="hk_sub">From the first bill request to evening dispatch, see how your team can handle the work from a phone.</p>
 
         <div class="hooks-grid">
           <div class="hook-cell">
@@ -973,7 +1003,7 @@
   </footer>
 
   <script>
-    const CDN = 'https://cdn.jsdelivr.net/gh/vikasgargbear/getikai-website@main/videos/';
+    const CDN = '/videos/';
     // Sends trial requests directly to ikaisupport@gmail.com via FormSubmit.co
     const SIGNUP_ENDPOINT = 'https://formsubmit.co/ajax/ikaisupport@gmail.com';
 
@@ -983,15 +1013,15 @@
     const T = {
       en: {
         nav_reality: 'Why ikai', nav_product: 'Demos', nav_pricing: 'Pricing', nav_faq: 'FAQ', nav_cta: 'Try for free',
-        hero_h1: 'WhatsApp orders and bill copies for pharma stockists',
-        hero_sub: 'Keep Marg or Tally. Give chemists Bill & Ledger PDFs on your own WhatsApp, turn messy evening orders into clean drafts, and keep collections moving.',
-        hero_cta_1: 'Try for free →', hero_cta_2: 'Watch 15-sec demos',
+        hero_h1: 'Pharma orders in. <em>Less typing.</em>',
+        hero_sub: 'Turn WhatsApp orders into drafts and let chemists request bills and ledgers from their phones. Keep billing in Marg or Tally.',
+        hero_cta_1: 'Try for free →', hero_cta_2: 'Try a sample',
         hero_fine: '₹0 for 30 days · Then ₹499/month · No card, no annual lock-in',
         fact_1: 'Keep Marg or Tally', fact_2: 'Runs on your own WhatsApp', fact_3: 'private party data',
         hero_cap: 'Tap screen to play · WhatsApp order parsing demo',
 
-        hk_h2: 'Every pharma stockist loses margin to the same four daily bottlenecks.',
-        hk_sub: 'In a 2–3% net-margin business, wasted counter hours, delayed khata reconciliation, and unnoticed expiry quietly eat your profit.',
+        hk_h2: 'A day at the stockist’s counter',
+        hk_sub: 'From the first bill request to evening dispatch, see how your team can handle the work from a phone.',
         hk_1_t: '11:00 AM · BILLING DESK',
         hk_1_p: '“Purana bill bhejo, ledger bhejo, balance kitna hai?”',
         hk_1_f: '<strong>With ikai:</strong> Chemists message your WhatsApp and get verified GST Bill & Ledger PDFs—your operator stays focused on billing.',
@@ -1046,7 +1076,7 @@
         nav_reality: 'Kyun ikai', nav_product: 'Demos', nav_pricing: 'Pricing', nav_faq: 'FAQ', nav_cta: 'Try for free',
         hero_h1: 'Apna waqt “bill bhejo” calls aur manual order typing mein mat gawayein.',
         hero_sub: 'Marg ya Tally wahi rakhein. Apne WhatsApp par chemists ko Bill/Ledger PDF dein, messy orders ko clean draft banayein, aur collections tez karein.',
-        hero_cta_1: 'Try for free →', hero_cta_2: '15-sec demos dekhein',
+        hero_cta_1: 'Try for free →', hero_cta_2: 'Demo try karein',
         hero_fine: 'Pehle 30 din ₹0 · Uske baad sirf ₹499/mahina · Koi lock-in nahi',
         fact_1: 'Marg ya Tally wahi rahega', fact_2: 'Aapke apne WhatsApp par', fact_3: 'private party data',
         hero_cap: 'Play karne ke liye tap karein · WhatsApp order demo',
@@ -1107,7 +1137,7 @@
         nav_reality: 'क्यों इकाई', nav_product: 'डेमो', nav_pricing: 'कीमत', nav_faq: 'सवाल', nav_cta: 'फ्री ट्राय करें',
         hero_h1: 'अपना समय “बिल भेजो” कॉल और मैनुअल ऑर्डर टाइपिंग में न गंवाएं।',
         hero_sub: 'Marg या Tally वही रखें। अपने WhatsApp पर केमिस्ट को बिल/खाता PDF दें, WhatsApp ऑर्डर साफ ड्राफ्ट बनाएं, और कलेक्शन तेज़ करें।',
-        hero_cta_1: 'फ्री ट्राय करें →', hero_cta_2: '15-सेकंड डेमो देखें',
+        hero_cta_1: 'फ्री ट्राय करें →', hero_cta_2: 'डेमो आज़माएँ',
         hero_fine: 'पहले 30 दिन ₹0 · उसके बाद सिर्फ़ ₹499/महीना · कोई लॉक-इन नहीं',
         fact_1: 'Marg या Tally वही रहेगा', fact_2: 'आपके अपने WhatsApp नंबर पर', fact_3: 'प्राइवेट पार्टी डेटा',
         hero_cap: 'प्ले करने के लिए टैप करें · WhatsApp ऑर्डर डेमो',
@@ -1353,6 +1383,37 @@
 
     let savedLang = 'en';
     try { savedLang = localStorage.getItem('ikai_lang') || 'en'; } catch (_) {}
+    Object.assign(T['hi'], {
+      "sample": "Demo · Sample data",
+      "try": "Aaj kya karna hai?",
+      "orders": "Orders",
+      "bills": "Bill copy",
+      "field": "Field sales",
+      "message": "Order badlein. Har line ke end mein quantity aur unit likhein.",
+      "draft": "Draft dekhein",
+      "lookup": "Sample bill number 1248 ya 1251 daalein",
+      "find": "Bill dekhein",
+      "item": "Item",
+      "quantity": "Kitne chahiye?",
+      "check": "Batch check karein"
+});
+    Object.assign(T['hi-dev'], {
+      "sample": "डेमो · उदाहरण के आँकड़े",
+      "try": "आज क्या करना है?",
+      "orders": "ऑर्डर",
+      "bills": "बिल कॉपी",
+      "field": "फील्ड सेल्स",
+      "message": "ऑर्डर बदलें। हर लाइन के अंत में मात्रा और यूनिट लिखें।",
+      "draft": "ड्राफ्ट देखें",
+      "lookup": "उदाहरण बिल नंबर 1248 या 1251 डालें",
+      "find": "बिल देखें",
+      "item": "सामान",
+      "quantity": "कितने चाहिए?",
+      "check": "बैच जाँचें"
+});
+    for (const label of document.querySelectorAll('#counter [data-i18n]')) {
+      T.en[label.dataset.i18n] = label.textContent;
+    }
     setLang(savedLang);
   </script>
 </body>

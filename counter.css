@@ -1,0 +1,38 @@
+.hero {background:#fbf9f3;padding:clamp(36px,5vw,76px) 0}
+.hero-grid {grid-template-columns:1fr 1fr;gap:5%}
+.hero h1 {font-size:clamp(39px,4.7vw,70px);line-height:1.08;letter-spacing:-.035em;font-weight:650;text-wrap:balance}
+.hero h1 em {font-style:normal;color:#1d4ed8}
+.hero .hero-lead {font-size:clamp(17px,1.5vw,20px)}
+.hero .hero-facts {display:none}
+.portrait {position:relative;margin:0}
+.portrait img {display:block;width:100%;border-radius:50% 50% 18px 18px;aspect-ratio:1;object-fit:cover}
+.portrait figcaption {position:absolute;bottom:6%;left:-4%;padding:15px 20px;background:white;border-radius:15px 15px 15px 2px;box-shadow:0 7px 36px #14204429;max-width:94%;font-size:16px}
+.portrait strong,.counter-label {display:block;color:#1d4ed8;font-weight:700;margin-bottom:6px}
+#counter {background:#102857;color:white;padding:clamp(36px,6vw,88px) 0;scroll-margin-top:70px}
+#counter h2 {color:white;font-size:clamp(28px,3.7vw,48px);line-height:1.15;letter-spacing:-.025em}
+#counter .counter-label {color:#ffbb78}
+.roles {display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.roles button {border-radius:30px;min-height:44px;padding:9px 16px;background:transparent;color:white;border:1px solid #8fa1bf;cursor:pointer;font:inherit}
+.roles button[aria-pressed=true] {color:#102857;background:#fff}
+.stage {display:grid;grid-template-columns:1.1fr 1fr;border-radius:20px;overflow:hidden;background:white;color:#102857}
+.stage img {width:100%;height:100%;min-height:300px;object-fit:cover}
+.stage form {min-width:0;padding:clamp(20px,3vw,40px)}
+.stage label {display:block;font-size:17px;font-weight:600}
+.stage :is(input,textarea,select) {display:block;width:100%;border:1px solid #b8c5d4;color:#162648;background:#f5f8fe;font:inherit;font-size:16px;line-height:1.5;border-radius:10px;padding:12px;margin:8px 0 14px}
+.stage output {display:block;white-space:pre-line;overflow-wrap:anywhere;font-weight:600;line-height:1.65;margin-top:12px}
+#counter button:focus-visible {outline:3px solid #ffac5d;outline-offset:3px}
+.hooks-sec .wrap {background:url(images/bharat-network-map.jpg) right top / 28% auto no-repeat}
+.hooks-sec .sec-title,.hooks-sec .sec-sub {max-width:66%;margin-left:0;text-align:left}
+.hooks-sec .hooks-grid {margin-top:54px}
+.hook-cell,.signup-card,.plan-card {border-radius:18px}
+.walkthrough {background:#f2f6ff}
+@media(max-width:860px){
+ .hero-grid,.stage {grid-template-columns:1fr;gap:0}
+ .portrait {margin:24px auto 0;width:min(100%,480px)}
+ .portrait figcaption {left:4%;font-size:14px}
+ .stage img {height:auto;min-height:0;aspect-ratio:2}
+ .roles button {padding:7px 12px;font-size:14px}
+ .hooks-sec .wrap {background-size:160px;background-position:center top;padding-top:128px}
+ .hooks-sec .sec-title,.hooks-sec .sec-sub {max-width:100%}
+ .hooks-sec .hooks-grid {margin-top:24px}
+}
