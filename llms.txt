@@ -20,6 +20,12 @@
 - [Install Ikai Windows App](https://support.getikai.com/#windows-setup): Single installer for Desktop App, 15-minute Marg & Tally sync, and WhatsApp Bill Printer.
 - [Customer GST & Drug Licence KYC](https://support.getikai.com/#customer-kyc): Collect missing GSTIN, DL photos, and shop GPS pins in 30 seconds on WhatsApp.
 - [Publish Distributor Website](https://support.getikai.com/#distributor-website): Publish a B2B storefront at yourfirm.getikai.com with CSV/Excel/PDF catalogue drop.
+- [Sales Return & Credit Note (CN)](https://support.getikai.com/#sales-return-cn): Process returned medicines, reverse GST, and credit the party's ledger.
+- [Delivery Challan](https://support.getikai.com/#delivery-challan): Dispatch goods on a challan and convert to a GST Sales Invoice in 1 click.
+- [Sales Order (SO) & WhatsApp Orders](https://support.getikai.com/#sales-order): Convert pasted WhatsApp texts or order photos into structured Sales Orders.
+- [Purchase Order (PO) vs. GRN vs. Purchase Invoice](https://support.getikai.com/#purchase-flow): Clear breakdown of PO, Goods Receipt (GRN), and Supplier Purchase Invoice.
+- [Purchase Return & Debit Note (DN)](https://support.getikai.com/#purchase-return-dn): Return expired or damaged batches to suppliers and track credit claims.
+- [Customer Receipts & Supplier Payments](https://support.getikai.com/#record-receipt-payment): Record Cash, UPI, NEFT, or Cheque receipts and send WhatsApp confirmations.
 
 ## Positioning & Privacy
 - Keep Marg or Tally, or move to Ikai's full native ERP whenever ready — your choice.

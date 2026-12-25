@@ -59,3 +59,34 @@ Tip: If a purchase bill is still pending, Ikai highlights the stock gap clearly 
 2. Turn on "Publish website publicly" and choose your address (e.g. yourfirm.getikai.com) or add your custom domain.
 3. Pick a template (Pharma Distributor or Clean Wholesale Catalogue), confirm your WhatsApp enquiry number, and click Save & publish.
 4. Optional: Drop a CSV, Excel, or Visual Aid PDF in the Catalogue Drop box to publish your product list automatically.
+
+## Guide 9: How to process a Sales Return and issue a Credit Note (CN)
+1. Open Returns (or Credit / Debit Notes) from the main menu in Ikai.
+2. Select the Customer (Party) and pick the original Sales Invoice.
+3. Choose the returned item(s), batch number, quantity, and return reason (saleable vs. expired/damaged).
+4. Review the GST reversal and Credit Note total, then click Issue Credit Note and share the PDF on WhatsApp.
+
+## Guide 10: How to create a Delivery Challan and convert to an Invoice
+1. Go to Sales -> Delivery Challan, select the Party, add items with batch and quantity, and click Save Challan.
+2. Print or share the Delivery Challan PDF for dispatch.
+3. When ready to bill, open the pending Challan and click Convert to Sales Invoice (items and batches copy over automatically).
+
+## Guide 11: How to create a Sales Order (SO) or paste a WhatsApp order
+1. Go to Sales -> Sales Order and select the Party.
+2. Add items manually OR paste their WhatsApp order text / upload a handwritten order photo.
+3. Review matched items and quantities, click Save Sales Order, and convert to a Sales Invoice or Challan when ready to dispatch.
+
+## Guide 12: Purchase Order (PO) vs. GRN vs. Purchase Invoice
+- Purchase Order (PO): Request sent to a supplier for stock. Does NOT change stock or accounting.
+- Goods Receipt (GRN): Optional godown inward step when boxes arrive before the final GST bill. Adds physical batch stock.
+- Purchase Invoice (Supplier Bill): Official supplier GST bill. Adds batch stock (expiry, rate, MRP), records Input GST (ITC), and updates supplier ledger payable.
+
+## Guide 13: How to do a Purchase Return / Debit Note (DN) to a supplier
+1. Open Returns -> Purchase Return / Debit Note, select the Supplier and original Purchase Invoice/batch.
+2. Enter return quantity and reason (Expired, Near-Expiry, Damaged, or Rate Difference).
+3. Save and share the Debit Note PDF on WhatsApp to claim supplier credit.
+
+## Guide 14: How to record a Customer Receipt or Supplier Payment
+1. For customer receipts: Go to Payments -> Payment Entry, select the Customer, enter Amount and Mode (Cash, UPI, Bank, Cheque), and click Save.
+2. For supplier payments: Go to Payments -> Supplier Payment, select the Supplier, enter amount & mode, and save.
+3. Tap Share Receipt on WhatsApp for instant confirmation.
