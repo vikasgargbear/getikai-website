@@ -1,10 +1,11 @@
 // Client-side debounced search + strictly grounded Help Assistant (connects to optional Worker or local guide matcher)
 (function () {
-  const WORKER_ENDPOINT = window.IKAI_HELP_API || ''; // e.g. 'https://help-api.getikai.com/ask' once deployed
+  const WORKER_ENDPOINT = window.IKAI_HELP_API || 'https://api.getikai.com/api/public/help-ask';
   let lang = 'hi';
   let activeCat = 'All';
   let searchTerm = '';
   let debounceTimer = null;
+  const chatHistory = [];
 
   const BLOCKED_TECH_PATTERNS = /\b(source code|database|sql|postgres|supabase|railway|cloudflare|api key|secret|token|password|prompt|system prompt|architecture|backend|schema|table name|internal|env var|rls)\b/i;
 
@@ -181,24 +182,44 @@
 
     // Hard client-side boundary (backed by server-side boundary in Worker)
     if (BLOCKED_TECH_PATTERNS.test(q)) {
-      appendMsg('I can only help with day-to-day Ikai usage (billing, WhatsApp bills, collections, sync, and stock). For account questions, email <a href="mailto:support@getikai.com">support@getikai.com</a>.', 'bot');
+      appendMsg('Main sirf Ikai ke rozana use (billing, WhatsApp bills, collections, sync aur stock) mein madad kar sakta hoon. Account help ke liye <a href="mailto:support@getikai.com">support@getikai.com</a> par email karein.', 'bot');
       return;
     }
 
+    const waHandoffHtml = (issueText) => {
+      const msg = encodeURIComponent('Hi Ikai Support, mujhe madad chahiye: ' + issueText);
+      return `<br><br><a class="btn btn-primary" style="display:inline-flex;background:#15803d;color:#fff;padding:7px 12px;border-radius:8px;font-size:12.5px;text-decoration:none;margin-top:4px;" href="https://wa.me/917838854327?text=${msg}" target="_blank" rel="noopener">WhatsApp Support par baat karein →</a>`;
+    };
+
+    const guidesContext = getGuides()
+      .map(g => `${g.title} (${g.category}): ${g.summary} Steps: ${(g.steps || []).join(' | ')}`)
+      .join('\n')
+      .slice(0, 4800);
+
     if (WORKER_ENDPOINT) {
-      const thinking = appendMsg('Checking Ikai guides…', 'bot');
+      const thinking = appendMsg('Soch raha hoon...', 'bot');
       try {
         const res = await fetch(WORKER_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question: q, lang })
+          body: JSON.stringify({
+            question: q,
+            history: chatHistory.slice(-6),
+            context: guidesContext,
+            lang
+          })
         });
         const data = await res.json();
         if (res.ok && data.answer) {
-          thinking.innerHTML = escapeHtml(data.answer).replace(/\n/g, '<br>') +
-            (data.guideId ? `<br><br><a href="#" onclick="openGuide('${escapeHtml(data.guideId)}');return false;">Open step-by-step guide →</a>` : '');
+          chatHistory.push({ role: 'user', text: q });
+          chatHistory.push({ role: 'model', text: data.answer });
+          const formatted = escapeHtml(data.answer)
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\n/g, '<br>');
+          thinking.innerHTML = formatted + (data.escalate ? waHandoffHtml(q) : '');
           return;
         }
+        thinking.remove();
       } catch (_) {
         thinking.remove();
       }
@@ -207,13 +228,21 @@
     const match = matchLocalGuide(q);
     if (match) {
       const stepsHtml = match.steps.slice(0, 3).map((s, i) => `${i + 1}. ${escapeHtml(s)}`).join('<br>');
+      const title = lang === 'hi' && match.title_hi ? match.title_hi : match.title;
+      chatHistory.push({ role: 'user', text: q });
+      chatHistory.push({ role: 'model', text: title });
       appendMsg(
-        `<strong>${escapeHtml(match.title)}</strong><br><br>${stepsHtml}<br><br>` +
-        `<a href="#" onclick="openGuide('${match.id}');return false;">View full guide (${match.steps.length} steps) →</a>`,
+        `<strong>${escapeHtml(title)}</strong><br><br>${stepsHtml}<br><br>` +
+        `<a href="#" onclick="openGuide('${match.id}');return false;">Poora guide dekhein (${match.steps.length} steps) →</a>` +
+        waHandoffHtml(q),
         'bot'
       );
     } else {
-      appendMsg('I couldn’t find an exact guide for that yet. Try searching with keywords like <em>invoice</em>, <em>Ctrl+P</em>, <em>Tally</em>, or <em>negative stock</em>, or email <a href="mailto:support@getikai.com">support@getikai.com</a>.', 'bot');
+      appendMsg(
+        'Lagta hai aapko is par direct help chahiye. Neeche click karke WhatsApp Support par apna issue ya screenshot bhej dein, hamari team turant madad karegi.' +
+        waHandoffHtml(q),
+        'bot'
+      );
     }
   };
 
