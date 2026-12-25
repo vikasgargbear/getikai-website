@@ -1903,11 +1903,13 @@
       const ctaEl = document.getElementById(source === 'modal' ? 'modal-device-cta' : 'inline-device-cta');
       if (ctaEl) {
         ctaEl.innerHTML =
-          '<a class="btn btn-primary" style="width:100%;" href="' + target.href + '"' +
-            (target.kind === 'windows' ? ' download="Ikai-Setup-1.0.0.exe"' : ' target="_blank" rel="noopener"') + '>' +
-            target.label + '</a>' +
-          '<a class="btn btn-wa btn-sm" style="width:100%;" href="https://wa.me/917838854327?text=' + waText + '" target="_blank" rel="noopener">Activate faster on WhatsApp</a>' +
-          '<a style="font-size:13px;color:var(--ikai-navy);font-weight:600;margin-top:4px;" href="' + target.secondaryHref + '" target="_blank" rel="noopener">' + target.secondaryLabel + '</a>';
+          '<a class="btn btn-primary" style="width:100%;" href="https://app.getikai.com/downloads/Ikai-Setup.exe" download="Ikai-Setup.exe">Download Windows App (for billing PC)</a>' +
+          '<a class="btn btn-secondary" style="width:100%;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;" href="https://play.google.com/store/apps/details?id=com.ikai.ai" target="_blank" rel="noopener">Download Mobile App (Android)</a>' +
+          '<div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:13px;">' +
+            '<a style="color:var(--ikai-navy);font-weight:600;" href="https://app.getikai.com/" target="_blank" rel="noopener">Open Web App →</a>' +
+            '<span style="color:#cbd5e1;">·</span>' +
+            '<a style="color:#15803d;font-weight:600;" href="https://wa.me/917838854327?text=' + waText + '" target="_blank" rel="noopener">Support on WhatsApp</a>' +
+          '</div>';
       }
 
       form.style.display = 'none';
