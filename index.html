@@ -629,6 +629,23 @@
     .form-success h4 { font-size: 18px; font-weight: 700; color: var(--ikai-navy); margin-bottom: 6px; }
     .form-success p { font-size: 14px; color: var(--ink-2); }
 
+    /* Support Highlight Band */
+    .support-band {
+      margin-top: 32px;
+      padding: 24px 28px;
+      border-radius: 12px;
+      border: 1px solid #c7d2fe;
+      background: var(--ikai-navy-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .support-band h3 { font-size: 18px; font-weight: 700; color: var(--ikai-navy); margin-bottom: 4px; }
+    .support-band p { font-size: 14.5px; color: var(--ink-2); max-width: 600px; }
+    .support-band-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
     /* FAQ */
     .faq-sec { padding: 80px 0; background: var(--paper); }
     .faq-split {
@@ -1130,6 +1147,19 @@
           </details>
         </div>
       </div>
+
+      <div class="wrap">
+        <div class="support-band">
+          <div>
+            <h3 data-i18n="sup_h">Instant help whenever your counter needs it.</h3>
+            <p data-i18n="sup_p">Search visual guides or ask our 24×7 AI Help Assistant in English, Hinglish, and Hindi — plus real onboarding and WhatsApp support when you need a human.</p>
+          </div>
+          <div class="support-band-actions">
+            <a class="btn btn-primary btn-sm" href="/support/" data-i18n="sup_btn_1">Open Help Center →</a>
+            <a class="btn btn-secondary btn-sm" href="mailto:support@getikai.com" data-i18n="sup_btn_2">Email Support</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -1217,6 +1247,7 @@
           <h4>Product</h4>
           <ul>
             <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/support/">Help Center &amp; Guides</a></li>
             <li><a href="/pharma-erp/">Mobile ERP</a></li>
             <li><a href="/whatsapp-invoice-copy/">Invoice help</a></li>
             <li><a href="/security/">Data access</a></li>
@@ -1327,7 +1358,11 @@
         faq_3_q: 'Is Ikai a B2B marketplace that exposes my buyers?',
         faq_3_a: 'Never. Your party list, rates, and ledgers remain private to your firm. We never share your buyers with other distributors.',
         faq_4_q: 'Do buyers or field MRs need to download a new app?',
-        faq_4_a: 'Zero app downloads for buyers or field MRs. They use their regular WhatsApp to message your existing business number.'
+        faq_4_a: 'Zero app downloads for buyers or field MRs. They use their regular WhatsApp to message your existing business number.',
+        sup_h: 'Instant help whenever your counter needs it.',
+        sup_p: 'Search visual guides or ask our 24×7 AI Help Assistant in English, Hinglish, and Hindi — plus real onboarding and WhatsApp support when you need a human.',
+        sup_btn_1: 'Open Help Center →',
+        sup_btn_2: 'Email Support'
       },
       hi: {
         nav_how: 'Kaise shuru karein', nav_features: 'Features', nav_product: 'Demos', nav_download: 'Download App', nav_pricing: 'Pricing', nav_login: 'Sign in', nav_cta: 'Try for free',
@@ -1401,7 +1436,11 @@
         faq_3_q: 'Kya Ikai koi B2B marketplace hai jo mere customers kisi aur ko dikhayega?',
         faq_3_a: 'Kabhi nahi. Aapki party list, rates aur khata private rehta hai. Hum kabhi aapke buyers kisi aur distributor ko nahi dikhate.',
         faq_4_q: 'Kya buyers ya field MRs ko koi naya app download karna padega?',
-        faq_4_a: 'Bilkul nahi. Buyers aur field MRs apne normal WhatsApp se hi aapke business number par message karte hain.'
+        faq_4_a: 'Bilkul nahi. Buyers aur field MRs apne normal WhatsApp se hi aapke business number par message karte hain.',
+        sup_h: 'Jab bhi counter par madad chahiye, turant milegi.',
+        sup_p: 'English, Hinglish aur Hindi mein visual guides dekhein ya 24×7 AI Help Assistant se poochein — aur zaroorat padne par real WhatsApp onboarding support paayein.',
+        sup_btn_1: 'Help Center Kholein →',
+        sup_btn_2: 'Email Support'
       },
       'hi-dev': {
         nav_how: 'कैसे शुरू करें', nav_features: 'सुविधाएँ', nav_product: 'डेमो', nav_download: 'ऐप डाउनलोड', nav_pricing: 'कीमत', nav_login: 'लॉगिन', nav_cta: 'फ्री ट्राय करें',
@@ -1475,7 +1514,11 @@
         faq_3_q: 'क्या इकाई कोई B2B मार्केटप्लेस है जो मेरे ग्राहक दूसरों को दिखाएगा?',
         faq_3_a: 'कभी नहीं। आपकी पार्टी लिस्ट, रेट्स और खाता प्राइवेट रहता है। हम आपके ग्राहक कभी किसी दूसरे डिस्ट्रीब्यूटर को नहीं दिखाते।',
         faq_4_q: 'क्या ग्राहकों या फील्ड MR को कोई नया ऐप डाउनलोड करना पड़ेगा?',
-        faq_4_a: 'बिल्कुल नहीं। ग्राहक और फील्ड MR अपने सामान्य WhatsApp से ही आपके बिज़नेस नंबर पर मैसेज करते हैं।'
+        faq_4_a: 'बिल्कुल नहीं। ग्राहक और फील्ड MR अपने सामान्य WhatsApp से ही आपके बिज़नेस नंबर पर मैसेज करते हैं।',
+        sup_h: 'जब भी काउंटर पर मदद चाहिए, तुरंत मिलेगी।',
+        sup_p: 'अंग्रेज़ी, हिंग्लिश और हिन्दी में स्टेप-बाय-स्टेप गाइड देखें या 24×7 AI हेल्प असिस्टेंट से पूछें — और ज़रूरत पड़ने पर सीधा WhatsApp सपोर्ट पाएँ।',
+        sup_btn_1: 'हेल्प सेंटर खोलें →',
+        sup_btn_2: 'ईमेल सपोर्ट'
       }
     };
 
