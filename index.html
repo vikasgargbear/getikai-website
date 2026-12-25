@@ -1084,8 +1084,8 @@
           <div class="plan-card">
             <div>
               <div class="billing-toggle" role="group" aria-label="Billing cycle">
-                <button type="button" class="billing-btn active" id="bill-monthly" onclick="setBillingCycle('monthly')" data-i18n="bill_mo">Monthly</button>
-                <button type="button" class="billing-btn" id="bill-annual" onclick="setBillingCycle('annual')">
+                <button type="button" class="billing-btn" id="bill-monthly" onclick="setBillingCycle('monthly')" data-i18n="bill_mo">Monthly</button>
+                <button type="button" class="billing-btn active" id="bill-annual" onclick="setBillingCycle('annual')">
                   <span data-i18n="bill_yr">Annual</span>
                   <span class="save-pill" data-i18n="bill_save">Save 20%</span>
                 </button>
@@ -1133,9 +1133,15 @@
                   <label for="f-firm" data-i18n="lbl_firm">Distributor / Firm Name</label>
                   <input id="f-firm" name="firm" type="text" required placeholder="e.g. Shree Balaji Pharma">
                 </div>
-                <div class="field">
-                  <label for="f-phone" data-i18n="lbl_phone">WhatsApp Number</label>
-                  <input id="f-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-phone" data-i18n="lbl_phone">WhatsApp Number</label>
+                    <input id="f-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
+                  </div>
+                  <div class="field">
+                    <label for="f-email" data-i18n="lbl_email">Business Email</label>
+                    <input id="f-email" name="email" type="email" required placeholder="you@firm.com">
+                  </div>
                 </div>
                 <button type="button" class="btn btn-primary" style="width:100%;margin-top:4px;" onclick="nextSignupStep('f')">Continue →</button>
               </div>
@@ -1164,6 +1170,18 @@
                 <div class="field" id="f-erp-other-wrap" style="display:none;">
                   <label for="f-erp-other" data-i18n="lbl_erp_other">Which billing software?</label>
                   <input id="f-erp-other" name="software_other" type="text" placeholder="e.g. Busy, Vyapar, Logic ERP">
+                </div>
+                <div class="field">
+                  <label for="f-heard" data-i18n="lbl_heard">How did you hear about us? (optional)</label>
+                  <select id="f-heard" name="heard_from">
+                    <option value="">Select an option</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Friend / Fellow Distributor">Friend / Fellow Distributor</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="Google Search">Google Search</option>
+                    <option value="Other">Other</option>
+                  </select>
                 </div>
                 <div style="display:flex;gap:8px;margin-top:4px;">
                   <button type="button" class="btn btn-secondary" onclick="prevSignupStep('f')">← Back</button>
@@ -1240,9 +1258,15 @@
             <label for="m-firm" data-i18n="lbl_firm">Distributor / Firm Name</label>
             <input id="m-firm" name="firm" type="text" required placeholder="e.g. Shree Balaji Pharma">
           </div>
-          <div class="field">
-            <label for="m-phone" data-i18n="lbl_phone">WhatsApp Number</label>
-            <input id="m-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
+          <div class="field-row">
+            <div class="field">
+              <label for="m-phone" data-i18n="lbl_phone">WhatsApp Number</label>
+              <input id="m-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
+            </div>
+            <div class="field">
+              <label for="m-email" data-i18n="lbl_email">Business Email</label>
+              <input id="m-email" name="email" type="email" required placeholder="you@firm.com">
+            </div>
           </div>
           <button type="button" class="btn btn-primary" style="width:100%;margin-top:4px;" onclick="nextSignupStep('m')">Continue →</button>
         </div>
@@ -1271,6 +1295,18 @@
           <div class="field" id="m-erp-other-wrap" style="display:none;">
             <label for="m-erp-other" data-i18n="lbl_erp_other">Which billing software?</label>
             <input id="m-erp-other" name="software_other" type="text" placeholder="e.g. Busy, Vyapar, Logic ERP">
+          </div>
+          <div class="field">
+            <label for="m-heard" data-i18n="lbl_heard">How did you hear about us? (optional)</label>
+            <select id="m-heard" name="heard_from">
+              <option value="">Select an option</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Friend / Fellow Distributor">Friend / Fellow Distributor</option>
+              <option value="Instagram">Instagram</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Google Search">Google Search</option>
+              <option value="Other">Other</option>
+            </select>
           </div>
           <div style="display:flex;gap:8px;margin-top:4px;">
             <button type="button" class="btn btn-secondary" onclick="prevSignupStep('m')">← Back</button>
@@ -1303,6 +1339,7 @@
           <ul>
             <li><a href="/pricing/">Pricing</a></li>
             <li><a href="/support/">Help Center &amp; Guides</a></li>
+            <li><a href="/wrapped/">2026 Vyapar Wrapped (Free)</a></li>
             <li><a href="/pharma-erp/">Mobile ERP</a></li>
             <li><a href="/whatsapp-invoice-copy/">Invoice help</a></li>
             <li><a href="/security/">Data access</a></li>
@@ -1339,7 +1376,7 @@
     const SIGNUP_ENDPOINT = 'https://formsubmit.co/ajax/ikaisupport@gmail.com';
 
     let lang = 'en';
-    let billingCycle = 'monthly';
+    let billingCycle = 'annual';
     let activeStep = 0;
 
     const T = {
@@ -1402,7 +1439,7 @@
 
         form_h3: 'Start your 1-month free trial',
         form_sub: 'Share your firm details and we will activate your trial in 30 minutes.',
-        lbl_firm: 'Distributor / Firm Name', lbl_name: 'Your Name', lbl_phone: 'WhatsApp Number', lbl_city: 'City', lbl_erp: 'Billing Software', lbl_erp_other: 'Which billing software?',
+        lbl_firm: 'Distributor / Firm Name', lbl_name: 'Your Name', lbl_phone: 'WhatsApp Number', lbl_city: 'City', lbl_erp: 'Billing Software', lbl_erp_other: 'Which billing software?', lbl_heard: 'How did you hear about us? (optional)',
         lbl_disc: 'Where did you hear about Ikai? (optional)',
         form_btn: 'Start 30-day free trial →',
         form_fine: '₹0 today · ₹499/mo after 30 days · Cancel anytime',
@@ -1484,7 +1521,7 @@
 
         form_h3: 'Apna 1-month free trial shuru karein',
         form_sub: 'Firm ki details bharein aur 30 minute mein trial activate ho jaayega.',
-        lbl_firm: 'Distributor / Firm ka Naam', lbl_name: 'Aapka Naam', lbl_phone: 'WhatsApp Number', lbl_city: 'Shehar (City)', lbl_erp: 'Billing Software', lbl_erp_other: 'Kaunsa billing software?',
+        lbl_firm: 'Distributor / Firm ka Naam', lbl_name: 'Aapka Naam', lbl_phone: 'WhatsApp Number', lbl_city: 'Shehar (City)', lbl_erp: 'Billing Software', lbl_erp_other: 'Kaunsa billing software?', lbl_heard: 'Ikai ke baare mein kaise pata chala? (optional)',
         lbl_disc: 'Ikai ke baare mein kahan se pata chala? (optional)',
         form_btn: '30-din free trial shuru karein →',
         form_fine: 'Aaj ₹0 · 30 din baad ₹499/mahina · Kabhi bhi band karein',
@@ -1566,7 +1603,7 @@
 
         form_h3: 'अपना 1-महीना फ्री ट्रायल शुरू करें',
         form_sub: 'फर्म की जानकारी भरें और 30 मिनट में ट्रायल चालू हो जाएगा।',
-        lbl_firm: 'डिस्ट्रीब्यूटर / फर्म का नाम', lbl_name: 'आपका नाम', lbl_phone: 'WhatsApp नंबर', lbl_city: 'शहर', lbl_erp: 'बिलिंग सॉफ्टवेयर',
+        lbl_firm: 'डिस्ट्रीब्यूटर / फर्म का नाम', lbl_name: 'आपका नाम', lbl_phone: 'WhatsApp नंबर', lbl_city: 'शहर', lbl_erp: 'बिलिंग सॉफ्टवेयर', lbl_erp_other: 'कौन सा बिलिंग सॉफ्टवेयर?', lbl_heard: 'इकाई के बारे में कैसे पता चला? (वैकल्पिक)',
         lbl_disc: 'इकाई के बारे में कहाँ से पता चला? (वैकल्पिक)',
         form_btn: '30 दिन फ्री ट्रायल शुरू करें →',
         form_fine: 'आज ₹0 · 30 दिन बाद ₹499/महीना · कभी भी बंद करें',
@@ -1730,8 +1767,10 @@
     function nextSignupStep(prefix) {
       const firm = document.getElementById(prefix + '-firm');
       const phone = document.getElementById(prefix + '-phone');
+      const email = document.getElementById(prefix + '-email');
       if (firm && !firm.reportValidity()) return;
       if (phone && !phone.reportValidity()) return;
+      if (email && !email.reportValidity()) return;
       document.getElementById(prefix + '-step-1').style.display = 'none';
       document.getElementById(prefix + '-step-2').style.display = 'block';
       document.getElementById(prefix + '-step-label').textContent = 'Step 2 of 2';
@@ -1778,6 +1817,20 @@
       };
     }
 
+    function toggleOtherErp(prefix) {
+      const sel = document.getElementById(prefix + '-erp');
+      const wrap = document.getElementById(prefix + '-erp-other-wrap');
+      const inp = document.getElementById(prefix + '-erp-other');
+      if (!sel || !wrap) return;
+      const isOther = sel.value === 'Other';
+      wrap.style.display = isOther ? 'block' : 'none';
+      if (inp) {
+        inp.required = isOther;
+        if (isOther) setTimeout(() => inp.focus(), 30);
+        else inp.value = '';
+      }
+    }
+
     function openTrialModal() {
       const m = document.getElementById('trial-modal');
       m.classList.add('open');
@@ -1815,11 +1868,13 @@
         firm_name: data.firm,
         contact_name: data.name,
         whatsapp_number: data.phone,
+        email: data.email || '',
         city: data.city,
         billing_software: data.software === 'Other' && String(data.software_other || '').trim()
           ? 'Other (' + String(data.software_other).trim() + ')'
           : data.software,
         billing_plan: billingCycle,
+        heard_from: data.heard_from || '',
         guide: ["pricing", "whatsapp-invoice-copy", "integrations/marg", "integrations/tally", "pharma-erp", "security"].includes(guide) ? guide : 'home',
         referral_host: referrer,
         language: lang
