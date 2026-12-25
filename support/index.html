@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ikai Help Center | Step-by-Step Guides for Daily Counter Operations</title>
+  <meta name="description" content="Plain-spoken step-by-step guides for Ikai: create GST invoices, send bills on WhatsApp with Ctrl+P, reconcile Marg and Tally, manage collections, and clean stock.">
+  <link rel="canonical" href="https://support.getikai.com/">
+  <link rel="alternate" type="text/plain" title="AI-Readable Documentation (llms.txt)" href="/llms.txt">
+  <link rel="icon" type="image/svg+xml" href="/ikai-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --canvas: #f8fafc;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --ikai-navy: #283c81;
+      --ikai-navy-dark: #1d2d63;
+      --ikai-soft: #eef2ff;
+      --wa: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .brand-name { font-family: 'Plus Jakarta Sans', 'DM Sans', 'Noto Sans Devanagari', sans-serif; }
+    .wrap { width: min(1140px, 92vw); margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ikai-navy); }
+    .brand img { width: 30px; height: 30px; border-radius: 7px; display: block; }
+    .brand-name { font-size: 19px; font-weight: 800; letter-spacing: -0.025em; }
+    .brand-tag {
+      font-size: 13px; font-weight: 600; color: var(--muted);
+      padding-left: 10px; border-left: 1px solid var(--line);
+    }
+    .nav-end { display: flex; align-items: center; gap: 16px; }
+    .nav-link { font-size: 14px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
+    .nav-link:hover { color: var(--ikai-navy); }
+    .lang-select {
+      appearance: none; -webkit-appearance: none; background: transparent; border: 0;
+      font: 500 13.5px inherit; color: var(--ink-2); cursor: pointer; padding: 6px 18px 6px 2px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 2px center;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font: 600 14px inherit; text-decoration: none; border-radius: 8px;
+      padding: 9px 16px; border: 1px solid transparent; cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary { background: var(--ikai-navy); color: #fff; }
+    .btn-primary:hover { background: var(--ikai-navy-dark); }
+    .btn-soft { background: var(--ikai-soft); color: var(--ikai-navy); border-color: #c7d2fe; }
+    .btn-soft:hover { background: #e0e7ff; }
+
+    /* Hero Search Band */
+    .hero {
+      background: var(--ikai-navy);
+      color: #ffffff;
+      padding: 52px 0 58px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 3.4vw, 40px);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 10px;
+    }
+    .hero p { font-size: 16px; color: rgba(255, 255, 255, 0.84); margin-bottom: 24px; max-width: 600px; }
+    .search-box {
+      display: flex; align-items: center; gap: 10px;
+      max-width: 640px; background: #ffffff; border-radius: 10px; padding: 6px 8px 6px 16px;
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.35);
+    }
+    .search-box input {
+      flex: 1; min-width: 0; border: 0; font: 500 15px inherit; color: var(--ink);
+      padding: 8px 4px; background: transparent;
+    }
+    .search-box input:focus { outline: none; }
+    .quick-pills {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.13); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px; padding: 5px 12px; font: 500 12.5px inherit; cursor: pointer;
+    }
+    .pill:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Main Content */
+    .main { padding: 44px 0 80px; }
+    .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .cat-btn {
+      border: 1px solid var(--line); background: #ffffff; color: var(--ink-2);
+      border-radius: 999px; padding: 7px 14px; font: 600 13px inherit; cursor: pointer;
+    }
+    .cat-btn.active { background: var(--ikai-navy); color: #ffffff; border-color: var(--ikai-navy); }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+    }
+    .card {
+      background: #ffffff; border: 1px solid var(--line); border-radius: 12px;
+      padding: 22px 24px; cursor: pointer; text-align: left; font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .card:hover { border-color: var(--ikai-navy); box-shadow: 0 8px 20px -12px rgba(40, 60, 129, 0.28); }
+    .card-cat { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ikai-navy); }
+    .card h3 { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .card p { font-size: 14px; color: var(--ink-2); }
+    .card-meta { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+
+    /* Empty state */
+    .empty {
+      background: #ffffff; border: 1px solid var(--line); border-radius: 12px;
+      padding: 40px 24px; text-align: center;
+    }
+    .empty h3 { font-size: 18px; margin-bottom: 6px; }
+    .empty p { font-size: 14.5px; color: var(--ink-2); margin-bottom: 16px; }
+
+    /* Article Reader Modal / Drawer */
+    .reader-bg {
+      position: fixed; inset: 0; z-index: 80; background: rgba(15, 23, 42, 0.55);
+      display: none; place-items: center; padding: 20px; overflow-y: auto;
+    }
+    .reader-bg.open { display: grid; }
+    .reader {
+      width: 100%; max-width: 740px; max-height: 90vh; overflow-y: auto;
+      background: #ffffff; border-radius: 14px; border: 1px solid var(--line);
+      padding: 28px 30px; position: relative;
+      box-shadow: 0 28px 60px -18px rgba(15, 23, 42, 0.35);
+    }
+    .reader-close {
+      position: absolute; top: 16px; right: 16px; width: 34px; height: 34px;
+      border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer;
+      font-size: 15px; color: var(--ink-2);
+    }
+    .reader-close:hover { background: var(--canvas); color: var(--ink); }
+    .reader h2 { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 8px; padding-right: 36px; }
+    .reader-lead { font-size: 15px; color: var(--ink-2); margin-bottom: 18px; }
+    .reader-figure {
+      margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px;
+      overflow: hidden; background: var(--canvas);
+    }
+    .reader-figure img {
+      display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+    }
+    .reader-figure figcaption {
+      padding: 8px 12px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); background: #fff;
+    }
+    .steps { list-style: none; counter-reset: st; display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
+    .steps li {
+      counter-increment: st; display: flex; gap: 12px; align-items: flex-start;
+      background: var(--canvas); border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px;
+      font-size: 14.5px; color: var(--ink);
+    }
+    .steps li::before {
+      content: counter(st); flex-shrink: 0; width: 24px; height: 24px; border-radius: 6px;
+      background: var(--ikai-navy); color: #fff; font-size: 12.5px; font-weight: 700;
+      display: grid; place-items: center; margin-top: 1px;
+    }
+    .tip-box {
+      border-left: 3px solid var(--ikai-navy); background: var(--ikai-soft);
+      padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 13.5px; color: var(--ink); margin-bottom: 20px;
+    }
+    .reader-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+    /* Floating Ask Ikai Help Assistant */
+    .chat-fab {
+      position: fixed; right: 22px; bottom: 22px; z-index: 60;
+      background: var(--ikai-navy); color: #fff; border: 0; border-radius: 999px;
+      padding: 12px 18px; font: 600 14px inherit; cursor: pointer;
+      box-shadow: 0 14px 30px -10px rgba(40, 60, 129, 0.55);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .chat-fab:hover { background: var(--ikai-navy-dark); }
+    .chat-box {
+      position: fixed; right: 22px; bottom: 78px; z-index: 70;
+      width: min(380px, calc(100vw - 32px)); max-height: 520px;
+      background: #ffffff; border: 1px solid var(--line); border-radius: 14px;
+      box-shadow: 0 24px 50px -16px rgba(15, 23, 42, 0.32);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .chat-box.open { display: flex; }
+    .chat-head {
+      background: var(--ikai-navy); color: #fff; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .chat-head strong { font-size: 15px; display: block; }
+    .chat-head small { font-size: 12px; color: rgba(255, 255, 255, 0.8); }
+    .chat-msgs {
+      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      background: var(--canvas); min-height: 220px;
+    }
+    .msg {
+      max-width: 88%; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.5;
+    }
+    .msg.bot { align-self: flex-start; background: #ffffff; border: 1px solid var(--line); color: var(--ink); }
+    .msg.user { align-self: flex-end; background: var(--ikai-navy); color: #ffffff; }
+    .msg a { color: var(--ikai-navy); font-weight: 600; }
+    .chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: #fff; }
+    .chat-form input {
+      flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px;
+      padding: 8px 10px; font: 400 13.5px inherit;
+    }
+    .chat-form input:focus { outline: none; border-color: var(--ikai-navy); }
+
+    footer {
+      border-top: 1px solid var(--line); background: #ffffff; padding: 28px 0;
+      font-size: 13.5px; color: var(--muted);
+    }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .foot-row a { color: var(--ikai-navy); text-decoration: none; font-weight: 600; }
+    .foot-row a:hover { text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav-link { display: none; }
+      .reader { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a href="/" class="brand">
+        <img src="/ikai-mark.svg" alt="" width="30" height="30">
+        <span class="brand-name">Ikai</span>
+        <span class="brand-tag" data-i18n="brand_tag">Help Center</span>
+      </a>
+      <div class="nav-end">
+        <a href="https://getikai.com" class="nav-link">getikai.com</a>
+        <select class="lang-select" id="lang-select" aria-label="Language" onchange="setLang(this.value)">
+          <option value="en">English</option>
+          <option value="hi">Hinglish</option>
+        </select>
+        <a href="https://app.getikai.com" class="btn btn-primary" data-i18n="open_app">Open Ikai App</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1 data-i18n="hero_h1">How can we help your counter today?</h1>
+      <p data-i18n="hero_sub">Simple step-by-step guides for daily billing, WhatsApp bills, collections, Marg &amp; Tally sync, and stock cleanup.</p>
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="Search e.g. create invoice, Ctrl+P WhatsApp, Tally mismatch, negative stock..." aria-label="Search help guides">
+        <button type="button" class="btn btn-primary" onclick="openChatWithSearch()">Ask Help</button>
+      </div>
+      <div class="quick-pills">
+        <button type="button" class="pill" onclick="openGuide('create-invoice')">How to create a bill</button>
+        <button type="button" class="pill" onclick="openGuide('ctrl-p-whatsapp')">Ctrl+P to WhatsApp</button>
+        <button type="button" class="pill" onclick="openGuide('marg-tally-reconcile')">Marg vs Tally mismatch</button>
+        <button type="button" class="pill" onclick="openGuide('stock-cleanup')">Fix negative stock</button>
+        <button type="button" class="pill" onclick="openGuide('distributor-website')">Publish my website</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="wrap">
+      <div class="cats" id="cats"></div>
+      <div class="grid" id="guides-grid"></div>
+    </div>
+  </main>
+
+  <div class="reader-bg" id="reader-bg" role="dialog" aria-modal="true" onclick="if(event.target===this) closeGuide()">
+    <article class="reader" id="reader-content"></article>
+  </div>
+
+  <button type="button" class="chat-fab" onclick="toggleChat()" aria-label="Ask Ikai Help">
+    <span>Ask Ikai Help</span>
+  </button>
+
+  <div class="chat-box" id="chat-box" role="dialog" aria-label="Ikai Help Assistant">
+    <div class="chat-head">
+      <div>
+        <strong>Ikai Help Assistant</strong>
+        <small>Answers day-to-day usage questions from our guides</small>
+      </div>
+      <button type="button" onclick="toggleChat()" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer;" aria-label="Close">✕</button>
+    </div>
+    <div class="chat-msgs" id="chat-msgs">
+      <div class="msg bot">Hi! Ask me how to do anything in Ikai — like creating a GST bill, sending bills with Ctrl+P on WhatsApp, checking collections, or reconciling Marg and Tally.</div>
+    </div>
+    <form class="chat-form" onsubmit="sendQuestion(event)">
+      <input id="chat-input" type="text" placeholder="Type your question..." autocomplete="off" required>
+      <button type="submit" class="btn btn-primary" style="padding:8px 13px;">Ask</button>
+    </form>
+  </div>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>Ikai Help Center · <a href="/llms.txt">llms.txt (AI Docs)</a> · Operated by Synapticks Technologies Private Limited</span>
+      <span>Need account help? <a href="mailto:support@getikai.com">support@getikai.com</a></span>
+    </div>
+  </footer>
+
+  <script src="./guides-data.js"></script>
+  <script src="./help-assistant.js"></script>
+</body>
+</html>

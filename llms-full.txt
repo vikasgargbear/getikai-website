@@ -1,0 +1,61 @@
+# Ikai Full Public Documentation (AI-Readable Reference)
+
+Operated by Synapticks Technologies Private Limited (Gurugram, Haryana, India).
+Website: https://getikai.com/ | App: https://app.getikai.com/ | Help: https://support.getikai.com/ | Support: support@getikai.com
+
+## Pricing & Trial
+- First 30 days: ₹0 (full access on real business data, no card or lock-in).
+- Month 2 onwards: ₹16/day (₹499/month per branch).
+- Includes: Your own WhatsApp Business number setup, 15-minute automatic Marg & Tally sync, 1-click Marg to Tally reconciliation & Accountant PDF, Ctrl+P Print-to-WhatsApp bill printer (₹0), daily collections queue, WhatsApp text/photo order parsing, near-expiry (<90 days) alerts, and WhatsApp GST/DL/GPS KYC.
+
+---
+
+## Guide 1: How to create a GST Sales Invoice in Ikai
+1. Open Ikai and click Sales -> New Sales Invoice from the left menu.
+2. Select the Party (chemist or buyer). Their GSTIN, credit balance, and CGST+SGST or IGST tax type load automatically.
+3. Search and add items. Ikai shows available batches with expiry dates so you pick the right batch in one click.
+4. Review quantities, discount/scheme, and invoice total, then click Save & Issue Bill.
+5. Click Send on WhatsApp to share the GST PDF and 1-tap UPI payment link immediately.
+Tip: If a purchase bill is still pending, Ikai highlights the stock gap clearly without blocking your counter speed.
+
+## Guide 2: How to press Ctrl+P in Marg or Tally to send a bill on WhatsApp
+1. Install the Ikai Desktop App once on your Windows billing PC from https://app.getikai.com/downloads/Ikai-Setup.exe.
+2. Open Marg, Tally, or Busy and open any sales bill you want to share.
+3. Press Ctrl+P and choose "Ikai WhatsApp" from the Windows printer list.
+4. Ikai automatically reads the party name, bill number, and amount, and opens WhatsApp with the PDF and 1-tap UPI link ready to send.
+
+## Guide 3: How to run Today's Collections and follow up on overdue dues
+1. Open Home or click Collections in Ikai on your phone or desktop.
+2. Parties in good standing are hidden by default so you only see accounts that need attention today.
+3. Tap a party to view overdue bills, or tap the WhatsApp button to send a polite reminder with their verified Account Statement PDF.
+4. Use the 3-dot menu on any party card to open their full Ledger or record a follow-up note.
+
+## Guide 4: How to reconcile Marg and Tally and export the Accountant PDF
+1. Go to Masters & Settings -> Data Sync -> Reconcile.
+2. Work through the 5 guided steps: Same bills, Amount/Date differences, Missing/Cancelled bills, Tally-only entries, and Party linking.
+3. Use "Approve round-offs (<=₹5)" or "Approve date shifts" to clear minor differences in one click.
+4. Click "Accountant PDF" at the top right to download a clean, grouped list (Sales, CN/DN, Purchases) to send to your CA on WhatsApp.
+
+## Guide 5: How to clean up Negative Stock, Missing Expiry, and ₹0 MRP in Marg
+1. Open Inventory -> Current Stock and click the "MARG stock" panel.
+2. Pick a cleanup bucket: Negative stock, Missing batch/expiry, Zero cost/MRP, or Unit mismatch.
+3. Keep "Top 20 today" selected so your staff gets a manageable 1-page list they can finish in 10 minutes.
+4. Click "Operator PDF" / "Storekeeper PDF" or "Send on WhatsApp" to delegate the list. Once fixed in Marg, the next 15-minute sync updates Ikai automatically.
+
+## Guide 6: How to install the Ikai Windows Desktop App
+1. Download Ikai-Setup.exe from https://app.getikai.com/downloads/Ikai-Setup.exe on your Windows billing PC.
+2. Run the installer and leave all 3 features checked (Ikai Desktop App, WhatsApp Bill Printer, Automatic Marg & Tally Sync).
+3. Confirm your detected Marg / Tally folder (or click Change folder) and click Install Ikai Now.
+4. Sign in once with your Ikai account. Sync runs automatically every 15 minutes in the background, even when Tally is closed.
+
+## Guide 7: How to collect missing GSTIN, Drug Licence, and shop GPS on WhatsApp
+1. Open Masters & Settings -> Customer KYC.
+2. Filter parties with missing GSTIN, Drug Licence, or shop location.
+3. Click Send KYC Link on WhatsApp for any party.
+4. Once the buyer submits their details, review and approve them in one click to update your master records.
+
+## Guide 8: How to publish your own B2B Distributor Website in 60 seconds
+1. Go to Masters & Settings -> Company -> Website tab.
+2. Turn on "Publish website publicly" and choose your address (e.g. yourfirm.getikai.com) or add your custom domain.
+3. Pick a template (Pharma Distributor or Clean Wholesale Catalogue), confirm your WhatsApp enquiry number, and click Save & publish.
+4. Optional: Drop a CSV, Excel, or Visual Aid PDF in the Catalogue Drop box to publish your product list automatically.

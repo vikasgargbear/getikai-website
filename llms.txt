@@ -1,0 +1,26 @@
+# Ikai (getikai.com)
+
+> Real-time operations, GST billing, 1-click Marg to Tally reconciliation, and ₹0 WhatsApp automation for Indian distributors and MSMEs. Operated by Synapticks Technologies Private Limited (Gurugram, Haryana, India).
+
+## Core Links
+- Website: https://getikai.com/
+- Web & Mobile App: https://app.getikai.com/
+- Windows Desktop App (All-in-One Installer): https://app.getikai.com/downloads/Ikai-Setup.exe
+- Android App (Google Play): https://play.google.com/store/apps/details?id=com.ikai.ai
+- Help Center: https://support.getikai.com/ (Full AI-readable docs: https://getikai.com/llms-full.txt)
+- Pricing: https://getikai.com/pricing/ (30 days free, then ₹16/day or ₹499/month per branch)
+- Support Email: support@getikai.com
+
+## Day-to-Day User Guides
+- [Create a GST Sales Invoice](https://support.getikai.com/#create-invoice): Batch selection, GST calculation, UPI QR, and instant WhatsApp PDF sharing.
+- [Ctrl+P Bill to WhatsApp](https://support.getikai.com/#ctrl-p-whatsapp): Press Ctrl+P in Marg, Tally, or Busy and pick "Ikai WhatsApp" to send verified bills at ₹0 extra cost.
+- [Today's Collections & Khata Milan](https://support.getikai.com/#todays-collections): Daily prioritized overdue queue and verified Account Statement PDFs on WhatsApp.
+- [Marg to Tally Reconciliation](https://support.getikai.com/#marg-tally-reconcile): 5-step guided check for amount/date shifts, missing bills, Tally-only entries, party linking, and 1-click Accountant PDF.
+- [Marg Stock Cleanup](https://support.getikai.com/#stock-cleanup): Group negative stock, missing batch/expiry, and ₹0 MRP into Top 20 daily sprints with Operator/Storekeeper PDFs.
+- [Install Ikai Windows App](https://support.getikai.com/#windows-setup): Single installer for Desktop App, 15-minute Marg & Tally sync, and WhatsApp Bill Printer.
+- [Customer GST & Drug Licence KYC](https://support.getikai.com/#customer-kyc): Collect missing GSTIN, DL photos, and shop GPS pins in 30 seconds on WhatsApp.
+- [Publish Distributor Website](https://support.getikai.com/#distributor-website): Publish a B2B storefront at yourfirm.getikai.com with CSV/Excel/PDF catalogue drop.
+
+## Positioning & Privacy
+- Keep Marg or Tally, or move to Ikai's full native ERP whenever ready — your choice.
+- 100% private party data: Ikai is never a B2B marketplace and never exposes a distributor's buyers, rates, or ledgers to anyone else.
