@@ -1062,13 +1062,18 @@
                 </div>
                 <div class="field">
                   <label for="f-erp" data-i18n="lbl_erp">Billing Software</label>
-                  <select id="f-erp" name="software">
+                  <select id="f-erp" name="software" onchange="toggleOtherErp('f')">
                     <option value="Marg">Marg ERP</option>
                     <option value="Tally">Tally</option>
                     <option value="Both Marg & Tally">Both Marg &amp; Tally</option>
                     <option value="Other">Other</option>
                   </select>
                 </div>
+              </div>
+
+              <div class="field" id="f-erp-other-wrap" style="display:none;">
+                <label for="f-erp-other" data-i18n="lbl_erp_other">Which billing software?</label>
+                <input id="f-erp-other" name="software_other" type="text" placeholder="e.g. Busy, Vyapar, Logic ERP, RetailGraph">
               </div>
 
               <div class="field">
@@ -1158,13 +1163,18 @@
           </div>
           <div class="field">
             <label for="m-erp" data-i18n="lbl_erp">Billing Software</label>
-            <select id="m-erp" name="software">
+            <select id="m-erp" name="software" onchange="toggleOtherErp('m')">
               <option value="Marg">Marg ERP</option>
               <option value="Tally">Tally</option>
               <option value="Both Marg & Tally">Both Marg &amp; Tally</option>
               <option value="Other">Other</option>
             </select>
           </div>
+        </div>
+
+        <div class="field" id="m-erp-other-wrap" style="display:none;">
+          <label for="m-erp-other" data-i18n="lbl_erp_other">Which billing software?</label>
+          <input id="m-erp-other" name="software_other" type="text" placeholder="e.g. Busy, Vyapar, Logic ERP, RetailGraph">
         </div>
 
         <div class="field">
@@ -1300,7 +1310,7 @@
 
         form_h3: 'Start your 1-month free trial',
         form_sub: 'Share your firm details and we will activate your trial in 30 minutes.',
-        lbl_firm: 'Distributor / Firm Name', lbl_name: 'Your Name', lbl_phone: 'WhatsApp Number', lbl_city: 'City', lbl_erp: 'Billing Software',
+        lbl_firm: 'Distributor / Firm Name', lbl_name: 'Your Name', lbl_phone: 'WhatsApp Number', lbl_city: 'City', lbl_erp: 'Billing Software', lbl_erp_other: 'Which billing software?',
         lbl_disc: 'Where did you hear about Ikai? (optional)',
         form_btn: 'Start 30-day free trial →',
         form_fine: '₹0 today · ₹499/mo after 30 days · Cancel anytime',
@@ -1374,7 +1384,7 @@
 
         form_h3: 'Apna 1-month free trial shuru karein',
         form_sub: 'Firm ki details bharein aur 30 minute mein trial activate ho jaayega.',
-        lbl_firm: 'Distributor / Firm ka Naam', lbl_name: 'Aapka Naam', lbl_phone: 'WhatsApp Number', lbl_city: 'Shehar (City)', lbl_erp: 'Billing Software',
+        lbl_firm: 'Distributor / Firm ka Naam', lbl_name: 'Aapka Naam', lbl_phone: 'WhatsApp Number', lbl_city: 'Shehar (City)', lbl_erp: 'Billing Software', lbl_erp_other: 'Kaunsa billing software?',
         lbl_disc: 'Ikai ke baare mein kahan se pata chala? (optional)',
         form_btn: '30-din free trial shuru karein →',
         form_fine: 'Aaj ₹0 · 30 din baad ₹499/mahina · Kabhi bhi band karein',
@@ -1617,7 +1627,9 @@
         contact_name: data.name,
         whatsapp_number: data.phone,
         city: data.city,
-        billing_software: data.software,
+        billing_software: data.software === 'Other' && String(data.software_other || '').trim()
+          ? 'Other (' + String(data.software_other).trim() + ')'
+          : data.software,
         discovery: data.discovery || 'Unspecified',
         guide: ["pricing", "whatsapp-invoice-copy", "integrations/marg", "integrations/tally", "pharma-erp", "security"].includes(guide) ? guide : 'home',
         referral_host: referrer,
