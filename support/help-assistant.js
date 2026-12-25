@@ -109,7 +109,7 @@
       <div class="reader-actions">
         <a class="btn btn-primary" href="https://app.getikai.com/${g.appHash}" target="_blank" rel="noopener">Open this screen in Ikai →</a>
         <a class="btn btn-wa" href="https://wa.me/917838854327?text=${encodeURIComponent('Hi Ikai Support, I need help with: ' + g.title)}" target="_blank" rel="noopener">WhatsApp Support</a>
-        <a class="btn btn-soft" href="mailto:support@getikai.com?subject=${encodeURIComponent('Help: ' + g.title)}">Email</a>
+        <a class="btn btn-soft" href="mailto:support@getikai.com?subject=${encodeURIComponent('[Ikai Support] ' + g.title)}">Email</a>
       </div>`;
     document.getElementById('reader-bg').classList.add('open');
     document.body.style.overflow = 'hidden';

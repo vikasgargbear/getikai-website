@@ -1215,7 +1215,7 @@
           <div class="support-band-actions">
             <a class="btn btn-wa btn-sm" href="https://wa.me/917838854327?text=Hi%20Ikai%20Support%2C%20I%20need%20help%20with%20Ikai." target="_blank" rel="noopener" data-i18n="sup_btn_wa">WhatsApp Support</a>
             <a class="btn btn-primary btn-sm" href="/support/" data-i18n="sup_btn_1">Open Help Center →</a>
-            <a class="btn btn-secondary btn-sm" href="mailto:support@getikai.com" data-i18n="sup_btn_2">Email Support</a>
+            <a class="btn btn-secondary btn-sm" href="mailto:support@getikai.com?subject=%5BIkai%20Support%5D%20Help%20request" data-i18n="sup_btn_2">Email Support</a>
           </div>
         </div>
       </div>
@@ -1320,7 +1320,7 @@
             <li><a href="/privacy.html">Privacy Policy</a></li>
             <li><a href="/terms.html">Terms of Service</a></li>
             <li><a href="https://wa.me/917838854327?text=Hi%20Ikai%20Support%2C%20I%20need%20help%20with%20Ikai." target="_blank" rel="noopener">WhatsApp: +91 78388 54327</a></li>
-            <li><a href="mailto:support@getikai.com">support@getikai.com</a></li>
+            <li><a href="mailto:support@getikai.com?subject=%5BIkai%20Support%5D%20Enquiry">support@getikai.com</a></li>
           </ul>
         </div>
       </div>
@@ -1802,7 +1802,7 @@
       const guide = new URLSearchParams(location.search).get('from');
       const referrer = document.referrer ? new URL(document.referrer).hostname : '';
       const payload = {
-        _subject: 'New Ikai Free Trial Request - ' + (data.firm || 'Distributor'),
+        _subject: '[Ikai Trial] ' + (data.firm || 'Distributor') + (data.city ? ' (' + data.city + ')' : ''),
         _template: 'table',
         _captcha: 'false',
         firm_name: data.firm,
