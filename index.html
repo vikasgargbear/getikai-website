@@ -3,32 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ikai | Real-Time Business Intelligence, Billing &amp; WhatsApp Desk for Indian Distributors</title>
-  <meta name="description" content="Built for Indian MSMEs and pharma distributors. Keep Marg or Tally, get real-time collections and stock intelligence on your phone, reconcile books in one click, and send bills on WhatsApp at ₹0 extra cost.">
+  <title>Ikai | Real-Time Operations, Billing &amp; WhatsApp Desk for Bharat's Distributors</title>
+  <meta name="description" content="Built for Bharat's distributors and MSMEs. Keep Marg or Tally, streamline daily collections and stock operations on your phone, reconcile books in one click, and send bills on WhatsApp at ₹0 extra cost.">
   <link rel="canonical" href="https://getikai.com/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/ikai-mark.svg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://getikai.com/">
-  <meta property="og:title" content="Ikai | Real-Time Business Intelligence &amp; WhatsApp Desk for Indian Distributors">
+  <meta property="og:title" content="Ikai | Real-Time Operations &amp; WhatsApp Desk for Bharat's Distributors">
   <meta property="og:description" content="Keep Marg or Tally. Get daily collections intelligence, 1-click Marg to Tally reconciliation, and instant WhatsApp bill &amp; ledger PDFs. 30 days free, then ₹499/month.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #fbfaf7;
+      --paper: #ffffff;
       --surface: #ffffff;
-      --stone: #f3f1ea;
-      --ink: #111827;
-      --ink-2: #3f4854;
-      --muted: #66707d;
-      --line: #e6e2d8;
-      --brand: #1d4ed8;
-      --brand-hover: #1e40af;
-      --brand-soft: #eff6ff;
+      --stone: #f8fafc;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --ikai-navy: #283c81;
+      --ikai-navy-dark: #1d2d63;
+      --ikai-navy-soft: #eef2ff;
+      --brand: #283c81;
+      --brand-hover: #1d2d63;
+      --brand-soft: #eef2ff;
       --wa: #15803d;
-      --saffron: #b45309;
-      --saffron-soft: #fef3c7;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -44,14 +46,14 @@
       font-family: 'Plus Jakarta Sans', 'DM Sans', 'Noto Sans Devanagari', sans-serif;
     }
 
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .wrap { width: min(1240px, 92vw); margin: 0 auto; }
 
     /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(251, 250, 247, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
@@ -70,9 +72,9 @@
       color: var(--ink);
     }
     .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       display: block;
       flex-shrink: 0;
     }
@@ -80,6 +82,7 @@
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.03em;
+      color: var(--ikai-navy);
       line-height: 1;
     }
     .brand-hi {
@@ -95,41 +98,32 @@
     .nav-mid {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 32px;
       font-size: 14.5px;
       font-weight: 500;
       color: var(--ink-2);
     }
     .nav-mid a { color: inherit; text-decoration: none; transition: color 0.15s; }
-    .nav-mid a:hover { color: var(--ink); }
+    .nav-mid a:hover { color: var(--ikai-navy); }
 
-    .nav-end { display: flex; align-items: center; gap: 14px; }
-    .nav-login {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-2);
-      text-decoration: none;
-      padding: 6px 8px;
-    }
-    .nav-login:hover { color: var(--ink); }
+    .nav-end { display: flex; align-items: center; gap: 18px; }
 
     .lang-select {
       appearance: none;
       -webkit-appearance: none;
       background: transparent;
-      border: 1px solid var(--line);
-      border-radius: 7px;
+      border: 0;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 500;
       color: var(--ink-2);
       cursor: pointer;
-      padding: 6px 24px 6px 10px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2366707d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      padding: 6px 18px 6px 2px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2364748b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 8px center;
+      background-position: right 2px center;
     }
-    .lang-select:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+    .lang-select:focus { outline: none; color: var(--ikai-navy); }
 
     .btn {
       display: inline-flex;
@@ -149,103 +143,90 @@
     .btn-primary { background: var(--brand); color: #ffffff; }
     .btn-primary:hover { background: var(--brand-hover); transform: translateY(-1px); }
     .btn-primary:active { transform: translateY(0); }
-    .btn-soft { background: var(--brand-soft); color: var(--brand); border-color: #dbeafe; }
-    .btn-soft:hover { background: #dbeafe; }
-    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
-    .btn-secondary:hover { border-color: #c5bfb2; background: var(--stone); }
+    .btn-secondary { background: var(--surface); color: var(--ikai-navy); border-color: #cbd5e1; }
+    .btn-secondary:hover { border-color: var(--ikai-navy); background: var(--ikai-navy-soft); }
+    .btn-white { background: #ffffff; color: var(--ikai-navy); }
+    .btn-white:hover { background: #f1f5f9; }
+    .btn-outline-light { background: transparent; color: #ffffff; border-color: rgba(255, 255, 255, 0.38); }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.12); border-color: #ffffff; }
     .btn-sm { padding: 8px 15px; font-size: 13.5px; }
 
     /* Subtle scroll reveal */
     .reveal {
       opacity: 0;
       transform: translateY(14px);
-      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
     }
 
-    /* Hero */
-    .hero { padding: 64px 0 80px; }
+    /* Hero — Full-Viewport Ikai Royal Blue (#283c81) */
+    .hero {
+      background: var(--ikai-navy);
+      color: #ffffff;
+      min-height: calc(100svh - 68px);
+      display: flex;
+      align-items: center;
+      padding: clamp(44px, 6vh, 80px) 0;
+    }
     .hero-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
-      gap: 56px;
+      gap: clamp(36px, 5vw, 72px);
       align-items: center;
     }
-    .hero-eyebrow {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--saffron);
-      margin-bottom: 14px;
-    }
     h1 {
-      font-size: clamp(34px, 4.1vw, 48px);
+      font-size: clamp(34px, 4.2vw, 54px);
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.08;
       letter-spacing: -0.032em;
-      color: var(--ink);
-      margin-bottom: 18px;
+      color: #ffffff;
+      margin-bottom: 20px;
     }
     .hero-lead {
-      font-size: 17.5px;
+      font-size: clamp(16.5px, 1.3vw, 18.5px);
       line-height: 1.62;
-      color: var(--ink-2);
-      max-width: 540px;
-      margin-bottom: 28px;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 520px;
+      margin-bottom: 32px;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 14px;
+      margin-bottom: 22px;
     }
-    .hero-sublinks {
+    .hero-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 18px;
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 26px;
+      gap: 8px 14px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.78);
     }
-    .hero-sublinks a {
-      color: var(--brand);
+    .hero-meta strong { color: #ffffff; font-weight: 700; }
+    .hero-meta a {
+      color: #ffffff;
       font-weight: 600;
-      text-decoration: none;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
-    .hero-sublinks a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .hero-facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink-2);
-    }
-    .hero-facts span::before {
-      content: "✓";
-      color: var(--brand);
-      font-weight: 700;
-      margin-right: 7px;
-    }
+    .hero-meta a:hover { color: #bfdbfe; }
+    .hero .device-caption { color: rgba(255, 255, 255, 0.75); }
 
     /* Clean Hardware Phone Frame */
     .device-col { display: flex; flex-direction: column; align-items: center; }
     .phone-chassis {
       position: relative;
-      width: 274px;
+      width: clamp(266px, 21vw, 304px);
       padding: 9px;
       border-radius: 48px;
       background: #181a1f;
       box-shadow:
-        0 28px 60px -24px rgba(17, 24, 39, 0.32),
+        0 28px 60px -24px rgba(40, 60, 129, 0.28),
         0 0 0 1px rgba(17, 24, 39, 0.14),
         inset 0 0 0 1.5px rgba(255, 255, 255, 0.12);
     }
@@ -310,7 +291,7 @@
       height: 54px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.96);
-      color: var(--brand);
+      color: var(--ikai-navy);
       display: grid;
       place-items: center;
       font-size: 16px;
@@ -346,59 +327,94 @@
       letter-spacing: -0.028em;
       line-height: 1.18;
       margin-bottom: 10px;
-      max-width: 700px;
+      max-width: 720px;
     }
     .sec-sub {
       font-size: 16px;
       color: var(--ink-2);
-      max-width: 580px;
+      max-width: 600px;
       margin-bottom: 40px;
     }
 
-    /* Daily Reality / Real-Time Intelligence Grid */
-    .hooks-sec {
+    /* Get Started in 10 Minutes (3-Step Flow) */
+    .steps-sec {
       background: var(--surface);
       border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 72px 0;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .step-item {
+      padding: 26px 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--ikai-navy);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+    .step-item h3 {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .step-item p {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+
+    /* Capabilities Grid (Udaan-inspired 6-point clarity) */
+    .cap-sec {
+      background: var(--paper);
       padding: 80px 0;
     }
-    .hooks-grid {
+    .cap-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       border-top: 1px solid var(--line);
       border-left: 1px solid var(--line);
     }
-    .hook-cell {
-      padding: 30px 32px;
+    .cap-cell {
+      padding: 28px 28px;
       border-right: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       background: var(--surface);
     }
-    .hook-time {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--saffron);
-      margin-bottom: 9px;
-      font-variant-numeric: tabular-nums;
-    }
-    .hook-pain {
-      font-family: 'Plus Jakarta Sans', 'DM Sans', 'Noto Sans Devanagari', sans-serif;
-      font-size: 17.5px;
+    .cap-cell h3 {
+      font-size: 17px;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.35;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      line-height: 1.32;
     }
-    .hook-fix { font-size: 14.5px; color: var(--ink-2); line-height: 1.58; }
-    .hook-fix strong { color: var(--brand); font-weight: 600; }
+    .cap-cell p {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
 
     /* Interactive Product Walkthrough */
     .walkthrough {
       background: var(--stone);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      padding: 84px 0;
+      padding: 80px 0;
     }
     .wt-grid {
       display: grid;
@@ -419,10 +435,10 @@
       transition: background 0.15s ease, border-color 0.15s ease;
     }
     .wt-item:hover { background: rgba(255, 255, 255, 0.65); }
-    .wt-item.active { background: var(--surface); border-left-color: var(--brand); }
+    .wt-item.active { background: var(--surface); border-left-color: var(--ikai-navy); }
     .wt-top { display: flex; align-items: baseline; gap: 12px; margin-bottom: 5px; }
     .wt-num { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .wt-item.active .wt-num { color: var(--brand); }
+    .wt-item.active .wt-num { color: var(--ikai-navy); }
     .wt-title {
       font-family: 'Plus Jakarta Sans', 'DM Sans', 'Noto Sans Devanagari', sans-serif;
       font-size: 16px;
@@ -431,31 +447,58 @@
     }
     .wt-desc { font-size: 14px; color: var(--ink-2); padding-left: 26px; line-height: 1.55; }
 
-    /* Built for Bharat MSMEs Strip */
-    .bharat-sec {
-      background: var(--paper);
-      padding: 72px 0;
-      border-bottom: 1px solid var(--line);
+    /* Dedicated Download App Band (Ikai Navy #283c81) */
+    .apps-sec {
+      background: var(--ikai-navy);
+      color: #ffffff;
+      padding: 76px 0;
     }
-    .bharat-grid {
+    .apps-sec .sec-title { color: #ffffff; }
+    .apps-sec .sec-sub { color: rgba(255, 255, 255, 0.82); }
+    .apps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      gap: 22px;
     }
-    .bharat-col {
-      padding-top: 18px;
-      border-top: 2px solid var(--brand);
+    .app-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
     }
-    .bharat-col h3 {
-      font-size: 17px;
+    .app-card-kicker {
+      font-size: 12px;
       font-weight: 700;
-      color: var(--ink);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #bfdbfe;
       margin-bottom: 8px;
     }
-    .bharat-col p {
+    .app-card h3 {
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .app-card p {
       font-size: 14.5px;
-      color: var(--ink-2);
+      color: rgba(255, 255, 255, 0.85);
       line-height: 1.6;
+    }
+    .app-card-meta {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.68);
+      margin-top: 10px;
+    }
+    .app-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
     }
 
     /* Pricing + Direct Sign-Up */
@@ -488,7 +531,7 @@
       margin-bottom: 26px;
     }
     .phase { padding: 18px 20px; background: var(--surface); }
-    .phase.first { background: var(--brand-soft); border-right: 1px solid #dbeafe; }
+    .phase.first { background: var(--ikai-navy-soft); border-right: 1px solid #c7d2fe; }
     .phase-lbl {
       font-size: 11.5px;
       font-weight: 700;
@@ -496,7 +539,7 @@
       color: var(--muted);
       margin-bottom: 4px;
     }
-    .phase.first .phase-lbl { color: var(--brand); }
+    .phase.first .phase-lbl { color: var(--ikai-navy); }
     .phase-amt {
       font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
       font-size: 32px;
@@ -505,7 +548,7 @@
       color: var(--ink);
       line-height: 1.1;
     }
-    .phase.first .phase-amt { color: var(--brand); }
+    .phase.first .phase-amt { color: var(--ikai-navy); }
     .phase-amt small { font-size: 14px; font-weight: 500; color: var(--muted); }
     .phase-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; }
 
@@ -533,7 +576,7 @@
     }
     .inc-grid li::before {
       content: "✓";
-      color: var(--brand);
+      color: var(--ikai-navy);
       font-weight: 700;
       flex-shrink: 0;
     }
@@ -571,7 +614,7 @@
       font-size: 14px;
       color: var(--ink);
       background: var(--surface);
-      border: 1px solid #d5d0c4;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
       padding: 10px 12px;
       transition: border-color 0.15s;
@@ -582,7 +625,7 @@
     .form-fine { margin-top: 11px; font-size: 12px; color: var(--muted); text-align: center; }
     .form-success { display: none; padding: 20px 8px; text-align: center; }
     .form-success.show { display: block; }
-    .form-success h4 { font-size: 18px; font-weight: 700; color: var(--brand); margin-bottom: 6px; }
+    .form-success h4 { font-size: 18px; font-weight: 700; color: var(--ikai-navy); margin-bottom: 6px; }
     .form-success p { font-size: 14px; color: var(--ink-2); }
 
     /* FAQ */
@@ -608,47 +651,48 @@
     }
     details.faq summary::-webkit-details-marker { display: none; }
     details.faq summary::after { content: "+"; font-size: 20px; font-weight: 400; color: var(--muted); }
-    details.faq[open] summary::after { content: "−"; color: var(--brand); }
+    details.faq[open] summary::after { content: "−"; color: var(--ikai-navy); }
     details.faq p { margin-top: 10px; font-size: 14.5px; color: var(--ink-2); line-height: 1.6; padding-right: 24px; }
 
     /* Footer */
     footer {
       background: var(--surface);
       border-top: 1px solid var(--line);
-      padding: 36px 0 44px;
+      padding: 44px 0 40px;
       font-size: 13.5px;
       color: var(--muted);
     }
-    .foot-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding-bottom: 18px;
+    .foot-cols {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 28px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
     .foot-brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      color: var(--ikai-navy);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .foot-brand img { width: 26px; height: 26px; border-radius: 6px; }
+    .foot-about { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; max-width: 280px; }
+    .foot-col h4 {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--ink);
+      margin-bottom: 12px;
     }
-    .foot-brand img { width: 24px; height: 24px; border-radius: 6px; }
-    .foot-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-    .foot-actions a,
-    .foot-actions button {
-      background: none;
-      border: 0;
-      font: inherit;
-      color: var(--brand);
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .foot-actions a:hover,
-    .foot-actions button:hover { text-decoration: underline; }
+    .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .foot-col a { color: var(--ink-2); text-decoration: none; font-size: 13.5px; }
+    .foot-col a:hover { color: var(--ikai-navy); text-decoration: underline; }
     .foot-legal { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
 
     /* Trial Form Modal */
@@ -691,22 +735,21 @@
     }
     .modal-close:hover { background: var(--stone); color: var(--ink); }
 
-    @media (max-width: 900px) {
-      .hero-grid, .hooks-grid, .wt-grid, .bharat-grid, .pricing-grid, .faq-split { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .hero { min-height: auto; display: block; padding: 44px 0 56px; }
+      .hero-grid, .steps-grid, .cap-grid, .wt-grid, .apps-grid, .pricing-grid, .faq-split, .foot-cols { grid-template-columns: 1fr; }
       .hero-grid, .wt-grid, .faq-split { gap: 36px; }
       .nav-mid, .nav-login { display: none; }
-      .hero { padding: 44px 0 56px; }
-      .hooks-sec, .walkthrough, .bharat-sec, .pricing-sec, .faq-sec { padding: 56px 0; }
+      .steps-sec, .cap-sec, .walkthrough, .apps-sec, .pricing-sec, .faq-sec { padding: 56px 0; }
       .phone-chassis { width: 268px; }
     }
     @media (max-width: 560px) {
       .plan-phases, .inc-grid, .field-row { grid-template-columns: 1fr; }
-      .phase.first { border-right: 0; border-bottom: 1px solid #dbeafe; }
-      .hook-cell, .plan-card, .signup-card { padding: 22px 20px; }
+      .phase.first { border-right: 0; border-bottom: 1px solid #c7d2fe; }
+      .cap-cell, .plan-card, .signup-card, .app-card { padding: 22px 20px; }
       .brand-hi { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="/guides.css">
   <script type="application/ld+json">{
     "@context": "https://schema.org",
     "@graph": [
@@ -742,16 +785,15 @@
   <header>
     <div class="wrap nav">
       <a href="#" class="brand" aria-label="Ikai home">
-        <img src="/ikai-mark.svg" alt="" width="30" height="30" class="brand-mark">
+        <img src="/ikai-mark.svg" alt="" width="32" height="32" class="brand-mark">
         <span class="brand-name">Ikai</span>
         <span class="brand-hi">इकाई</span>
       </a>
 
       <nav class="nav-mid" aria-label="Primary">
-        <a href="#reality" data-i18n="nav_reality">Why Ikai</a>
+        <a href="#features" data-i18n="nav_features">Features</a>
         <a href="#product" data-i18n="nav_product">Demos</a>
         <a href="#signup" data-i18n="nav_pricing">Pricing</a>
-        <a href="#faq" data-i18n="nav_faq">FAQ</a>
       </nav>
 
       <div class="nav-end">
@@ -760,7 +802,6 @@
           <option value="hi">Hinglish</option>
           <option value="hi-dev">हिन्दी</option>
         </select>
-        <a href="https://app.getikai.com" class="nav-login" data-i18n="nav_login">Sign in</a>
         <button type="button" class="btn btn-primary btn-sm" onclick="openTrialModal()" data-i18n="nav_cta">Try for free</button>
       </div>
     </div>
@@ -771,25 +812,23 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="hero-eyebrow" data-i18n="hero_eyebrow">Built for Indian Distributors &amp; MSMEs</div>
-          <h1 data-i18n="hero_h1">Real-time control over your bills, collections, and khata.</h1>
-          <p class="hero-lead" data-i18n="hero_sub">Keep Marg or Tally on your counter. Get live overdue alerts and repeat-order intelligence on your phone, reconcile Marg and Tally in one click, and send bills or ledgers on your own WhatsApp.</p>
+          <h1 data-i18n="hero_h1">Real-time operations for Bharat's distributors.</h1>
+          <p class="hero-lead" data-i18n="hero_sub">Keep Marg or Tally, or run your entire billing, stock, and accounting on Ikai ERP. Your choice. Recover payments faster, reconcile books in one click, and send bills on WhatsApp.</p>
 
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary" onclick="openTrialModal()" data-i18n="hero_cta_1">Start 30-day free trial →</button>
-            <a class="btn btn-secondary" href="#product" data-i18n="hero_cta_2">Watch 15-sec demos</a>
+            <button type="button" class="btn btn-white" onclick="openTrialModal()" data-i18n="hero_cta_1">Start 30-day free trial →</button>
+            <a class="btn btn-outline-light" href="https://app.getikai.com/downloads/Ikai-Setup.exe" data-i18n="hero_dl">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg>
+              <span>Download Windows App</span>
+            </a>
           </div>
 
-          <div class="hero-sublinks">
-            <span data-i18n="hero_fine">₹0 for 30 days · Then ₹499/month · No card or lock-in</span>
+          <div class="hero-meta">
+            <span data-i18n="hero_fine">₹0 for 30 days · Then <strong>₹16/day</strong> (₹499/mo)</span>
             <span>·</span>
-            <a href="https://app.getikai.com/downloads/Ikai-Setup.exe" data-i18n="hero_dl">Download Windows App</a>
-          </div>
-
-          <div class="hero-facts">
-            <span data-i18n="fact_1">Keep Marg or Tally</span>
-            <span data-i18n="fact_2">Your own WhatsApp (₹0 extra)</span>
-            <span data-i18n="fact_3">100% private party data</span>
+            <a href="https://play.google.com/store/apps/details?id=com.ikai.ai" target="_blank" rel="noopener">Android</a>
+            <span>·</span>
+            <a href="https://app.getikai.com" data-i18n="nav_login">Sign in</a>
           </div>
         </div>
 
@@ -815,32 +854,62 @@
       </div>
     </section>
 
-    <!-- REAL COUNTER PAIN-POINT HOOKS -->
-    <section id="reality" class="hooks-sec">
+    <!-- GET STARTED IN UNDER 10 MINUTES -->
+    <section id="how" class="steps-sec">
       <div class="wrap">
-        <h2 class="sec-title" data-i18n="hk_h2">Every distributor loses margin to the same four daily bottlenecks.</h2>
-        <p class="sec-sub" data-i18n="hk_sub">In a 2 to 3% net-margin business, wasted counter hours, delayed collections, and mismatched books quietly eat your profit.</p>
+        <h2 class="sec-title" data-i18n="st_h2">Get started in under 10 minutes.</h2>
+        <p class="sec-sub" data-i18n="st_sub">No ERP migration headaches. Your billing operator and accountant keep working exactly as they do today.</p>
 
-        <div class="hooks-grid">
-          <div class="hook-cell">
-            <div class="hook-time" data-i18n="hk_1_t">9:30 AM · REAL-TIME INTELLIGENCE</div>
-            <div class="hook-pain" data-i18n="hk_1_p">Who owes money today, and which regular buyer went quiet?</div>
-            <div class="hook-fix" data-i18n="hk_1_f"><strong>With Ikai:</strong> Your phone opens with today's priority collections, overdue risk, and repeat-order check-ins before you even reach the counter.</div>
+        <div class="steps-grid">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <h3 data-i18n="st_1_h">Quick Sign-Up</h3>
+            <p data-i18n="st_1_p">Share your firm name, city, and WhatsApp number. Start your 30-day free trial with zero advance payment.</p>
           </div>
-          <div class="hook-cell">
-            <div class="hook-time" data-i18n="hk_2_t">11:00 AM · BILLING DESK</div>
-            <div class="hook-pain" data-i18n="hk_2_p">“Purana bill bhejo, ledger bhejo, balance kitna hai?”</div>
-            <div class="hook-fix" data-i18n="hk_2_f"><strong>With Ikai:</strong> Buyers message your WhatsApp for instant verified Bill &amp; Ledger PDFs, or your operator presses Ctrl+P in Marg or Tally to send any bill straight to WhatsApp.</div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <h3 data-i18n="st_2_h">Connect Marg/Tally or Start Fresh</h3>
+            <p data-i18n="st_2_p">Sync Marg or Tally every 15 minutes with our lightweight Windows app, or switch directly to Ikai's full native ERP for GST billing and batch stock.</p>
           </div>
-          <div class="hook-cell">
-            <div class="hook-time" data-i18n="hk_3_t">7:30 PM · DISPATCH CRUNCH</div>
-            <div class="hook-pain" data-i18n="hk_3_p">Delivery is waiting while staff re-type WhatsApp orders by hand.</div>
-            <div class="hook-fix" data-i18n="hk_3_f"><strong>With Ikai:</strong> Short Hinglish messages and handwritten order photos turn into clean, SKU-matched drafts in seconds so dispatch leaves on time.</div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <h3 data-i18n="st_3_h">Run Smarter Everywhere</h3>
+            <p data-i18n="st_3_p">Open your phone for daily collections, repeat-order alerts, 1-click Marg to Tally reconciliation, and WhatsApp bill PDFs.</p>
           </div>
-          <div class="hook-cell">
-            <div class="hook-time" data-i18n="hk_4_t">MONTH-END · RECONCILIATION &amp; EXPIRY</div>
-            <div class="hook-pain" data-i18n="hk_4_p">Marg and Tally totals don't match before GST filing, and short-expiry stock slips by.</div>
-            <div class="hook-fix" data-i18n="hk_4_f"><strong>With Ikai:</strong> 1-click Marg to Tally reconciliation generates a clean Accountant PDF, while near-expiry (&lt;90 days) alerts and 30-second WhatsApp GST/DL KYC protect every rupee.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES GRID -->
+    <section id="features" class="cap-sec">
+      <div class="wrap">
+        <h2 class="sec-title" data-i18n="cp_h2">Everything your counter needs, in one place.</h2>
+        <p class="sec-sub" data-i18n="cp_sub">Built for high-volume Indian wholesale and pharma counters running on 2 to 3% net margins.</p>
+
+        <div class="cap-grid">
+          <div class="cap-cell">
+            <h3 data-i18n="cp_1_h">Daily Collections &amp; Repeat Orders</h3>
+            <p data-i18n="cp_1_p">Know who owes money today, which accounts are slipping past credit days, and which regular buyers haven't ordered recently.</p>
+          </div>
+          <div class="cap-cell">
+            <h3 data-i18n="cp_2_h">Ctrl+P Bill to WhatsApp</h3>
+            <p data-i18n="cp_2_p">Press Ctrl+P in Marg, Tally, or Busy and select Ikai WhatsApp to send verified GST bills, ledger PDFs, and 1-tap UPI links.</p>
+          </div>
+          <div class="cap-cell">
+            <h3 data-i18n="cp_3_h">1-Click Marg to Tally Reconciliation</h3>
+            <p data-i18n="cp_3_p">Catch missing bills, amount differences, and date shifts before GST filing, and export a ready Accountant PDF in one click.</p>
+          </div>
+          <div class="cap-cell">
+            <h3 data-i18n="cp_4_h">WhatsApp Orders to Clean Drafts</h3>
+            <p data-i18n="cp_4_p">Turn abbreviated Hinglish texts and handwritten order photos into clean, SKU-matched order drafts in seconds.</p>
+          </div>
+          <div class="cap-cell">
+            <h3 data-i18n="cp_5_h">Near-Expiry &amp; GST/DL KYC</h3>
+            <p data-i18n="cp_5_p">Spot batches expiring within 90 days before write-offs, and collect missing GSTIN, Drug Licence photos, and shop GPS pins inside WhatsApp.</p>
+          </div>
+          <div class="cap-cell">
+            <h3 data-i18n="cp_6_h">Full Native ERP. 100% Private.</h3>
+            <p data-i18n="cp_6_p">Ready to move beyond legacy software? Run GST billing, purchases, batch stock, and ledgers directly on Ikai. Your party data stays strictly yours, never a marketplace.</p>
           </div>
         </div>
       </div>
@@ -878,24 +947,50 @@
       </div>
     </section>
 
-    <!-- BUILT FOR BHARAT MSMEs -->
-    <section class="bharat-sec">
+    <!-- DOWNLOAD APP BAND (WINDOWS + MOBILE/WEB) -->
+    <section id="download" class="apps-sec">
       <div class="wrap">
-        <h2 class="sec-title" data-i18n="bh_h2">Built for how Indian businesses actually work.</h2>
-        <p class="sec-sub" data-i18n="bh_sub">Big-enterprise intelligence made simple, affordable, and respectful of your existing team.</p>
+        <h2 class="sec-title" data-i18n="dl_h2">Run Ikai on your billing PC and phone.</h2>
+        <p class="sec-sub" data-i18n="dl_sub">One installer for your Windows counter PC, plus instant mobile and web access from anywhere.</p>
 
-        <div class="bharat-grid">
-          <div class="bharat-col">
-            <h3 data-i18n="bh_1_h">Works in your team's language</h3>
-            <p data-i18n="bh_1_p">English, Hinglish, and Hindi across the web, phone, and WhatsApp. Zero complicated jargon for your billing operator, field MR, or buyers.</p>
+        <div class="apps-grid">
+          <div class="app-card">
+            <div>
+              <h3 data-i18n="dl_win_h">Windows Desktop App</h3>
+              <p data-i18n="dl_win_p">All-in-one installer for your billing PC: Ikai Desktop workspace, 15-minute automatic Marg &amp; Tally sync, and Ctrl+P WhatsApp bill printer.</p>
+              <div class="app-card-meta">Windows 10 &amp; 11 · Version 1.0.0 · 20 MB</div>
+            </div>
+            <div class="app-card-actions">
+              <a class="btn btn-white" href="https://app.getikai.com/downloads/Ikai-Setup.exe" download="Ikai-Setup-1.0.0.exe" data-i18n="dl_win_btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg>
+                <span>Download for Windows</span>
+              </a>
+            </div>
           </div>
-          <div class="bharat-col">
-            <h3 data-i18n="bh_2_h">Never a B2B marketplace</h3>
-            <p data-i18n="bh_2_p">Your party list, credit terms, rates, and khata stay strictly private to your firm. Ikai empowers your business and never exposes your buyers.</p>
+
+          <div class="app-card">
+            <div>
+              <h3 data-i18n="dl_and_h">Android App</h3>
+              <p data-i18n="dl_and_p">Run your business from your pocket. Check today's collections, send party ledgers on WhatsApp, and track stock shortages anywhere.</p>
+              <div class="app-card-meta">Official app on Google Play · Free download</div>
+            </div>
+            <div class="app-card-actions">
+              <a class="btn btn-white" href="https://play.google.com/store/apps/details?id=com.ikai.ai" target="_blank" rel="noopener" data-i18n="dl_and_btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.4.4-.6 1-.6 1.8v15.6c0 .8.2 1.4.6 1.8l.1.1 8.7-8.7v-.2L3.7 2.3l-.1.1zm11.6 12.6l-2.9-2.9v-.2l2.9-2.9.1.1 3.4 2c1 .5 1 1.4 0 2l-3.4 2-.1-.1zm-11.5 7l10-5.7-2.9-2.9-7.1 8.6zm0-20l7.1 8.6 2.9-2.9-10-5.7z"/></svg>
+                <span>Get it on Google Play</span>
+              </a>
+            </div>
           </div>
-          <div class="bharat-col">
-            <h3 data-i18n="bh_3_h">Desktop and phone, always synced</h3>
-            <p data-i18n="bh_3_p">One lightweight Windows app keeps Marg and Tally synced every 15 minutes, even when Tally is closed, so your phone always has live numbers.</p>
+
+          <div class="app-card">
+            <div>
+              <h3 data-i18n="dl_web_h">Web Workspace</h3>
+              <p data-i18n="dl_web_p">Open Ikai on any laptop, Mac, or iPhone browser with zero installation. Full Marg to Tally reconciliation, billing, and reports.</p>
+              <div class="app-card-meta">Chrome, Safari &amp; Edge · app.getikai.com</div>
+            </div>
+            <div class="app-card-actions">
+              <a class="btn btn-outline-light" href="https://app.getikai.com" data-i18n="dl_web_btn">Open Web App →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -918,8 +1013,8 @@
                 </div>
                 <div class="phase">
                   <div class="phase-lbl" data-i18n="ph2_lbl">MONTH 2 ONWARDS</div>
-                  <div class="phase-amt">₹499 <small data-i18n="ph2_unit">/ month</small></div>
-                  <div class="phase-sub" data-i18n="ph2_sub">Per branch · Less than ₹17/day</div>
+                  <div class="phase-amt">₹16 <small data-i18n="ph2_unit">/ day</small></div>
+                  <div class="phase-sub" data-i18n="ph2_sub">₹499/month per branch · Less than a cup of chai</div>
                 </div>
               </div>
 
@@ -996,7 +1091,7 @@
             <div class="form-success" id="form-success">
               <h4 data-i18n="ok_h4">Trial request received</h4>
               <p data-i18n="ok_p">Thank you. Our team will message you on WhatsApp shortly to connect your billing software and activate your 1-month free trial.</p>
-              <a class="btn btn-primary btn-sm" href="mailto:ikaisupport@gmail.com?subject=Ikai%20trial%20support" style="margin-top:16px;">Email Ikai support</a>
+              <a class="btn btn-primary btn-sm" href="mailto:support@getikai.com?subject=Ikai%20trial%20support" style="margin-top:16px;">Email Ikai support</a>
             </div>
           </div>
         </div>
@@ -1013,7 +1108,7 @@
         <div class="faq-list">
           <details class="faq" open>
             <summary data-i18n="faq_1_q">Do I have to replace Marg or Tally?</summary>
-            <p data-i18n="faq_1_a">No. Your billing operator and accountant continue using their exact existing software. Ikai connects quietly in the background to give you real-time mobile intelligence and WhatsApp automation.</p>
+            <p data-i18n="faq_1_a">Your choice. Keep using Marg or Tally while Ikai syncs in the background, or move your complete GST billing, batch inventory, and accounting onto Ikai's native ERP whenever you are ready.</p>
           </details>
           <details class="faq">
             <summary data-i18n="faq_2_q">Is there any advance fee, card, or annual lock-in?</summary>
@@ -1092,36 +1187,51 @@
       <div class="form-success" id="modal-form-success">
         <h4 data-i18n="ok_h4">Trial request received</h4>
         <p data-i18n="ok_p">Thank you. Our team will message you on WhatsApp shortly to connect your billing software and activate your 1-month free trial.</p>
-        <a class="btn btn-primary btn-sm" href="mailto:ikaisupport@gmail.com?subject=Ikai%20trial%20support" style="margin-top:16px;">Email Ikai support</a>
+        <a class="btn btn-primary btn-sm" href="mailto:support@getikai.com?subject=Ikai%20trial%20support" style="margin-top:16px;">Email Ikai support</a>
       </div>
     </div>
   </div>
 
   <footer>
     <div class="wrap">
-      <div class="foot-top">
-        <div class="foot-brand">
-          <img src="/ikai-mark.svg" alt="" width="24" height="24">
-          <span><strong>Ikai</strong> by Synapticks Technologies Private Limited</span>
+      <div class="foot-cols">
+        <div>
+          <div class="foot-brand">
+            <img src="/ikai-mark.svg" alt="" width="26" height="26">
+            <span>Ikai</span>
+          </div>
+          <p class="foot-about">Real-time operations, Marg to Tally reconciliation, and ₹0 WhatsApp automation for Bharat's distributors and MSMEs.</p>
         </div>
-        <div class="foot-actions">
-          <a href="https://app.getikai.com">Sign in</a>
-          <a href="https://app.getikai.com/downloads/Ikai-Setup.exe">Windows App</a>
-          <button type="button" onclick="openTrialModal()" data-i18n="nav_cta">Try for free</button>
+        <div class="foot-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="/pharma-erp/">Mobile ERP</a></li>
+            <li><a href="/whatsapp-invoice-copy/">Invoice help</a></li>
+            <li><a href="/security/">Data access</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Downloads &amp; Integrations</h4>
+          <ul>
+            <li><a href="https://app.getikai.com/downloads/Ikai-Setup.exe">Windows Desktop App</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.ikai.ai" target="_blank" rel="noopener">Android App (Google Play)</a></li>
+            <li><a href="https://app.getikai.com">Web Workspace</a></li>
+            <li><a href="/integrations/marg/">Marg ERP</a></li>
+            <li><a href="/integrations/tally/">TallyPrime</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>Company &amp; Legal</h4>
+          <ul>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="mailto:support@getikai.com">support@getikai.com</a></li>
+          </ul>
         </div>
       </div>
-      <nav class="guides" aria-label="Ikai guides">
-        <a href="/pricing/">Pricing</a>
-        <a href="/whatsapp-invoice-copy/">Invoice help</a>
-        <a href="/integrations/marg/">Marg</a>
-        <a href="/integrations/tally/">Tally</a>
-        <a href="/pharma-erp/">Mobile ERP</a>
-        <a href="/security/">Data access</a>
-        <a href="/privacy.html">Privacy</a>
-        <a href="/terms.html">Terms</a>
-      </nav>
       <div class="foot-legal">
-        Operated by Synapticks Technologies Private Limited (Gurugram, Haryana, India). Support: <a href="mailto:ikaisupport@gmail.com" style="color:inherit;">ikaisupport@gmail.com</a>. Ikai is an independent software platform and is not affiliated with Marg, Tally, or any third-party accounting software vendor. All demos show sample data.
+        Operated by Synapticks Technologies Private Limited (Gurugram, Haryana, India). Ikai is an independent software platform and is not affiliated with Marg, Tally, or any third-party accounting software vendor. All demos show sample data.
       </div>
     </div>
   </footer>
@@ -1135,47 +1245,48 @@
 
     const T = {
       en: {
-        nav_reality: 'Why Ikai', nav_product: 'Demos', nav_pricing: 'Pricing', nav_faq: 'FAQ', nav_login: 'Sign in', nav_cta: 'Try for free',
-        hero_eyebrow: 'Built for Indian Distributors & MSMEs',
-        hero_h1: 'Real-time control over your bills, collections, and khata.',
-        hero_sub: 'Keep Marg or Tally on your counter. Get live overdue alerts and repeat-order intelligence on your phone, reconcile Marg and Tally in one click, and send bills or ledgers on your own WhatsApp.',
-        hero_cta_1: 'Start 30-day free trial →', hero_cta_2: 'Watch 15-sec demos',
-        hero_fine: '₹0 for 30 days · Then ₹499/month · No card or lock-in',
-        hero_dl: 'Download Windows App',
-        fact_1: 'Keep Marg or Tally', fact_2: 'Your own WhatsApp (₹0 extra)', fact_3: '100% private party data',
+        nav_how: 'How it works', nav_features: 'Features', nav_product: 'Demos', nav_download: 'Download App', nav_pricing: 'Pricing', nav_login: 'Sign in', nav_cta: 'Try for free',
+        hero_h1: 'Real-time operations for Bharat\'s distributors.',
+        hero_sub: 'Keep Marg or Tally, or run your entire billing, stock, and accounting on Ikai ERP. Your choice. Recover payments faster, reconcile books in one click, and send bills on WhatsApp.',
+        hero_cta_1: 'Start 30-day free trial →',
+        hero_dl: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg><span>Download Windows App</span>',
+        hero_fine: '₹0 for 30 days · Then <strong>₹16/day</strong> (₹499/mo)',
         hero_cap: 'Tap screen to play · WhatsApp order & ledger demo',
 
-        hk_h2: 'Every distributor loses margin to the same four daily bottlenecks.',
-        hk_sub: 'In a 2 to 3% net-margin business, wasted counter hours, delayed collections, and mismatched books quietly eat your profit.',
-        hk_1_t: '9:30 AM · REAL-TIME INTELLIGENCE',
-        hk_1_p: 'Who owes money today, and which regular buyer went quiet?',
-        hk_1_f: '<strong>With Ikai:</strong> Your phone opens with today\'s priority collections, overdue risk, and repeat-order check-ins before you even reach the counter.',
-        hk_2_t: '11:00 AM · BILLING DESK',
-        hk_2_p: '“Purana bill bhejo, ledger bhejo, balance kitna hai?”',
-        hk_2_f: '<strong>With Ikai:</strong> Buyers message your WhatsApp for instant verified Bill & Ledger PDFs, or your operator presses Ctrl+P in Marg or Tally to send any bill straight to WhatsApp.',
-        hk_3_t: '7:30 PM · DISPATCH CRUNCH',
-        hk_3_p: 'Delivery is waiting while staff re-type WhatsApp orders by hand.',
-        hk_3_f: '<strong>With Ikai:</strong> Short Hinglish messages and handwritten order photos turn into clean, SKU-matched drafts in seconds so dispatch leaves on time.',
-        hk_4_t: 'MONTH-END · RECONCILIATION & EXPIRY',
-        hk_4_p: 'Marg and Tally totals don\'t match before GST filing, and short-expiry stock slips by.',
-        hk_4_f: '<strong>With Ikai:</strong> 1-click Marg to Tally reconciliation generates a clean Accountant PDF, while near-expiry (<90 days) alerts and 30-second WhatsApp GST/DL KYC protect every rupee.',
+        st_h2: 'Get started in under 10 minutes.',
+        st_sub: 'No ERP migration headaches. Your billing operator and accountant keep working exactly as they do today.',
+        st_1_h: 'Quick Sign-Up', st_1_p: 'Share your firm name, city, and WhatsApp number. Start your 30-day free trial with zero advance payment.',
+        st_2_h: 'Connect Marg/Tally or Start Fresh', st_2_p: 'Sync Marg or Tally every 15 minutes with our lightweight Windows app, or switch directly to Ikai\'s full native ERP for GST billing and batch stock.',
+        st_3_h: 'Run Smarter Everywhere', st_3_p: 'Open your phone for daily collections, repeat-order alerts, 1-click Marg to Tally reconciliation, and WhatsApp bill PDFs.',
+
+        cp_h2: 'Everything your counter needs, in one place.',
+        cp_sub: 'Built for high-volume Indian wholesale and pharma counters running on 2 to 3% net margins.',
+        cp_1_t: 'Real-Time Intelligence', cp_1_h: 'Daily Collections & Repeat Orders', cp_1_p: 'Know who owes money today, which accounts are slipping past credit days, and which regular buyers haven\'t ordered recently.',
+        cp_2_t: '₹0 WhatsApp Automation', cp_2_h: 'Ctrl+P Bill to WhatsApp', cp_2_p: 'Press Ctrl+P in Marg, Tally, or Busy and select Ikai WhatsApp to send verified GST bills, ledger PDFs, and 1-tap UPI links.',
+        cp_3_t: 'Clean Books', cp_3_h: '1-Click Marg to Tally Reconciliation', cp_3_p: 'Catch missing bills, amount differences, and date shifts before GST filing, and export a ready Accountant PDF in one click.',
+        cp_4_t: 'Dispatch Speed', cp_4_h: 'WhatsApp Orders to Clean Drafts', cp_4_p: 'Turn abbreviated Hinglish texts and handwritten order photos into clean, SKU-matched order drafts in seconds.',
+        cp_5_t: 'Margin Protection', cp_5_h: 'Near-Expiry & GST/DL KYC', cp_5_p: 'Spot batches expiring within 90 days before write-offs, and collect missing GSTIN, Drug Licence photos, and shop GPS pins inside WhatsApp.',
+        cp_6_t: 'Your Data, Always', cp_6_h: 'Full Native ERP. 100% Private.', cp_6_p: 'Ready to move beyond legacy software? Run GST billing, purchases, batch stock, and ledgers directly on Ikai. Your party data stays strictly yours, never a marketplace.',
 
         wt_h2: 'See each workflow run on real distributor screens.',
         wt_sub: 'Click any workflow on the left to watch it in action.',
 
-        bh_h2: 'Built for how Indian businesses actually work.',
-        bh_sub: 'Big-enterprise intelligence made simple, affordable, and respectful of your existing team.',
-        bh_1_h: 'Works in your team\'s language',
-        bh_1_p: 'English, Hinglish, and Hindi across the web, phone, and WhatsApp. Zero complicated jargon for your billing operator, field MR, or buyers.',
-        bh_2_h: 'Never a B2B marketplace',
-        bh_2_p: 'Your party list, credit terms, rates, and khata stay strictly private to your firm. Ikai empowers your business and never exposes your buyers.',
-        bh_3_h: 'Desktop and phone, always synced',
-        bh_3_p: 'One lightweight Windows app keeps Marg and Tally synced every 15 minutes, even when Tally is closed, so your phone always has live numbers.',
+        dl_h2: 'Run Ikai on your billing PC and phone.',
+        dl_sub: 'One installer for your Windows counter PC, plus instant mobile and web access from anywhere.',
+        dl_win_h: 'Windows Desktop App',
+        dl_win_p: 'All-in-one installer for your billing PC: Ikai Desktop workspace, 15-minute automatic Marg & Tally sync, and Ctrl+P WhatsApp bill printer.',
+        dl_win_btn: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg><span>Download for Windows</span>',
+        dl_and_h: 'Android App',
+        dl_and_p: 'Run your business from your pocket. Check today\'s collections, send party ledgers on WhatsApp, and track stock shortages anywhere.',
+        dl_and_btn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.4.4-.6 1-.6 1.8v15.6c0 .8.2 1.4.6 1.8l.1.1 8.7-8.7v-.2L3.7 2.3l-.1.1zm11.6 12.6l-2.9-2.9v-.2l2.9-2.9.1.1 3.4 2c1 .5 1 1.4 0 2l-3.4 2-.1-.1zm-11.5 7l10-5.7-2.9-2.9-7.1 8.6zm0-20l7.1 8.6 2.9-2.9-10-5.7z"/></svg><span>Get it on Google Play</span>',
+        dl_web_h: 'Web Workspace',
+        dl_web_p: 'Open Ikai on any laptop, Mac, or iPhone browser with zero installation. Full Marg to Tally reconciliation, billing, and reports.',
+        dl_web_btn: 'Open Web App →',
 
         pr_h2: 'Simple pricing. Zero risk.',
         pr_sub: 'Run Ikai on your real counter for a full month before paying a single rupee.',
         ph1_lbl: 'FIRST 30 DAYS', ph1_sub: 'Full access on your real data',
-        ph2_lbl: 'MONTH 2 ONWARDS', ph2_unit: '/ month', ph2_sub: 'Per branch · Less than ₹17/day',
+        ph2_lbl: 'MONTH 2 ONWARDS', ph2_unit: '/ day', ph2_sub: '₹499/month per branch · Less than a cup of chai',
         inc_head: 'EVERYTHING INCLUDED IN ONE PLAN',
         inc_1: 'Setup on your own WhatsApp Business number',
         inc_2: 'Automatic Marg & Tally sync (15-min)',
@@ -1199,7 +1310,7 @@
         faq_h2: 'Common questions',
         faq_sub: 'Straight answers before you start your free month.',
         faq_1_q: 'Do I have to replace Marg or Tally?',
-        faq_1_a: 'No. Your billing operator and accountant continue using their exact existing software. Ikai connects quietly in the background to give you real-time mobile intelligence and WhatsApp automation.',
+        faq_1_a: 'Your choice. Keep using Marg or Tally while Ikai syncs in the background, or move your complete GST billing, batch inventory, and accounting onto Ikai\'s native ERP whenever you are ready.',
         faq_2_q: 'Is there any advance fee, card, or annual lock-in?',
         faq_2_a: 'No. Your first 30 days are completely free with ₹0 upfront. After that it is a simple ₹499 per month per branch, and you can stop anytime with one message.',
         faq_3_q: 'Is Ikai a B2B marketplace that exposes my buyers?',
@@ -1208,47 +1319,48 @@
         faq_4_a: 'Zero app downloads for buyers or field MRs. They use their regular WhatsApp to message your existing business number.'
       },
       hi: {
-        nav_reality: 'Kyun Ikai', nav_product: 'Demos', nav_pricing: 'Pricing', nav_faq: 'FAQ', nav_login: 'Sign in', nav_cta: 'Try for free',
-        hero_eyebrow: 'Indian Distributors aur MSMEs ke liye bana',
-        hero_h1: 'Apne bills, collections aur khata par real-time control rakhein.',
-        hero_sub: 'Marg ya Tally wahi rakhein. Apne phone par roz ka collections intelligence paayein, 1 click mein Marg aur Tally match karein, aur apne WhatsApp par bills ya ledger bhejein.',
-        hero_cta_1: '30-din free trial shuru karein →', hero_cta_2: '15-sec demos dekhein',
-        hero_fine: 'Pehle 30 din ₹0 · Uske baad sirf ₹499/mahina · Koi lock-in nahi',
-        hero_dl: 'Windows App download karein',
-        fact_1: 'Marg ya Tally wahi rahega', fact_2: 'Aapke apne WhatsApp par (₹0 extra)', fact_3: '100% private party data',
+        nav_how: 'Kaise shuru karein', nav_features: 'Features', nav_product: 'Demos', nav_download: 'Download App', nav_pricing: 'Pricing', nav_login: 'Sign in', nav_cta: 'Try for free',
+        hero_h1: 'Bharat ke distributors ke liye real-time operations.',
+        hero_sub: 'Marg ya Tally chalayein, ya poora billing, stock aur accounting Ikai ERP par shift karein. Aapki marzi. Collections tez karein aur WhatsApp par bills bhejein.',
+        hero_cta_1: '30-din free trial shuru karein →',
+        hero_dl: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg><span>Windows App Download</span>',
+        hero_fine: '30 din ₹0 · Uske baad <strong>₹16/din</strong> (₹499/mahina)',
         hero_cap: 'Play karne ke liye tap karein · WhatsApp order & ledger demo',
 
-        hk_h2: 'Har distributor ka margin inhi 4 roz ki dikkato mein atakta hai.',
-        hk_sub: '2 se 3% net-margin ke business mein counter ka waste time, slow collections, aur mismatched books seedha profit kha jaate hain.',
-        hk_1_t: 'SUBAH 9:30 · REAL-TIME INTELLIGENCE',
-        hk_1_p: 'Aaj kisse paisa lena hai, aur kaun sa regular buyer order nahi de raha?',
-        hk_1_f: '<strong>Ikai ke saath:</strong> Counter pahunchne se pehle hi phone par aaj ki priority collections list, overdue risk aur repeat-order alerts mil jaate hain.',
-        hk_2_t: 'SUBAH 11:00 · BILLING DESK',
-        hk_2_p: '“Purana bill bhejo, ledger bhejo, balance kitna hai?”',
-        hk_2_f: '<strong>Ikai ke saath:</strong> Party WhatsApp par message karke verified Bill & Ledger PDF le leti hai, ya operator Marg/Tally mein Ctrl+P dabakar seedha WhatsApp bhej deta hai.',
-        hk_3_t: 'SHAAM 7:30 · DISPATCH CRUNCH',
-        hk_3_p: 'Delivery boy wait kar raha hai aur staff WhatsApp orders haath se type kar raha hai.',
-        hk_3_f: '<strong>Ikai ke saath:</strong> Short Hinglish messages aur handwritten order photos seconds mein clean, SKU-matched draft ban jaate hain.',
-        hk_4_t: 'MONTH-END · RECONCILIATION & EXPIRY',
-        hk_4_p: 'GST filing se pehle Marg aur Tally match nahi hote, aur short-expiry stock pada reh jaata hai.',
-        hk_4_f: '<strong>Ikai ke saath:</strong> 1-click Marg to Tally milan se Accountant PDF tayar hoti hai, aur near-expiry (<90 din) alerts + 30-sec WhatsApp GST/DL KYC har rupaya bachate hain.',
+        st_h2: '10 minute se kam mein shuru karein.',
+        st_sub: 'ERP badalne ki koi jhanjhat nahi. Aapka billing operator aur accountant wahi kaam karte rahenge.',
+        st_1_h: 'Quick Sign-Up', st_1_p: 'Firm ka naam, shehar aur WhatsApp number dein. ₹0 advance ke saath 30-din ka free trial shuru karein.',
+        st_2_h: 'Marg/Tally Jodein ya Fresh Shuru Karein', st_2_p: 'Windows app se har 15 min Marg/Tally sync karein, ya seedha Ikai ke full native ERP par GST billing aur stock chalayein.',
+        st_3_h: 'Har Jagah Smart Control', st_3_p: 'Phone par roz ki collections, repeat-order alerts, 1-click Marg to Tally milan aur WhatsApp bill PDFs chalayein.',
+
+        cp_h2: 'Roz ka hisaab, billing aur collections, sab ek hi jagah.',
+        cp_sub: '2 se 3% net-margin par chalne wale Indian wholesale aur pharma counters ke liye bana.',
+        cp_1_t: 'Real-Time Intelligence', cp_1_h: 'Daily Collections & Repeat Orders', cp_1_p: 'Pata rakhein aaj kisse paisa lena hai, kaun overdue ho raha hai, aur kaun sa regular buyer order nahi de raha.',
+        cp_2_t: '₹0 WhatsApp Automation', cp_2_h: 'Ctrl+P Bill to WhatsApp', cp_2_p: 'Marg, Tally ya Busy mein Ctrl+P dabakar Ikai WhatsApp chunein aur seedha bill PDF + UPI link bhejein.',
+        cp_3_t: 'Clean Books', cp_3_h: '1-Click Marg to Tally Milan', cp_3_p: 'GST filing se pehle missing bills, amount difference aur date shift pakdein, aur 1 click mein Accountant PDF nikalein.',
+        cp_4_t: 'Dispatch Speed', cp_4_h: 'WhatsApp Orders se Clean Drafts', cp_4_p: 'Short Hinglish messages aur handwritten order photos seconds mein clean, SKU-matched draft ban jaate hain.',
+        cp_5_t: 'Margin Protection', cp_5_h: 'Near-Expiry & GST/DL KYC', cp_5_p: '90 din mein expire hone wale batches pehle pakdein, aur WhatsApp par GSTIN, DL photo aur shop GPS pin lein.',
+        cp_6_t: 'Aapka Data, Sirf Aapka', cp_6_h: 'Full Native ERP. 100% Private.', cp_6_p: 'Purane software se aage badhna hai? Seedha Ikai par GST billing, purchase, batch stock aur khata chalayein. Party data hamesha private, kabhi marketplace nahi.',
 
         wt_h2: 'Asli distributor screens par har workflow live dekhein.',
         wt_sub: 'Left mein kisi bhi workflow par click karein aur demo play karein.',
 
-        bh_h2: 'Bharatiya business ke kaam karne ke tareeke ke liye bana.',
-        bh_sub: 'Badi companies jaisa intelligence, ab simple aur affordable tareeke se aapki team ke saath.',
-        bh_1_h: 'Aapki team ki bhasha mein',
-        bh_1_p: 'Web, phone aur WhatsApp par English, Hinglish aur Hindi. Billing operator, field MR ya buyers ke liye koi mushkil tech shabd nahi.',
-        bh_2_h: 'Kabhi bhi B2B marketplace nahi',
-        bh_2_p: 'Aapki party list, credit terms, rates aur khata sirf aapka rehta hai. Ikai aapke business ko mazboot karta hai, buyers kisi ko nahi dikhata.',
-        bh_3_h: 'Desktop aur phone hamesha sync',
-        bh_3_p: 'Ek halka Windows app har 15 minute mein Marg aur Tally sync karta hai, Tally band hone par bhi, taaki phone par hamesha live numbers rahein.',
+        dl_h2: 'Apne billing PC aur phone par Ikai chalayein.',
+        dl_sub: 'Windows counter PC ke liye ek single installer, aur phone ya browser se kahin se bhi live access.',
+        dl_win_h: 'Windows Desktop App',
+        dl_win_p: 'Billing PC ke liye all-in-one installer: Ikai Desktop, har 15 min Marg & Tally auto-sync, aur Ctrl+P WhatsApp bill printer.',
+        dl_win_btn: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg><span>Windows App Download</span>',
+        dl_and_h: 'Android App',
+        dl_and_p: 'Apna business jeb mein rakhein. Roz ki collections dekhein, WhatsApp par khata bhejein, aur shortage list check karein.',
+        dl_and_btn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.4.4-.6 1-.6 1.8v15.6c0 .8.2 1.4.6 1.8l.1.1 8.7-8.7v-.2L3.7 2.3l-.1.1zm11.6 12.6l-2.9-2.9v-.2l2.9-2.9.1.1 3.4 2c1 .5 1 1.4 0 2l-3.4 2-.1-.1zm-11.5 7l10-5.7-2.9-2.9-7.1 8.6zm0-20l7.1 8.6 2.9-2.9-10-5.7z"/></svg><span>Google Play se lein</span>',
+        dl_web_h: 'Web Workspace',
+        dl_web_p: 'Kisi bhi laptop, Mac ya iPhone browser par bina install kiye Ikai chalayein. Poora Marg-Tally milan aur reports.',
+        dl_web_btn: 'Web App Kholein →',
 
         pr_h2: 'Simple pricing. Zero risk.',
         pr_sub: 'Ek rupaya dene se pehle poora 1 mahina apne real counter par chala kar dekhein.',
         ph1_lbl: 'PEHLE 30 DIN', ph1_sub: 'Aapke real data par full access',
-        ph2_lbl: '2ND MONTH SE', ph2_unit: '/ mahina', ph2_sub: 'Per branch · Roz ₹17 se bhi kam',
+        ph2_lbl: '2ND MONTH SE', ph2_unit: '/ din', ph2_sub: '₹499/mahina per branch · Ek cup chai se bhi kam',
         inc_head: 'EK HI PLAN MEIN SAB KUCH SHAMIL',
         inc_1: 'Aapke apne WhatsApp Business number par setup',
         inc_2: 'Automatic Marg aur Tally sync (har 15 min)',
@@ -1272,7 +1384,7 @@
         faq_h2: 'Common sawaal',
         faq_sub: 'Free trial shuru karne se pehle seedhe jawaab.',
         faq_1_q: 'Kya mujhe Marg ya Tally chhodna padega?',
-        faq_1_a: 'Nahi. Aapka billing operator aur accountant wahi software chalate rahenge. Ikai background mein judkar aapko live mobile intelligence aur WhatsApp automation deta hai.',
+        faq_1_a: 'Aapki marzi. Chahein toh Marg ya Tally chalate rahein aur Ikai background mein sync karega, ya jab ready hon poora GST billing, batch stock aur accounting Ikai ke native ERP par shift kar lein.',
         faq_2_q: 'Kya koi advance, card ya annual lock-in hai?',
         faq_2_a: 'Nahi. Pehle 30 din ₹0 hain. Uske baad sirf ₹499/mahina per branch, jab chahein 1 message mein band kar sakte hain.',
         faq_3_q: 'Kya Ikai koi B2B marketplace hai jo mere customers kisi aur ko dikhayega?',
@@ -1281,47 +1393,48 @@
         faq_4_a: 'Bilkul nahi. Buyers aur field MRs apne normal WhatsApp se hi aapke business number par message karte hain.'
       },
       'hi-dev': {
-        nav_reality: 'क्यों इकाई', nav_product: 'डेमो', nav_pricing: 'कीमत', nav_faq: 'सवाल', nav_login: 'लॉगिन', nav_cta: 'फ्री ट्राय करें',
-        hero_eyebrow: 'भारतीय डिस्ट्रीब्यूटर और MSME के लिए निर्मित',
-        hero_h1: 'अपने बिल, कलेक्शन और खाते पर रीयल-टाइम कंट्रोल रखें।',
-        hero_sub: 'Marg या Tally वही रखें। अपने फोन पर रोज़ का कलेक्शन इंटेलिजेंस पाएं, 1 क्लिक में Marg और Tally का मिलान करें, और अपने WhatsApp पर बिल व खाता PDF भेजें।',
-        hero_cta_1: '30 दिन फ्री ट्रायल शुरू करें →', hero_cta_2: '15-सेकंड डेमो देखें',
-        hero_fine: 'पहले 30 दिन ₹0 · उसके बाद सिर्फ़ ₹499/महीना · कोई लॉक-इन नहीं',
-        hero_dl: 'Windows ऐप डाउनलोड करें',
-        fact_1: 'Marg या Tally वही रहेगा', fact_2: 'आपके अपने WhatsApp पर (₹0 अतिरिक्त)', fact_3: '100% प्राइवेट पार्टी डेटा',
+        nav_how: 'कैसे शुरू करें', nav_features: 'सुविधाएँ', nav_product: 'डेमो', nav_download: 'ऐप डाउनलोड', nav_pricing: 'कीमत', nav_login: 'लॉगिन', nav_cta: 'फ्री ट्राय करें',
+        hero_h1: 'भारत के डिस्ट्रीब्यूटर के लिए रीयल-टाइम ऑपरेशंस।',
+        hero_sub: 'Marg या Tally चलाएँ, या पूरा बिलिंग, स्टॉक और अकाउंटिंग इकाई ERP पर शिफ्ट करें। आपकी मर्ज़ी। कलेक्शन तेज़ करें और WhatsApp पर बिल भेजें।',
+        hero_cta_1: '30 दिन फ्री ट्रायल शुरू करें →',
+        hero_dl: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg><span>Windows ऐप डाउनलोड</span>',
+        hero_fine: '30 दिन ₹0 · उसके बाद <strong>₹16/दिन</strong> (₹499/महीना)',
         hero_cap: 'प्ले करने के लिए टैप करें · WhatsApp ऑर्डर व खाता डेमो',
 
-        hk_h2: 'हर डिस्ट्रीब्यूटर का मुनाफ़ा इन्हीं 4 रोज़ की दिक्कतों में अटकता है।',
-        hk_sub: '2 से 3% नेट-मार्जिन के काम में काउंटर का बर्बाद समय, देरी से कलेक्शन और बेमेल खाते सीधा मुनाफ़ा कम करते हैं।',
-        hk_1_t: 'सुबह 9:30 · रीयल-टाइम इंटेलिजेंस',
-        hk_1_p: 'आज किससे पैसा लेना है और कौन-सा रेगुलर ग्राहक ऑर्डर नहीं दे रहा?',
-        hk_1_f: '<strong>इकाई के साथ:</strong> दुकान पहुँचने से पहले ही फोन पर आज की प्रायोरिटी कलेक्शन लिस्ट, ओवरड्यू रिस्क और रिपीट-ऑर्डर अलर्ट मिल जाते हैं।',
-        hk_2_t: 'सुबह 11:00 · बिलिंग डेस्क',
-        hk_2_p: '“पुराना बिल भेजो, खाता भेजो, बैलेंस कितना है?”',
-        hk_2_f: '<strong>इकाई के साथ:</strong> ग्राहक WhatsApp पर तुरंत वेरिफाइड बिल और खाता PDF पा लेते हैं, या ऑपरेटर Marg/Tally में Ctrl+P दबाकर सीधा WhatsApp पर बिल भेज देता है।',
-        hk_3_t: 'शाम 7:30 · डिस्पैच का समय',
-        hk_3_p: 'डिलीवरी बॉय इंतज़ार कर रहा है और स्टाफ WhatsApp ऑर्डर हाथ से टाइप कर रहा है।',
-        hk_3_f: '<strong>इकाई के साथ:</strong> शॉर्ट Hinglish मैसेज और हाथ से लिखे ऑर्डर फोटो सेकंडों में साफ, SKU-मैच्ड ड्राफ्ट बन जाते हैं।',
-        hk_4_t: 'महीने का अंत · मिलान और एक्सपायरी',
-        hk_4_p: 'GST फाइलिंग से पहले Marg और Tally का मिलान नहीं होता और शॉर्ट-एक्सपायरी स्टॉक पड़ा रह जाता है।',
-        hk_4_f: '<strong>इकाई के साथ:</strong> 1-क्लिक Marg से Tally मिलान से अकाउंटेंट PDF तैयार होती है, और नियर-एक्सपायरी (<90 दिन) अलर्ट व WhatsApp GST/DL KYC हर रुपया बचाते हैं।',
+        st_h2: '10 मिनट से कम में शुरुआत करें।',
+        st_sub: 'ERP बदलने की कोई झंझट नहीं। आपका बिलिंग ऑपरेटर और अकाउंटेंट पहले की तरह काम करते रहेंगे।',
+        st_1_h: 'आसान साइन-अप', st_1_p: 'फर्म का नाम, शहर और WhatsApp नंबर दें। ₹0 एडवांस के साथ 30 दिन का फ्री ट्रायल शुरू करें।',
+        st_2_h: 'Marg/Tally जोड़ें या नया शुरू करें', st_2_p: 'Windows ऐप से हर 15 मिनट Marg/Tally सिंक करें, या सीधे इकाई के फुल नेटिव ERP पर GST बिलिंग और बैच स्टॉक चलाएँ।',
+        st_3_h: 'हर जगह स्मार्ट कंट्रोल', st_3_p: 'फोन पर रोज़ का कलेक्शन, रिपीट-ऑर्डर अलर्ट, 1-क्लिक Marg से Tally मिलान और WhatsApp बिल PDF चलाएँ।',
+
+        cp_h2: 'रोज़ का हिसाब, बिलिंग और कलेक्शन, सब एक ही जगह।',
+        cp_sub: '2 से 3% नेट-मार्जिन पर चलने वाले भारतीय होलसेल और फार्मा काउंटर के लिए बना।',
+        cp_1_t: 'रीयल-टाइम इंटेलिजेंस', cp_1_h: 'रोज़ का कलेक्शन और रिपीट ऑर्डर', cp_1_p: 'जानें आज किससे पैसा लेना है, कौन ओवरड्यू हो रहा है और कौन-सा नियमित ग्राहक ऑर्डर नहीं दे रहा।',
+        cp_2_t: '₹0 WhatsApp ऑटोमेशन', cp_2_h: 'Ctrl+P से WhatsApp पर बिल', cp_2_p: 'Marg, Tally या Busy में Ctrl+P दबाकर Ikai WhatsApp चुनें और सीधा GST बिल PDF व UPI लिंक भेजें।',
+        cp_3_t: 'साफ खाते', cp_3_h: '1-क्लिक Marg से Tally मिलान', cp_3_p: 'GST फाइलिंग से पहले मिसिंग बिल, रकम का अंतर और तारीख की गलती पकड़ें, और 1 क्लिक में अकाउंटेंट PDF निकालें।',
+        cp_4_t: 'तेज़ डिस्पैच', cp_4_h: 'WhatsApp ऑर्डर से साफ ड्राफ्ट', cp_4_p: 'छोटे Hinglish मैसेज और हाथ से लिखे ऑर्डर फोटो सेकंडों में साफ, SKU-मैच्ड ड्राफ्ट बन जाते हैं।',
+        cp_5_t: 'मार्जिन सुरक्षा', cp_5_h: 'नियर-एक्सपायरी और GST/DL KYC', cp_5_p: '90 दिन में एक्सपायर होने वाले बैच पहले पकड़ें और WhatsApp के अंदर GSTIN, DL फोटो व दुकान का GPS पिन लें।',
+        cp_6_t: 'आपका डेटा, सिर्फ़ आपका', cp_6_h: 'फुल नेटिव ERP। 100% प्राइवेट।', cp_6_p: 'पुराने सॉफ्टवेयर से आगे बढ़ना है? सीधे इकाई पर GST बिलिंग, परचेज़, बैच स्टॉक और खाता चलाएँ। पार्टी डेटा हमेशा प्राइवेट, कभी मार्केटप्लेस नहीं।',
 
         wt_h2: 'असली डिस्ट्रीब्यूटर स्क्रीन पर हर वर्कफ़्लो लाइव देखें।',
         wt_sub: 'बाईं ओर किसी भी वर्कफ़्लो पर क्लिक करें और डेमो प्ले करें।',
 
-        bh_h2: 'भारतीय व्यापार के काम करने के तरीके के लिए बना।',
-        bh_sub: 'बड़े एंटरप्राइज़ जैसा इंटेलिजेंस, अब सरल और किफ़ायती तरीके से आपकी टीम के लिए।',
-        bh_1_h: 'आपकी टीम की भाषा में',
-        bh_1_p: 'वेब, फोन और WhatsApp पर अंग्रेज़ी, हिंग्लिश और हिन्दी। बिलिंग ऑपरेटर, फील्ड MR या ग्राहकों के लिए कोई कठिन तकनीकी शब्द नहीं।',
-        bh_2_h: 'कभी भी B2B मार्केटप्लेस नहीं',
-        bh_2_p: 'आपकी पार्टी लिस्ट, रेट्स और खाता पूरी तरह प्राइवेट रहता है। इकाई आपके व्यापार को सशक्त बनाता है और आपके ग्राहक कभी दूसरों को नहीं दिखाता।',
-        bh_3_h: 'डेस्कटॉप और फोन हमेशा सिंक',
-        bh_3_p: 'एक हल्का Windows ऐप हर 15 मिनट में Marg और Tally को सिंक रखता है, Tally बंद होने पर भी, ताकि फोन पर हमेशा ताज़ा आंकड़े रहें।',
+        dl_h2: 'अपने बिलिंग PC और फोन पर इकाई चलाएँ।',
+        dl_sub: 'Windows काउंटर PC के लिए एक ही इंस्टॉलर, और फोन या ब्राउज़र से कहीं से भी लाइव एक्सेस।',
+        dl_win_h: 'Windows डेस्कटॉप ऐप',
+        dl_win_p: 'बिलिंग PC के लिए ऑल-इन-वन इंस्टॉलर: इकाई डेस्कटॉप, हर 15 मिनट Marg और Tally सिंक, और Ctrl+P WhatsApp बिल प्रिंटर।',
+        dl_win_btn: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg><span>Windows के लिए डाउनलोड करें</span>',
+        dl_and_h: 'Android ऐप',
+        dl_and_p: 'अपना व्यापार जेब में रखें। रोज़ का कलेक्शन देखें, WhatsApp पर खाता भेजें और शॉर्टेज लिस्ट कहीं से भी चेक करें।',
+        dl_and_btn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4c-.4.4-.6 1-.6 1.8v15.6c0 .8.2 1.4.6 1.8l.1.1 8.7-8.7v-.2L3.7 2.3l-.1.1zm11.6 12.6l-2.9-2.9v-.2l2.9-2.9.1.1 3.4 2c1 .5 1 1.4 0 2l-3.4 2-.1-.1zm-11.5 7l10-5.7-2.9-2.9-7.1 8.6zm0-20l7.1 8.6 2.9-2.9-10-5.7z"/></svg><span>Google Play से लें</span>',
+        dl_web_h: 'वेब वर्कस्पेस',
+        dl_web_p: 'किसी भी लैपटॉप, Mac या iPhone ब्राउज़र पर बिना इंस्टॉल किए इकाई चलाएँ। पूरा Marg-Tally मिलान और रिपोर्ट्स।',
+        dl_web_btn: 'वेब ऐप खोलें →',
 
         pr_h2: 'सीधी कीमत। ज़ीरो रिस्क।',
         pr_sub: 'एक भी रुपया देने से पहले पूरा 1 महीना अपने असली काउंटर पर चलाकर देखें।',
         ph1_lbl: 'पहले 30 दिन', ph1_sub: 'आपके असली डेटा पर फुल एक्सेस',
-        ph2_lbl: 'दूसरे महीने से', ph2_unit: '/ महीना', ph2_sub: 'प्रति ब्रांच · रोज़ ₹17 से भी कम',
+        ph2_lbl: 'दूसरे महीने से', ph2_unit: '/ दिन', ph2_sub: '₹499/महीना प्रति ब्रांच · एक कप चाय से भी कम',
         inc_head: 'एक ही प्लान में सब कुछ शामिल',
         inc_1: 'आपके अपने WhatsApp Business नंबर पर सेटअप',
         inc_2: 'ऑटोमैटिक Marg और Tally सिंक (हर 15 मिनट)',
@@ -1345,7 +1458,7 @@
         faq_h2: 'आम सवाल',
         faq_sub: 'फ्री ट्रायल शुरू करने से पहले सीधे जवाब।',
         faq_1_q: 'क्या मुझे Marg या Tally छोड़ना पड़ेगा?',
-        faq_1_a: 'नहीं। आपका बिलिंग ऑपरेटर और अकाउंटेंट वही सॉफ्टवेयर चलाते रहेंगे। इकाई बैकग्राउंड में जुड़कर आपको लाइव मोबाइल इंटेलिजेंस और WhatsApp ऑटोमेशन देता है।',
+        faq_1_a: 'आपकी मर्ज़ी। चाहें तो Marg या Tally चलाते रहें और इकाई बैकग्राउंड में सिंक करेगा, या जब तैयार हों पूरा GST बिलिंग, बैच इन्वेंटरी और अकाउंटिंग इकाई के नेटिव ERP पर शिफ्ट कर लें।',
         faq_2_q: 'क्या कोई एडवांस, कार्ड या सालाना लॉक-इन है?',
         faq_2_a: 'नहीं। पहले 30 दिन बिल्कुल फ्री हैं। उसके बाद सिर्फ़ ₹499/महीना प्रति ब्रांच, जब चाहें 1 मैसेज में बंद कर सकते हैं।',
         faq_3_q: 'क्या इकाई कोई B2B मार्केटप्लेस है जो मेरे ग्राहक दूसरों को दिखाएगा?',
@@ -1523,7 +1636,7 @@
           btn.disabled = false;
           btn.textContent = submitLabel;
         }
-        alert('Please retry or email ikaisupport@gmail.com for help.');
+        alert('Please retry or email support@getikai.com for help.');
         return;
       }
 
@@ -1532,7 +1645,7 @@
       document.getElementById(successId).classList.add('show');
     }
 
-    document.querySelectorAll('.hooks-sec .wrap, .walkthrough .wrap, .bharat-sec .wrap, .pricing-sec .wrap, .faq-sec .wrap').forEach(el => el.classList.add('reveal'));
+    document.querySelectorAll('.steps-sec .wrap, .cap-sec .wrap, .walkthrough .wrap, .apps-sec .wrap, .pricing-sec .wrap, .faq-sec .wrap').forEach(el => el.classList.add('reveal'));
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.08 });
