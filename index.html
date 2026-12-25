@@ -525,6 +525,63 @@
       flex-direction: column;
       justify-content: space-between;
     }
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--stone);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 4px;
+      margin-bottom: 18px;
+    }
+    .billing-btn {
+      border: 0;
+      background: transparent;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font: 600 13px inherit;
+      color: var(--ink-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .billing-btn.active {
+      background: var(--surface);
+      color: var(--ikai-navy);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+    .save-pill {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ikai-navy);
+      margin-bottom: 12px;
+    }
+    .step-bar {
+      flex: 1;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .step-bar-fill {
+      height: 100%;
+      width: 50%;
+      background: var(--ikai-navy);
+      transition: width 0.2s ease;
+    }
     .plan-phases {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1025,6 +1082,13 @@
         <div class="pricing-grid">
           <div class="plan-card">
             <div>
+              <div class="billing-toggle" role="group" aria-label="Billing cycle">
+                <button type="button" class="billing-btn active" id="bill-monthly" onclick="setBillingCycle('monthly')" data-i18n="bill_mo">Monthly</button>
+                <button type="button" class="billing-btn" id="bill-annual" onclick="setBillingCycle('annual')">
+                  <span data-i18n="bill_yr">Annual</span>
+                  <span class="save-pill" data-i18n="bill_save">Save 20%</span>
+                </button>
+              </div>
               <div class="plan-phases">
                 <div class="phase first">
                   <div class="phase-lbl" data-i18n="ph1_lbl">FIRST 30 DAYS</div>
@@ -1033,8 +1097,8 @@
                 </div>
                 <div class="phase">
                   <div class="phase-lbl" data-i18n="ph2_lbl">MONTH 2 ONWARDS</div>
-                  <div class="phase-amt">₹16 <small data-i18n="ph2_unit">/ day</small></div>
-                  <div class="phase-sub" data-i18n="ph2_sub">₹499/month per branch · Less than a cup of chai</div>
+                  <div class="phase-amt" id="plan-price-amt">₹16 <small data-i18n="ph2_unit">/ day</small></div>
+                  <div class="phase-sub" id="plan-price-sub" data-i18n="ph2_sub">₹499/month per branch · Less than a cup of chai</div>
                 </div>
               </div>
 
@@ -1056,29 +1120,32 @@
 
           <div class="signup-card">
             <form id="trial-form" onsubmit="handleSignup(event, 'inline')">
+              <div class="step-dots"><span id="f-step-label">Step 1 of 2</span><div class="step-bar"><div class="step-bar-fill" id="f-step-fill"></div></div></div>
               <h3 data-i18n="form_h3">Start your 1-month free trial</h3>
               <p class="form-sub" data-i18n="form_sub">Share your firm details and we will activate your trial in 30 minutes.</p>
 
-              <div class="field">
-                <label for="f-firm" data-i18n="lbl_firm">Distributor / Firm Name</label>
-                <input id="f-firm" name="firm" type="text" required placeholder="e.g. Shree Balaji Pharma">
-              </div>
-
-              <div class="field-row">
+              <div id="f-step-1">
                 <div class="field">
-                  <label for="f-name" data-i18n="lbl_name">Your Name</label>
-                  <input id="f-name" name="name" type="text" required placeholder="e.g. Rajesh Gupta">
+                  <label for="f-firm" data-i18n="lbl_firm">Distributor / Firm Name</label>
+                  <input id="f-firm" name="firm" type="text" required placeholder="e.g. Shree Balaji Pharma">
                 </div>
                 <div class="field">
                   <label for="f-phone" data-i18n="lbl_phone">WhatsApp Number</label>
                   <input id="f-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
                 </div>
+                <button type="button" class="btn btn-primary" style="width:100%;margin-top:4px;" onclick="nextSignupStep('f')">Continue →</button>
               </div>
 
-              <div class="field-row">
-                <div class="field">
-                  <label for="f-city" data-i18n="lbl_city">City</label>
-                  <input id="f-city" name="city" type="text" required placeholder="e.g. Jaipur">
+              <div id="f-step-2" style="display:none;">
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-name" data-i18n="lbl_name">Your Name</label>
+                    <input id="f-name" name="name" type="text" required placeholder="e.g. Rajesh Gupta">
+                  </div>
+                  <div class="field">
+                    <label for="f-city" data-i18n="lbl_city">City</label>
+                    <input id="f-city" name="city" type="text" required placeholder="e.g. Jaipur">
+                  </div>
                 </div>
                 <div class="field">
                   <label for="f-erp" data-i18n="lbl_erp">Billing Software</label>
@@ -1086,37 +1153,26 @@
                     <option value="Marg">Marg ERP</option>
                     <option value="Tally">Tally</option>
                     <option value="Both Marg & Tally">Both Marg &amp; Tally</option>
+                    <option value="New to ERP">Starting fresh on Ikai ERP</option>
                     <option value="Other">Other</option>
                   </select>
                 </div>
+                <div class="field" id="f-erp-other-wrap" style="display:none;">
+                  <label for="f-erp-other" data-i18n="lbl_erp_other">Which billing software?</label>
+                  <input id="f-erp-other" name="software_other" type="text" placeholder="e.g. Busy, Vyapar, Logic ERP">
+                </div>
+                <div style="display:flex;gap:8px;margin-top:4px;">
+                  <button type="button" class="btn btn-secondary" onclick="prevSignupStep('f')">← Back</button>
+                  <button type="submit" class="btn btn-primary" id="submit-btn" style="flex:1;" data-i18n="form_btn">Start 30-day free trial →</button>
+                </div>
               </div>
-
-              <div class="field" id="f-erp-other-wrap" style="display:none;">
-                <label for="f-erp-other" data-i18n="lbl_erp_other">Which billing software?</label>
-                <input id="f-erp-other" name="software_other" type="text" placeholder="e.g. Busy, Vyapar, Logic ERP, RetailGraph">
-              </div>
-
-              <div class="field">
-                <label for="f-discovery" data-i18n="lbl_disc">Where did you hear about Ikai? (optional)</label>
-                <select id="f-discovery" name="discovery">
-                  <option value="">Choose an option</option>
-                  <option>Referral / Another distributor</option>
-                  <option>WhatsApp</option>
-                  <option>YouTube</option>
-                  <option>Google Search</option>
-                  <option>ChatGPT / Gemini</option>
-                  <option>Other</option>
-                </select>
-              </div>
-
-              <button type="submit" class="btn btn-primary" id="submit-btn" style="width:100%;margin-top:4px;" data-i18n="form_btn">Start 30-day free trial →</button>
               <div class="form-fine" data-i18n="form_fine">₹0 today · ₹499/mo after 30 days · Cancel anytime</div>
             </form>
 
             <div class="form-success" id="form-success">
-              <h4 data-i18n="ok_h4">Trial request received</h4>
-              <p data-i18n="ok_p">Thank you. Our team will message you on WhatsApp shortly to connect your billing software and activate your 1-month free trial.</p>
-              <a class="btn btn-primary btn-sm" href="mailto:support@getikai.com?subject=Ikai%20trial%20support" style="margin-top:16px;">Email Ikai support</a>
+              <h4 data-i18n="ok_h4">Your 30-day free trial is ready</h4>
+              <p data-i18n="ok_p">Download Ikai for your device below — our team will also message you on WhatsApp shortly to help connect Marg or Tally.</p>
+              <div id="inline-device-cta" style="margin-top:16px;display:flex;flex-direction:column;gap:8px;align-items:center;"></div>
             </div>
           </div>
         </div>
@@ -1171,29 +1227,32 @@
     <div class="modal-card">
       <button type="button" class="modal-close" onclick="closeTrialModal()" aria-label="Close">✕</button>
       <form id="modal-trial-form" onsubmit="handleSignup(event, 'modal')">
+        <div class="step-dots"><span id="m-step-label">Step 1 of 2</span><div class="step-bar"><div class="step-bar-fill" id="m-step-fill"></div></div></div>
         <h3 id="modal-title" style="font-size:20px;font-weight:700;margin-bottom:4px;" data-i18n="form_h3">Start your 1-month free trial</h3>
         <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:20px;" data-i18n="form_sub">Share your firm details and we will activate your trial in 30 minutes.</p>
 
-        <div class="field">
-          <label for="m-firm" data-i18n="lbl_firm">Distributor / Firm Name</label>
-          <input id="m-firm" name="firm" type="text" required placeholder="e.g. Shree Balaji Pharma">
-        </div>
-
-        <div class="field-row">
+        <div id="m-step-1">
           <div class="field">
-            <label for="m-name" data-i18n="lbl_name">Your Name</label>
-            <input id="m-name" name="name" type="text" required placeholder="e.g. Rajesh Gupta">
+            <label for="m-firm" data-i18n="lbl_firm">Distributor / Firm Name</label>
+            <input id="m-firm" name="firm" type="text" required placeholder="e.g. Shree Balaji Pharma">
           </div>
           <div class="field">
             <label for="m-phone" data-i18n="lbl_phone">WhatsApp Number</label>
             <input id="m-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
           </div>
+          <button type="button" class="btn btn-primary" style="width:100%;margin-top:4px;" onclick="nextSignupStep('m')">Continue →</button>
         </div>
 
-        <div class="field-row">
-          <div class="field">
-            <label for="m-city" data-i18n="lbl_city">City</label>
-            <input id="m-city" name="city" type="text" required placeholder="e.g. Jaipur">
+        <div id="m-step-2" style="display:none;">
+          <div class="field-row">
+            <div class="field">
+              <label for="m-name" data-i18n="lbl_name">Your Name</label>
+              <input id="m-name" name="name" type="text" required placeholder="e.g. Rajesh Gupta">
+            </div>
+            <div class="field">
+              <label for="m-city" data-i18n="lbl_city">City</label>
+              <input id="m-city" name="city" type="text" required placeholder="e.g. Jaipur">
+            </div>
           </div>
           <div class="field">
             <label for="m-erp" data-i18n="lbl_erp">Billing Software</label>
@@ -1201,37 +1260,26 @@
               <option value="Marg">Marg ERP</option>
               <option value="Tally">Tally</option>
               <option value="Both Marg & Tally">Both Marg &amp; Tally</option>
+              <option value="New to ERP">Starting fresh on Ikai ERP</option>
               <option value="Other">Other</option>
             </select>
           </div>
+          <div class="field" id="m-erp-other-wrap" style="display:none;">
+            <label for="m-erp-other" data-i18n="lbl_erp_other">Which billing software?</label>
+            <input id="m-erp-other" name="software_other" type="text" placeholder="e.g. Busy, Vyapar, Logic ERP">
+          </div>
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <button type="button" class="btn btn-secondary" onclick="prevSignupStep('m')">← Back</button>
+            <button type="submit" class="btn btn-primary" style="flex:1;" data-i18n="form_btn">Start 30-day free trial →</button>
+          </div>
         </div>
-
-        <div class="field" id="m-erp-other-wrap" style="display:none;">
-          <label for="m-erp-other" data-i18n="lbl_erp_other">Which billing software?</label>
-          <input id="m-erp-other" name="software_other" type="text" placeholder="e.g. Busy, Vyapar, Logic ERP, RetailGraph">
-        </div>
-
-        <div class="field">
-          <label for="m-discovery" data-i18n="lbl_disc">Where did you hear about Ikai? (optional)</label>
-          <select id="m-discovery" name="discovery">
-            <option value="">Choose an option</option>
-            <option>Referral / Another distributor</option>
-            <option>WhatsApp</option>
-            <option>YouTube</option>
-            <option>Google Search</option>
-            <option>ChatGPT / Gemini</option>
-            <option>Other</option>
-          </select>
-        </div>
-
-        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;" data-i18n="form_btn">Start 30-day free trial →</button>
         <div class="form-fine" data-i18n="form_fine">₹0 today · ₹499/mo after 30 days · Cancel anytime</div>
       </form>
 
       <div class="form-success" id="modal-form-success">
-        <h4 data-i18n="ok_h4">Trial request received</h4>
-        <p data-i18n="ok_p">Thank you. Our team will message you on WhatsApp shortly to connect your billing software and activate your 1-month free trial.</p>
-        <a class="btn btn-primary btn-sm" href="mailto:support@getikai.com?subject=Ikai%20trial%20support" style="margin-top:16px;">Email Ikai support</a>
+        <h4 data-i18n="ok_h4">Your 30-day free trial is ready</h4>
+        <p data-i18n="ok_p">Download Ikai for your device below — our team will also message you on WhatsApp shortly to help connect Marg or Tally.</p>
+        <div id="modal-device-cta" style="margin-top:16px;display:flex;flex-direction:column;gap:8px;align-items:center;"></div>
       </div>
     </div>
   </div>
@@ -1287,6 +1335,7 @@
     const SIGNUP_ENDPOINT = 'https://formsubmit.co/ajax/ikaisupport@gmail.com';
 
     let lang = 'en';
+    let billingCycle = 'monthly';
     let activeStep = 0;
 
     const T = {
@@ -1333,6 +1382,8 @@
         pr_sub: 'Run Ikai on your real counter for a full month before paying a single rupee.',
         ph1_lbl: 'FIRST 30 DAYS', ph1_sub: 'Full access on your real data',
         ph2_lbl: 'MONTH 2 ONWARDS', ph2_unit: '/ day', ph2_sub: '₹499/month per branch · Less than a cup of chai',
+        bill_mo: 'Monthly', bill_yr: 'Annual', bill_save: 'Save 20%',
+        ph2_yr_amt: '₹13', ph2_yr_sub: '₹399/month billed annually (₹4,788/yr · Save ₹1,200)',
         inc_head: 'EVERYTHING INCLUDED IN ONE PLAN',
         inc_1: 'Setup on your own WhatsApp Business number',
         inc_2: 'Automatic Marg & Tally sync (15-min)',
@@ -1412,6 +1463,8 @@
         pr_sub: 'Ek rupaya dene se pehle poora 1 mahina apne real counter par chala kar dekhein.',
         ph1_lbl: 'PEHLE 30 DIN', ph1_sub: 'Aapke real data par full access',
         ph2_lbl: '2ND MONTH SE', ph2_unit: '/ din', ph2_sub: '₹499/mahina per branch · Ek cup chai se bhi kam',
+        bill_mo: 'Monthly', bill_yr: 'Annual', bill_save: '20% Bachat',
+        ph2_yr_amt: '₹13', ph2_yr_sub: '₹399/mahina salana (₹4,788/saal · ₹1,200 bachein)',
         inc_head: 'EK HI PLAN MEIN SAB KUCH SHAMIL',
         inc_1: 'Aapke apne WhatsApp Business number par setup',
         inc_2: 'Automatic Marg aur Tally sync (har 15 min)',
@@ -1491,6 +1544,8 @@
         pr_sub: 'एक भी रुपया देने से पहले पूरा 1 महीना अपने असली काउंटर पर चलाकर देखें।',
         ph1_lbl: 'पहले 30 दिन', ph1_sub: 'आपके असली डेटा पर फुल एक्सेस',
         ph2_lbl: 'दूसरे महीने से', ph2_unit: '/ दिन', ph2_sub: '₹499/महीना प्रति ब्रांच · एक कप चाय से भी कम',
+        bill_mo: 'मासिक', bill_yr: 'वार्षिक', bill_save: '20% बचत',
+        ph2_yr_amt: '₹13', ph2_yr_sub: '₹399/महीना सालाना (₹4,788/वर्ष · ₹1,200 की बचत)',
         inc_head: 'एक ही प्लान में सब कुछ शामिल',
         inc_1: 'आपके अपने WhatsApp Business नंबर पर सेटअप',
         inc_2: 'ऑटोमैटिक Marg और Tally सिंक (हर 15 मिनट)',
@@ -1637,7 +1692,83 @@
         const k = el.getAttribute('data-i18n');
         if (dict[k] !== undefined) el.innerHTML = dict[k];
       });
+      renderBillingCycle();
       renderWalkthrough(false);
+    }
+
+    function setBillingCycle(cycle) {
+      billingCycle = cycle === 'annual' ? 'annual' : 'monthly';
+      renderBillingCycle();
+    }
+
+    function renderBillingCycle() {
+      const dict = T[lang] || T.en;
+      const moBtn = document.getElementById('bill-monthly');
+      const yrBtn = document.getElementById('bill-annual');
+      const amtEl = document.getElementById('plan-price-amt');
+      const subEl = document.getElementById('plan-price-sub');
+      if (moBtn) moBtn.classList.toggle('active', billingCycle === 'monthly');
+      if (yrBtn) yrBtn.classList.toggle('active', billingCycle === 'annual');
+      if (amtEl && subEl) {
+        if (billingCycle === 'annual') {
+          amtEl.innerHTML = (dict.ph2_yr_amt || '₹13') + ' <small>' + (dict.ph2_unit || '/ day') + '</small>';
+          subEl.textContent = dict.ph2_yr_sub || '₹399/month billed annually (₹4,788/yr · Save ₹1,200)';
+        } else {
+          amtEl.innerHTML = '₹16 <small>' + (dict.ph2_unit || '/ day') + '</small>';
+          subEl.textContent = dict.ph2_sub || '₹499/month per branch · Less than a cup of chai';
+        }
+      }
+    }
+
+    function nextSignupStep(prefix) {
+      const firm = document.getElementById(prefix + '-firm');
+      const phone = document.getElementById(prefix + '-phone');
+      if (firm && !firm.reportValidity()) return;
+      if (phone && !phone.reportValidity()) return;
+      document.getElementById(prefix + '-step-1').style.display = 'none';
+      document.getElementById(prefix + '-step-2').style.display = 'block';
+      document.getElementById(prefix + '-step-label').textContent = 'Step 2 of 2';
+      document.getElementById(prefix + '-step-fill').style.width = '100%';
+      setTimeout(() => document.getElementById(prefix + '-name')?.focus(), 30);
+    }
+
+    function prevSignupStep(prefix) {
+      document.getElementById(prefix + '-step-2').style.display = 'none';
+      document.getElementById(prefix + '-step-1').style.display = 'block';
+      document.getElementById(prefix + '-step-label').textContent = 'Step 1 of 2';
+      document.getElementById(prefix + '-step-fill').style.width = '50%';
+    }
+
+    function detectDeviceTarget() {
+      const ua = navigator.userAgent || '';
+      if (/Android/i.test(ua)) {
+        return {
+          kind: 'android',
+          label: 'Get Ikai Android App (Google Play)',
+          href: 'https://play.google.com/store/apps/details?id=com.ikai.ai',
+          secondaryLabel: 'Or open Web App →',
+          secondaryHref: 'https://app.getikai.com',
+          autoDownload: false
+        };
+      }
+      if (/Windows/i.test(ua)) {
+        return {
+          kind: 'windows',
+          label: 'Download Ikai for Windows (.exe)',
+          href: 'https://app.getikai.com/downloads/Ikai-Setup.exe',
+          secondaryLabel: 'Open Ikai Web App →',
+          secondaryHref: 'https://app.getikai.com',
+          autoDownload: true
+        };
+      }
+      return {
+        kind: 'web',
+        label: 'Open Ikai Web App →',
+        href: 'https://app.getikai.com',
+        secondaryLabel: 'Download Windows App (for billing PC)',
+        secondaryHref: 'https://app.getikai.com/downloads/Ikai-Setup.exe',
+        autoDownload: false
+      };
     }
 
     function openTrialModal() {
@@ -1681,31 +1812,54 @@
         billing_software: data.software === 'Other' && String(data.software_other || '').trim()
           ? 'Other (' + String(data.software_other).trim() + ')'
           : data.software,
-        discovery: data.discovery || 'Unspecified',
+        billing_plan: billingCycle,
         guide: ["pricing", "whatsapp-invoice-copy", "integrations/marg", "integrations/tally", "pharma-erp", "security"].includes(guide) ? guide : 'home',
         referral_host: referrer,
         language: lang
       };
 
+      // Best-effort non-blocking lead delivery (never block user with an error popup)
       try {
-        const res = await fetch(SIGNUP_ENDPOINT, {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        await fetch(SIGNUP_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
-        if (!res.ok || String((await res.json()).success) !== 'true') throw new Error('Request failed');
-      } catch (err) {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = submitLabel;
-        }
-        alert('Please retry or email support@getikai.com for help.');
-        return;
+        clearTimeout(timer);
+      } catch (_) {
+        // User still gets instant device download + 1-tap WhatsApp activation
+      }
+
+      const target = detectDeviceTarget();
+      const waText = encodeURIComponent(
+        'Hi Ikai Support, I just started my 30-day free trial.\nFirm: ' + (data.firm || '') +
+        '\nName: ' + (data.name || '') + '\nCity: ' + (data.city || '') + '\nSoftware: ' + (payload.billing_software || '')
+      );
+      const ctaEl = document.getElementById(source === 'modal' ? 'modal-device-cta' : 'inline-device-cta');
+      if (ctaEl) {
+        ctaEl.innerHTML =
+          '<a class="btn btn-primary" style="width:100%;" href="' + target.href + '"' +
+            (target.kind === 'windows' ? ' download="Ikai-Setup-1.0.0.exe"' : ' target="_blank" rel="noopener"') + '>' +
+            target.label + '</a>' +
+          '<a class="btn btn-wa btn-sm" style="width:100%;" href="https://wa.me/917838854327?text=' + waText + '" target="_blank" rel="noopener">Activate faster on WhatsApp</a>' +
+          '<a style="font-size:13px;color:var(--ikai-navy);font-weight:600;margin-top:4px;" href="' + target.secondaryHref + '" target="_blank" rel="noopener">' + target.secondaryLabel + '</a>';
       }
 
       form.style.display = 'none';
       const successId = source === 'modal' ? 'modal-form-success' : 'form-success';
       document.getElementById(successId).classList.add('show');
+
+      if (target.autoDownload) {
+        const dl = document.createElement('a');
+        dl.href = target.href;
+        dl.download = 'Ikai-Setup-1.0.0.exe';
+        document.body.appendChild(dl);
+        dl.click();
+        dl.remove();
+      }
     }
 
     document.querySelectorAll('.steps-sec .wrap, .cap-sec .wrap, .walkthrough .wrap, .apps-sec .wrap, .pricing-sec .wrap, .faq-sec .wrap').forEach(el => el.classList.add('reveal'));

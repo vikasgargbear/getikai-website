@@ -5,7 +5,7 @@ Website: https://getikai.com/ | App: https://app.getikai.com/ | Help: https://su
 
 ## Pricing & Trial
 - First 30 days: ₹0 (full access on real business data, no card or lock-in).
-- Month 2 onwards: ₹16/day (₹499/month per branch).
+- Month 2 onwards: ₹16/day (₹499/month per branch), or 20% off on annual billing (₹13/day · ₹399/month · ₹4,788/year, saving ₹1,200/year).
 - Includes: Your own WhatsApp Business number setup, 15-minute automatic Marg & Tally sync, 1-click Marg to Tally reconciliation & Accountant PDF, Ctrl+P Print-to-WhatsApp bill printer (₹0), daily collections queue, WhatsApp text/photo order parsing, near-expiry (<90 days) alerts, and WhatsApp GST/DL/GPS KYC.
 
 ---
