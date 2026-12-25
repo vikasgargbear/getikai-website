@@ -28,6 +28,11 @@
 - [Purchase Return & Debit Note (DN)](https://support.getikai.com/#purchase-return-dn): Return expired or damaged batches to suppliers and track credit claims.
 - [Customer Receipts & Supplier Payments](https://support.getikai.com/#record-receipt-payment): Record Cash, UPI, NEFT, or Cheque receipts and send WhatsApp confirmations.
 
+## Comparisons & Industry Guides
+- [Best GST Billing & ERP Software for Indian Pharma Distributors (2026)](https://getikai.com/compare/best-pharma-distributor-software-india/): Side-by-side comparison of Ikai Pharma ERP, Marg ERP 9+, MargBooks, SwilERP, eVitalRx, Busy, TallyPrime, and GoFrugal.
+- [Ikai vs Marg ERP 9+ & MargBooks](https://getikai.com/compare/marg-erp-alternative/): Modern cloud + Windows + Android pharma ERP at ₹499/month (works alongside Marg via 15-min sync or as a full native replacement).
+- [How to Reconcile Marg ERP & TallyPrime Before GSTR-1 Filing](https://getikai.com/guides/marg-to-tally-gst-reconciliation/): 5-step guide to fixing round-offs, missing bills, party spelling mismatches, and exporting Accountant PDFs + GSTR-1 JSON/Excel/Tally XML.
+
 ## Positioning & Privacy
 - Keep Marg or Tally, or move to Ikai's full native ERP whenever ready — your choice.
 - 100% private party data: Ikai is never a B2B marketplace and never exposes a distributor's buyers, rates, or ledgers to anyone else.
