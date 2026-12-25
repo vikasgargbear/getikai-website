@@ -1,7 +1,7 @@
 // Client-side debounced search + strictly grounded Help Assistant (connects to optional Worker or local guide matcher)
 (function () {
   const WORKER_ENDPOINT = window.IKAI_HELP_API || ''; // e.g. 'https://help-api.getikai.com/ask' once deployed
-  let lang = 'en';
+  let lang = 'hi';
   let activeCat = 'All';
   let searchTerm = '';
   let debounceTimer = null;
@@ -13,13 +13,17 @@
       brand_tag: 'Help Center',
       open_app: 'Open Ikai App',
       hero_h1: 'How can we help your counter today?',
-      hero_sub: 'Simple step-by-step guides for daily billing, WhatsApp bills, collections, Marg & Tally sync, and stock cleanup.'
+      hero_sub: 'Simple step-by-step guides for daily billing, WhatsApp bills, collections, Marg & Tally sync, and stock cleanup.',
+      ask_btn: 'Ask Help',
+      chat_welcome: 'Hi! Ask me how to do anything in Ikai: creating a GST bill, sending bills with Ctrl+P on WhatsApp, checking collections, or reconciling Marg and Tally.'
     },
     hi: {
       brand_tag: 'Help Center',
       open_app: 'Ikai App Kholein',
       hero_h1: 'Aaj aapke counter mein kya madad chahiye?',
-      hero_sub: 'Roz ki billing, WhatsApp bill, collections, Marg & Tally sync aur stock cleanup ke aasaan guides.'
+      hero_sub: 'Roz ki billing, WhatsApp bill, collections, Marg & Tally sync aur stock cleanup ke aasaan guides.',
+      ask_btn: 'Poochein',
+      chat_welcome: 'Namaste! Ikai ke baare mein kuch bhi poochein: GST bill banana, Ctrl+P se WhatsApp bhejna, collections dekhna, ya Marg aur Tally milan.'
     }
   };
 
@@ -226,8 +230,10 @@
     if (e.key === 'Escape') closeGuide();
   });
 
+  const langSelect = document.getElementById('lang-select');
+  if (langSelect) langSelect.value = lang;
+  setLang(lang);
   renderCategories();
-  renderGuides();
   const initialHash = (location.hash || '').replace(/^#/, '');
   if (initialHash) openGuide(initialHash);
 })();

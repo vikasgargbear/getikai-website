@@ -249,8 +249,8 @@
       <div class="nav-end">
         <a href="https://getikai.com" class="nav-link">getikai.com</a>
         <select class="lang-select" id="lang-select" aria-label="Language" onchange="setLang(this.value)">
+          <option value="hi" selected>Hinglish</option>
           <option value="en">English</option>
-          <option value="hi">Hinglish</option>
         </select>
         <a href="https://app.getikai.com" class="btn btn-primary" data-i18n="open_app">Open Ikai App</a>
       </div>
@@ -259,11 +259,11 @@
 
   <section class="hero">
     <div class="wrap">
-      <h1 data-i18n="hero_h1">How can we help your counter today?</h1>
-      <p data-i18n="hero_sub">Simple step-by-step guides for daily billing, WhatsApp bills, collections, Marg &amp; Tally sync, and stock cleanup.</p>
+      <h1 data-i18n="hero_h1">Aaj aapke counter mein kya madad chahiye?</h1>
+      <p data-i18n="hero_sub">Roz ki billing, WhatsApp bill, collections, Marg &amp; Tally sync aur stock cleanup ke aasaan guides.</p>
       <div class="search-box">
-        <input id="search-input" type="search" placeholder="Search e.g. create invoice, Ctrl+P WhatsApp, Tally mismatch, negative stock..." aria-label="Search help guides">
-        <button type="button" class="btn btn-primary" onclick="openChatWithSearch()">Ask Help</button>
+        <input id="search-input" type="search" placeholder="Search karein e.g. GST bill, Ctrl+P WhatsApp, Tally milan, negative stock..." aria-label="Search help guides">
+        <button type="button" class="btn btn-primary" onclick="openChatWithSearch()" data-i18n="ask_btn">Poochein</button>
       </div>
       <div class="quick-pills">
         <button type="button" class="pill" onclick="openGuide('create-invoice')">How to create a bill</button>
@@ -299,7 +299,7 @@
       <button type="button" onclick="toggleChat()" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer;" aria-label="Close">✕</button>
     </div>
     <div class="chat-msgs" id="chat-msgs">
-      <div class="msg bot">Hi! Ask me how to do anything in Ikai — like creating a GST bill, sending bills with Ctrl+P on WhatsApp, checking collections, or reconciling Marg and Tally.</div>
+      <div class="msg bot" data-i18n="chat_welcome">Namaste! Ikai ke baare mein kuch bhi poochein: GST bill banana, Ctrl+P se WhatsApp bhejna, collections dekhna, ya Marg aur Tally milan.</div>
     </div>
     <form class="chat-form" onsubmit="sendQuestion(event)">
       <input id="chat-input" type="text" placeholder="Type your question..." autocomplete="off" required>
