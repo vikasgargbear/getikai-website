@@ -197,14 +197,32 @@
       <p>Marg, Tally ya GST portal se apni GSTR-1 JSON file drop karein. 60 second mein apna turnover, top months, quiet buyers aur shareable WhatsApp Status card paayein.</p>
 
       <div class="dropzone" id="dropzone">
-        <h3>Drop your GSTR-1 JSON file(s) here</h3>
-        <p>Select 1 month or multiple months of GSTR-1 JSON files together. Works with Marg, Tally, and GST Portal exports.</p>
+        <h3>Apna 2026 Vyapar Wrapped banayein (3 aasaan tareeke)</h3>
+        <p>File nahi hai? Koi baat nahi. 15 second mein 3 numbers daalein, ya apne CA/Accountant ko WhatsApp par link bhej dein.</p>
         <input id="file-input" type="file" accept=".json,application/json" multiple style="display:none;" />
         <div class="drop-btns">
-          <button type="button" class="btn btn-primary" onclick="document.getElementById('file-input').click()">Choose GSTR-1 JSON File(s)</button>
-          <button type="button" class="btn btn-outline" onclick="loadSampleDemo()">See Live Sample (Pharma Distributor)</button>
+          <button type="button" class="btn btn-primary" onclick="toggleQuickMode()">15-Sec Quick Card (No File Needed)</button>
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('file-input').click()">Upload GSTR-1 JSON (Marg / Tally)</button>
+          <a class="btn btn-wa" href="https://wa.me/?text=Namaste%2C%20hamari%20pichle%20mahino%20ki%20GSTR-1%20JSON%20file%20bhej%20dein%20ya%20is%20link%20par%20daal%20kar%20hamara%202026%20Vyapar%20Wrapped%20bana%20dein%3A%20https%3A%2F%2Fgetikai.com%2Fwrapped%2F" target="_blank" rel="noopener">Ask CA / Accountant on WhatsApp</a>
         </div>
-        <div class="privacy-note">100% Private: Aapka JSON data aapke browser se bahar kahin upload nahi hota.</div>
+        <div style="margin-top:12px;">
+          <button type="button" style="background:none;border:0;color:var(--navy);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;" onclick="loadSampleDemo()">Ya live sample dekhein (Pharma Distributor) →</button>
+        </div>
+        <form id="quick-form" onsubmit="buildQuickWrapped(event)" style="display:none;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);text-align:left;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px;">
+            <label style="font-size:12.5px;font-weight:600;color:var(--ink);">Firm Name
+              <input id="q-firm" type="text" required placeholder="e.g. Shree Balaji Pharma" style="margin-top:4px;width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;" />
+            </label>
+            <label style="font-size:12.5px;font-weight:600;color:var(--ink);">Avg Monthly Sales (₹ Lakhs)
+              <input id="q-sales" type="number" step="0.5" min="1" required placeholder="e.g. 25" style="margin-top:4px;width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;" />
+            </label>
+            <label style="font-size:12.5px;font-weight:600;color:var(--ink);">Active Buyers / Chemists
+              <input id="q-buyers" type="number" min="1" required placeholder="e.g. 120" style="margin-top:4px;width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;" />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Generate My 2026 Vyapar Wrapped →</button>
+        </form>
+        <div class="privacy-note">100% Private: Data aapke phone/browser mein hi rehta hai, kahin upload nahi hota. (Marg/Tally users ke liye Ikai app par ye automatic ban jaata hai.)</div>
       </div>
     </div>
   </section>
@@ -356,6 +374,37 @@
         repeatBuyers,
         periodsCount: Math.max(1, periods.size)
       };
+    }
+
+    function toggleQuickMode() {
+      const f = document.getElementById('quick-form');
+      if (!f) return;
+      const open = f.style.display === 'none';
+      f.style.display = open ? 'block' : 'none';
+      if (open) setTimeout(() => document.getElementById('q-firm')?.focus(), 40);
+    }
+
+    function buildQuickWrapped(e) {
+      e.preventDefault();
+      const firm = (document.getElementById('q-firm').value || 'My Distribution Firm').trim();
+      const monthlyLakhs = Math.max(1, Number(document.getElementById('q-sales').value || 20));
+      const buyers = Math.max(5, Math.round(Number(document.getElementById('q-buyers').value || 100)));
+      const annualVal = monthlyLakhs * 12 * 100000;
+      const estBills = Math.max(buyers * 14, Math.round(annualVal / 12000));
+      wrapped = {
+        firmLabel: firm,
+        totalVal: annualVal,
+        totalBills: estBills,
+        uniqueBuyers: buyers,
+        avgBill: annualVal / estBills,
+        peakMonth: { name: 'Festive Peak', val: monthlyLakhs * 1.25 * 100000 },
+        busiestDay: 'Monday',
+        topBuyers: [],
+        oneTimeBuyers: Math.max(5, Math.round(buyers * 0.22)),
+        repeatBuyers: Math.max(3, Math.round(buyers * 0.55)),
+        periodsCount: 12
+      };
+      showDeck();
     }
 
     function loadSampleDemo() {
