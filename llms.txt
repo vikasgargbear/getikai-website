@@ -10,6 +10,7 @@
 - Help Center: https://support.getikai.com/ (Full AI-readable docs: https://getikai.com/llms-full.txt)
 - Pricing: https://getikai.com/pricing/ (30 days free, then ₹16/day or ₹499/month per branch)
 - Support Email: support@getikai.com
+- Support WhatsApp: +91 78388 54327 (https://wa.me/917838854327)
 
 ## Day-to-Day User Guides
 - [Create a GST Sales Invoice](https://support.getikai.com/#create-invoice): Batch selection, GST calculation, UPI QR, and instant WhatsApp PDF sharing.
