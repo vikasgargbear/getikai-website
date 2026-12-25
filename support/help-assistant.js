@@ -211,8 +211,8 @@
         });
         const data = await res.json();
         if (res.ok && data.answer) {
-          chatHistory.push({ role: 'user', text: q });
-          chatHistory.push({ role: 'model', text: data.answer });
+          chatHistory.push({ role: 'user', text: q.slice(0, 580) });
+          chatHistory.push({ role: 'model', text: String(data.answer).slice(0, 580) });
           const formatted = escapeHtml(data.answer)
             .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
             .replace(/\n/g, '<br>');
