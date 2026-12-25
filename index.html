@@ -1133,9 +1133,15 @@
                   <label for="f-firm" data-i18n="lbl_firm">Distributor / Firm Name</label>
                   <input id="f-firm" name="firm" type="text" required placeholder="e.g. Shree Balaji Pharma">
                 </div>
-                <div class="field">
-                  <label for="f-phone" data-i18n="lbl_phone">WhatsApp Number</label>
-                  <input id="f-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-phone" data-i18n="lbl_phone">WhatsApp Number</label>
+                    <input id="f-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
+                  </div>
+                  <div class="field">
+                    <label for="f-email" data-i18n="lbl_email">Business Email</label>
+                    <input id="f-email" name="email" type="email" required placeholder="you@firm.com">
+                  </div>
                 </div>
                 <button type="button" class="btn btn-primary" style="width:100%;margin-top:4px;" onclick="nextSignupStep('f')">Continue →</button>
               </div>
@@ -1252,9 +1258,15 @@
             <label for="m-firm" data-i18n="lbl_firm">Distributor / Firm Name</label>
             <input id="m-firm" name="firm" type="text" required placeholder="e.g. Shree Balaji Pharma">
           </div>
-          <div class="field">
-            <label for="m-phone" data-i18n="lbl_phone">WhatsApp Number</label>
-            <input id="m-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
+          <div class="field-row">
+            <div class="field">
+              <label for="m-phone" data-i18n="lbl_phone">WhatsApp Number</label>
+              <input id="m-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
+            </div>
+            <div class="field">
+              <label for="m-email" data-i18n="lbl_email">Business Email</label>
+              <input id="m-email" name="email" type="email" required placeholder="you@firm.com">
+            </div>
           </div>
           <button type="button" class="btn btn-primary" style="width:100%;margin-top:4px;" onclick="nextSignupStep('m')">Continue →</button>
         </div>
@@ -1755,8 +1767,10 @@
     function nextSignupStep(prefix) {
       const firm = document.getElementById(prefix + '-firm');
       const phone = document.getElementById(prefix + '-phone');
+      const email = document.getElementById(prefix + '-email');
       if (firm && !firm.reportValidity()) return;
       if (phone && !phone.reportValidity()) return;
+      if (email && !email.reportValidity()) return;
       document.getElementById(prefix + '-step-1').style.display = 'none';
       document.getElementById(prefix + '-step-2').style.display = 'block';
       document.getElementById(prefix + '-step-label').textContent = 'Step 2 of 2';
@@ -1854,6 +1868,7 @@
         firm_name: data.firm,
         contact_name: data.name,
         whatsapp_number: data.phone,
+        email: data.email || '',
         city: data.city,
         billing_software: data.software === 'Other' && String(data.software_other || '').trim()
           ? 'Other (' + String(data.software_other).trim() + ')'
