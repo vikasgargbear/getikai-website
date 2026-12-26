@@ -619,28 +619,19 @@
     }
     .zero-harm-band {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       padding: 16px 22px;
       border-radius: 14px;
       background: #eff6ff;
       border: 1px solid #bfdbfe;
-      margin-bottom: 28px;
+      margin-bottom: 14px;
       font-size: 14px;
       color: #1e3a8a;
     }
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-    .signup-card-wide {
-      max-width: 680px;
-      margin: 0 auto;
-      width: 100%;
+    @media (max-width: 780px) {
+      .zero-harm-band { flex-direction: column; align-items: flex-start; }
     }
     .plan-card {
       border: 1px solid var(--line);
@@ -1238,7 +1229,7 @@
                 <li data-i18n="base_5">100% private data (Web &amp; Android)</li>
               </ul>
             </div>
-            <a href="#trial-form" class="btn btn-secondary" style="width:100%;justify-content:center;" data-i18n="base_cta">Start free (2 months Pro included) →</a>
+            <button type="button" onclick="openTrialModal()" class="btn btn-secondary" style="width:100%;justify-content:center;" data-i18n="base_cta">Start free with Base →</button>
           </div>
 
           <!-- CARD 2: IKAI PRO (2 MONTHS INCLUDED AUTOMATICALLY) -->
@@ -1266,95 +1257,17 @@
                 <strong>Optional add-on (+₹299/mo):</strong> 1-click E-Invoice (IRN + QR) &amp; E-Way Bill.
               </div>
             </div>
-            <a href="#trial-form" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="pro_cta">Start free (2 months Pro included) →</a>
+            <button type="button" onclick="openTrialModal()" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="pro_cta">Start free (2 months Pro included) →</button>
           </div>
         </div>
 
         <div class="zero-harm-band">
           <span data-i18n="pr_guar"><strong>One recovered expiry claim or overdue bill pays for the whole year.</strong> Keep Marg or Tally running untouched, zero card needed, and Base stays free forever.</span>
-          <a href="/pricing/" style="font-weight:700;color:var(--ikai-navy);white-space:nowrap;text-decoration:none;" data-i18n="pr_compare">See full feature comparison →</a>
+          <a href="/pricing/" style="font-weight:700;color:var(--ikai-navy);white-space:nowrap;text-decoration:none;flex-shrink:0;" data-i18n="pr_compare">See full feature comparison →</a>
         </div>
-        <p style="font-size:12px;color:var(--muted);text-align:center;margin:-14px 0 24px;" data-i18n="pr_usage_note">
+        <p style="font-size:12px;color:var(--muted);text-align:center;margin:0;" data-i18n="pr_usage_note">
           *24-hour customer WhatsApp replies &amp; Ctrl+P sharing are ₹0. Business-initiated Meta WhatsApp templates/broadcasts and high-volume E-Invoice/E-Way API usage are billed at actual Meta/GSP rates.
         </p>
-
-        <div class="pricing-grid">
-          <div class="signup-card signup-card-wide">
-            <form id="trial-form" onsubmit="handleSignup(event, 'inline')">
-              <div class="step-dots"><span id="f-step-label">Step 1 of 2</span><div class="step-bar"><div class="step-bar-fill" id="f-step-fill"></div></div></div>
-              <h3 data-i18n="form_h3">Start free (2 months Pro included)</h3>
-              <p class="form-sub" data-i18n="form_sub">Share your firm details and we will activate your trial in 30 minutes.</p>
-
-              <div id="f-step-1">
-                <div class="field">
-                  <label for="f-firm" data-i18n="lbl_firm">Distributor / Firm Name</label>
-                  <input id="f-firm" name="firm" type="text" required placeholder="e.g. Shree Balaji Pharma">
-                </div>
-                <div class="field-row">
-                  <div class="field">
-                    <label for="f-phone" data-i18n="lbl_phone">WhatsApp Number</label>
-                    <input id="f-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
-                  </div>
-                  <div class="field">
-                    <label for="f-email" data-i18n="lbl_email">Business Email</label>
-                    <input id="f-email" name="email" type="email" required placeholder="you@firm.com">
-                  </div>
-                </div>
-                <button type="button" class="btn btn-primary" style="width:100%;margin-top:4px;" onclick="nextSignupStep('f')">Continue →</button>
-              </div>
-
-              <div id="f-step-2" style="display:none;">
-                <div class="field-row">
-                  <div class="field">
-                    <label for="f-name" data-i18n="lbl_name">Your Name</label>
-                    <input id="f-name" name="name" type="text" required placeholder="e.g. Rajesh Gupta">
-                  </div>
-                  <div class="field">
-                    <label for="f-city" data-i18n="lbl_city">City</label>
-                    <input id="f-city" name="city" type="text" required placeholder="e.g. Jaipur">
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="f-erp" data-i18n="lbl_erp">Billing Software</label>
-                  <select id="f-erp" name="software" onchange="toggleOtherErp('f')">
-                    <option value="Marg">Marg ERP</option>
-                    <option value="Tally">Tally</option>
-                    <option value="Both Marg & Tally">Both Marg &amp; Tally</option>
-                    <option value="New to ERP">Starting fresh on Ikai ERP</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-                <div class="field" id="f-erp-other-wrap" style="display:none;">
-                  <label for="f-erp-other" data-i18n="lbl_erp_other">Which billing software?</label>
-                  <input id="f-erp-other" name="software_other" type="text" placeholder="e.g. Busy, Vyapar, Logic ERP">
-                </div>
-                <div class="field">
-                  <label for="f-heard" data-i18n="lbl_heard">How did you hear about us? (optional)</label>
-                  <select id="f-heard" name="heard_from">
-                    <option value="">Select an option</option>
-                    <option value="WhatsApp">WhatsApp</option>
-                    <option value="Friend / Fellow Distributor">Friend / Fellow Distributor</option>
-                    <option value="Instagram">Instagram</option>
-                    <option value="YouTube">YouTube</option>
-                    <option value="Google Search">Google Search</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-                <div style="display:flex;gap:8px;margin-top:4px;">
-                  <button type="button" class="btn btn-secondary" onclick="prevSignupStep('f')">← Back</button>
-                  <button type="submit" class="btn btn-primary" id="submit-btn" style="flex:1;" data-i18n="form_btn">Start free →</button>
-                </div>
-              </div>
-              <div class="form-fine" data-i18n="form_fine">Base free forever · 2 months Pro included · Zero card needed</div>
-            </form>
-
-            <div class="form-success" id="form-success">
-              <h4 data-i18n="ok_h4">Your Ikai account is ready</h4>
-              <p data-i18n="ok_p">Download Ikai for your device below — our team will also message you on WhatsApp shortly to help connect Marg or Tally.</p>
-              <div id="inline-device-cta" style="margin-top:16px;display:flex;flex-direction:column;gap:8px;align-items:center;"></div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1585,7 +1498,7 @@
         base_3: 'Party khata & PDF statements',
         base_4: 'Ctrl+P WhatsApp bills (₹0 cost)',
         base_5: '100% private data (Web & Android)',
-        base_cta: 'Start free (2 months Pro included) →',
+        base_cta: 'Start free with Base →',
         pro_name: 'Ikai Pro', pro_badge: '2 MONTHS INCLUDED AUTOMATICALLY', pro_cta: 'Start free (2 months Pro included) →',
         ph2_unit: '/ month', ph2_sub: 'First 2 months included · Then ₹16/day per branch',
         bill_mo: 'Monthly', bill_yr: 'Annual', bill_save: 'Save 20%',
@@ -1675,7 +1588,7 @@
         base_3: 'Party khata aur PDF statements',
         base_4: 'Ctrl+P WhatsApp bills (₹0 kharch)',
         base_5: '100% private data (Web aur Android)',
-        base_cta: 'Free shuru karein (2 mahine Pro shamil) →',
+        base_cta: 'Base ke saath free shuru karein →',
         pro_name: 'Ikai Pro', pro_badge: '2 MAHINE APNE AAP SHAMIL', pro_cta: 'Free shuru karein (2 mahine Pro shamil) →',
         ph2_unit: '/ mahina', ph2_sub: 'Pehle 2 mahine shamil · Phir ₹16/din per branch',
         bill_mo: 'Monthly', bill_yr: 'Annual', bill_save: '20% Bachat',
@@ -1765,7 +1678,7 @@
         base_3: 'पार्टी खाता और PDF स्टेटमेंट्स',
         base_4: 'Ctrl+P WhatsApp बिल (₹0 खर्च)',
         base_5: '100% प्राइवेट डेटा (वेब और Android)',
-        base_cta: 'फ्री शुरू करें (2 महीने Pro शामिल) →',
+        base_cta: 'Base के साथ फ्री शुरू करें →',
         pro_name: 'इकाई Pro', pro_badge: '2 महीने अपने आप शामिल', pro_cta: 'फ्री शुरू करें (2 महीने Pro शामिल) →',
         ph2_unit: '/ माह', ph2_sub: 'पहले 2 महीने शामिल · फिर ₹16/दिन प्रति ब्रांच',
         bill_mo: 'मासिक', bill_yr: 'वार्षिक', bill_save: '20% बचत',
