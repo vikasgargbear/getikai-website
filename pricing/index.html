@@ -1,180 +1,754 @@
-<!doctype html>
-<html lang="en-IN"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pricing &amp; Feature Comparison | Ikai</title>
-<meta name="description" content="Compare Ikai Base (Free Forever) and Ikai Pro (2 months included automatically, then ₹399/mo annual or ₹499/mo). One recovered expiry claim or overdue bill pays for the whole year.">
-<link rel="canonical" href="https://getikai.com/pricing/">
-<link rel="icon" type="image/svg+xml" href="/ikai-mark.svg">
-<link rel="stylesheet" href="/guides.css">
-<style>
-  main { max-width: 960px; }
-  .tiers { display: grid; grid-template-columns: 1fr 1.12fr; gap: 22px; margin: 24px 0; }
-  @media (max-width: 720px) { .tiers { grid-template-columns: 1fr; } }
-  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
-  .card.pro { border: 2px solid #283c81; box-shadow: 0 12px 28px rgba(40,60,129,0.08); }
-  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .card h2 { margin: 0; font-size: 20px; color: #0f172a; }
-  .pill { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dcfce7; color: #166534; }
-  .pill.pro { background: #eef2ff; color: #283c81; }
-  .price { font-size: 36px; font-weight: 800; color: #0f172a; margin: 10px 0 2px; line-height: 1.1; }
-  .card.pro .price { color: #283c81; }
-  .price small { font-size: 14px; font-weight: 500; color: #64748b; }
-  .sub { font-size: 13px; color: #475569; margin: 0 0 14px; }
-  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
-  .list li { padding-left: 20px; position: relative; font-size: 14px; color: #1e293b; line-height: 1.45; }
-  .list li::before { content: "✓"; position: absolute; left: 0; font-weight: 800; color: #15803d; }
-  .card.pro .list li::before { color: #283c81; }
-  .addon { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12.5px; color: #334155; }
-  .promise { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 14px; padding: 16px 20px; font-size: 14px; margin: 12px 0 32px; }
-  .cta-btn { display: inline-flex; justify-content: center; align-items: center; padding: 12px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; }
-  .cta-primary { background: #1d4ed8; color: #fff; }
-  .cta-soft { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
-  .cmp-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; margin: 16px 0 32px; }
-  table.cmp { width: 100%; border-collapse: collapse; font-size: 14px; }
-  table.cmp th, table.cmp td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; text-align: left; vertical-align: top; }
-  table.cmp thead th { background: #f8fafc; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; border-bottom: 1px solid #e2e8f0; }
-  table.cmp tr.cat td { background: #f8fafc; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #283c81; padding: 9px 16px; }
-  table.cmp td.col-plan { text-align: center; width: 150px; font-weight: 700; }
-  .yes { color: #15803d; }
-  .pro-yes { color: #283c81; }
-  .no { color: #cbd5e1; }
-  .desc { display: block; font-size: 12.5px; color: #64748b; margin-top: 2px; font-weight: 400; }
-</style>
-</head><body class="guide"><main>
-<a class="logo" href="/"><img src="/ikai-mark.svg" alt="" width="28" height="28"><span>Ikai</span></a>
-<h1>Free forever to start. 2 months of Pro included automatically.</h1>
-<p class="intro">Start on Base (₹0 forever) with <strong>2 full months of Ikai Pro unlocked automatically</strong>. Upgrade only when Ikai saves you money, or keep Base free forever.</p>
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing | Ikai — Free Base Plan &amp; Ikai Pro</title>
+  <meta name="description" content="Compare Ikai Base (₹0 forever) and Ikai Pro (2 months included automatically, then ₹399/mo annual or ₹499/mo). One recovered expiry claim or overdue bill pays for the whole year.">
+  <link rel="canonical" href="https://getikai.com/pricing/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/ikai-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --surface: #ffffff;
+      --stone: #f8fafc;
+      --ink: #0f172a;
+      --ink-2: #475569;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --ikai-navy: #283c81;
+      --ikai-blue: #1d4ed8;
+      --ikai-blue-hover: #1e40af;
+      --ikai-soft: #eef2ff;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-<div class="tiers">
-  <div class="card">
-    <div>
-      <div class="card-top"><h2>Base Plan</h2><span class="pill">FREE FOREVER</span></div>
-      <div class="price">₹0 <small>/ forever</small></div>
-      <p class="sub">No card · No expiry · Unlimited GST bills &amp; party khata</p>
-      <ul class="list">
-        <li>GST billing with Batch, Expiry &amp; HSN</li>
-        <li>Live stock &amp; expiry tracking</li>
-        <li>Party khata &amp; PDF statements</li>
-        <li>Ctrl+P WhatsApp bills (₹0 cost)</li>
-        <li>100% private data (Web &amp; Android)</li>
-      </ul>
+    /* Header matching getikai.com */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ikai-navy); font-weight: 600; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-bar {
+      display: inline-flex;
+      background: var(--stone);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font: 600 12px inherit;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--ikai-navy);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 16px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary { background: var(--ikai-blue); color: #fff; }
+    .btn-primary:hover { background: var(--ikai-blue-hover); }
+    .btn-soft { background: var(--stone); color: var(--ink); border-color: var(--line); }
+    .btn-soft:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .btn-sm { padding: 8px 13px; font-size: 13px; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+      font-size: clamp(28px, 3.8vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
+      max-width: 680px;
+    }
+    .hero p {
+      margin-top: 12px;
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 620px;
+    }
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 4px;
+    }
+    .billing-btn {
+      border: 0;
+      background: transparent;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font: 600 13px inherit;
+      color: var(--ink-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .billing-btn.active {
+      background: var(--ikai-soft);
+      color: var(--ikai-navy);
+    }
+    .save-pill {
+      background: var(--green-soft);
+      color: #166534;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Plan Cards */
+    .plans-sec { padding: 40px 0 28px; }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .tier-card.pro {
+      border: 2px solid var(--ikai-navy);
+      box-shadow: 0 14px 36px rgba(40, 60, 129, 0.08);
+    }
+    .tier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tier-title {
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: #166534;
+    }
+    .badge.pro {
+      background: var(--ikai-soft);
+      color: var(--ikai-navy);
+    }
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .price-num {
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .tier-card.pro .price-num { color: var(--ikai-navy); }
+    .price-unit { font-size: 14px; color: var(--muted); font-weight: 500; }
+    .price-sub { font-size: 13px; color: var(--ink-2); margin: 6px 0 20px; }
+    .feat-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .feat-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .feat-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .tier-card.pro .feat-list li::before { color: var(--ikai-navy); }
+    .addon-note {
+      margin-top: 16px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--stone);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    /* ROI strip */
+    .roi-strip {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 14.5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Comparison Table */
+    .cmp-sec { padding: 36px 0 64px; }
+    .cmp-sec h2 {
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .cmp-sec .sec-sub {
+      color: var(--ink-2);
+      font-size: 14.5px;
+      margin-bottom: 20px;
+    }
+    .table-box {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow-x: auto;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+    thead th {
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--stone);
+      border-bottom: 1px solid var(--line);
+    }
+    thead th.center, tbody td.center { text-align: center; width: 170px; }
+    tbody tr.group td {
+      padding: 10px 18px;
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ikai-navy);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    tbody td {
+      padding: 13px 18px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    .f-name { font-weight: 600; color: var(--ink); }
+    .f-desc { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .tick { font-weight: 700; color: var(--green); }
+    .tick-pro { font-weight: 700; color: var(--ikai-navy); }
+    .dash { color: #cbd5e1; font-weight: 600; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--stone);
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .foot-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a { color: var(--ink-2); text-decoration: none; }
+    .foot-links a:hover { color: var(--ikai-navy); }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .tier-grid { grid-template-columns: 1fr; }
+      .hero { padding: 36px 0 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="/" class="brand">
+        <img src="/ikai-mark.svg" alt="Ikai" width="28" height="28">
+        <span>Ikai</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/#how" data-i18n="nav_how">How it works</a>
+        <a href="/#features" data-i18n="nav_feat">Features</a>
+        <a href="/pricing/" class="active" data-i18n="nav_price">Pricing</a>
+        <a href="/support/" data-i18n="nav_sup">Support</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-bar" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="lang-en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" id="lang-hi" onclick="setLang('hi')">Hinglish</button>
+          <button type="button" class="lang-btn" id="lang-hi-dev" onclick="setLang('hi-dev')">हिन्दी</button>
+        </div>
+        <a href="/?from=pricing#signup" class="btn btn-primary btn-sm" data-i18n="nav_cta">Start free</a>
+      </div>
     </div>
-    <a class="cta-btn cta-soft" href="/?from=pricing#signup">Start free (2 months Pro included) →</a>
-  </div>
+  </header>
 
-  <div class="card pro">
-    <div>
-      <div class="card-top"><h2>Ikai Pro</h2><span class="pill pro">2 MONTHS INCLUDED AUTOMATICALLY</span></div>
-      <div class="price">₹399 <small>/ mo (annual)</small></div>
-      <p class="sub">First 2 months included · Then ₹13/day annual or ₹499/mo monthly</p>
-      <ul class="list">
-        <li><strong>Everything in Base, plus:</strong></li>
-        <li>Auto-sync Marg &amp; Tally (every 15 min)</li>
-        <li>1-click Marg to Tally GST matching</li>
-        <li>Daily udhaar call list &amp; WhatsApp nudges</li>
-        <li>Expiry, dead-stock &amp; rate-hike alerts</li>
-        <li>1-click WhatsApp posters for near-expiry stock</li>
-        <li>Staff logins + WhatsApp GSTIN/DL KYC</li>
-      </ul>
-      <div class="addon"><strong>Optional add-on (+₹299/mo):</strong> 1-click E-Invoice (IRN + QR) &amp; E-Way Bill for bills above ₹50,000 or ₹5 Cr+ firms.</div>
+  <section class="hero">
+    <div class="wrap hero-row">
+      <div>
+        <h1 data-i18n="h1">Free forever to start. 2 months of Pro included automatically.</h1>
+        <p data-i18n="sub">Start on Base (₹0 forever) with 2 full months of Ikai Pro unlocked on your real counter. Upgrade only when Ikai saves you money.</p>
+      </div>
+      <div class="billing-toggle" role="group" aria-label="Billing cycle">
+        <button type="button" class="billing-btn" id="bill-monthly" onclick="setCycle('monthly')" data-i18n="bill_mo">Monthly</button>
+        <button type="button" class="billing-btn active" id="bill-annual" onclick="setCycle('annual')">
+          <span data-i18n="bill_yr">Annual</span>
+          <span class="save-pill" data-i18n="bill_save">Save 20%</span>
+        </button>
+      </div>
     </div>
-    <a class="cta-btn cta-primary" href="/?from=pricing#signup">Start free (2 months Pro included) →</a>
-  </div>
-</div>
+  </section>
 
-<div class="promise">
-  <strong>One recovered expiry claim or overdue bill pays for the whole year.</strong> Keep Marg or Tally running untouched, zero card needed, and your Base plan stays free forever.
-</div>
+  <section class="plans-sec">
+    <div class="wrap">
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div>
+            <div class="tier-head">
+              <span class="tier-title" data-i18n="base_name">Base Plan</span>
+              <span class="badge" data-i18n="base_badge">FREE FOREVER</span>
+            </div>
+            <div class="price-line">
+              <span class="price-num">₹0</span>
+              <span class="price-unit" data-i18n="base_unit">/ forever</span>
+            </div>
+            <p class="price-sub" data-i18n="base_sub">No card · No expiry · Unlimited GST bills &amp; party khata</p>
+            <ul class="feat-list">
+              <li data-i18n="b1">GST billing with Batch, Expiry &amp; HSN</li>
+              <li data-i18n="b2">Live stock &amp; expiry tracking</li>
+              <li data-i18n="b3">Party khata &amp; PDF statements</li>
+              <li data-i18n="b4">Ctrl+P WhatsApp bills (₹0 cost)</li>
+              <li data-i18n="b5">100% private data (Web &amp; Android)</li>
+            </ul>
+          </div>
+          <a href="/?from=pricing#signup" class="btn btn-soft" style="width:100%;" data-i18n="cta">Start free (2 months Pro included) →</a>
+        </div>
 
-<h2>Full feature comparison</h2>
-<div class="cmp-wrap">
-  <table class="cmp">
-    <thead>
-      <tr>
-        <th>Feature</th>
-        <th style="text-align:center;">Base (₹0 Forever)</th>
-        <th style="text-align:center;">Ikai Pro (₹399/mo*)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="cat"><td colspan="3">Daily Billing, Stock &amp; Khata</td></tr>
-      <tr>
-        <td>GST Billing &amp; Clean Invoice Templates<span class="desc">Batch, Expiry, HSN, firm logo, and UPI QR on every invoice.</span></td>
-        <td class="col-plan yes">✓ Included</td>
-        <td class="col-plan pro-yes">✓ Included</td>
-      </tr>
-      <tr>
-        <td>Current Stock, Batches &amp; Expiry Tracking<span class="desc">Live batch-wise inventory accessible on Web, Desktop &amp; Android.</span></td>
-        <td class="col-plan yes">✓ Included</td>
-        <td class="col-plan pro-yes">✓ Included</td>
-      </tr>
-      <tr>
-        <td>Party Khata (Ledger) &amp; Account Statement PDFs<span class="desc">Verified opening/closing balances and full-period PDF statements.</span></td>
-        <td class="col-plan yes">✓ Included</td>
-        <td class="col-plan pro-yes">✓ Included</td>
-      </tr>
-      <tr>
-        <td>Ctrl+P Print-to-WhatsApp Bills (₹0 cost)<span class="desc">Send GST bills and party statements directly on WhatsApp.</span></td>
-        <td class="col-plan yes">✓ Included</td>
-        <td class="col-plan pro-yes">✓ Included</td>
-      </tr>
+        <div class="tier-card pro">
+          <div>
+            <div class="tier-head">
+              <span class="tier-title" data-i18n="pro_name">Ikai Pro</span>
+              <span class="badge pro" data-i18n="pro_badge">2 MONTHS INCLUDED AUTOMATICALLY</span>
+            </div>
+            <div class="price-line">
+              <span class="price-num" id="pro-amt">₹399</span>
+              <span class="price-unit" data-i18n="pro_unit">/ month</span>
+            </div>
+            <p class="price-sub" id="pro-sub" data-i18n="pro_yr_sub">First 2 months included · Then ₹13/day billed annually (Save ₹1,200/yr)</p>
+            <ul class="feat-list">
+              <li data-i18n="p0"><strong>Everything in Base, plus:</strong></li>
+              <li data-i18n="p1">Auto-sync Marg &amp; Tally (every 15 min)</li>
+              <li data-i18n="p2">1-click Marg to Tally GST matching</li>
+              <li data-i18n="p3">Daily udhaar call list &amp; WhatsApp nudges</li>
+              <li data-i18n="p4">Expiry, dead-stock &amp; rate-hike alerts</li>
+              <li data-i18n="p5">1-click WhatsApp posters for near-expiry stock</li>
+              <li data-i18n="p6">Staff logins + WhatsApp GSTIN/DL KYC</li>
+            </ul>
+            <div class="addon-note" data-i18n="addon">
+              <strong>Optional Compliance Add-on (+₹299/mo):</strong> 1-click E-Invoice (IRN + QR) &amp; E-Way Bill for bills above ₹50,000 or ₹5 Cr+ firms.
+            </div>
+          </div>
+          <a href="/?from=pricing#signup" class="btn btn-primary" style="width:100%;" data-i18n="cta">Start free (2 months Pro included) →</a>
+        </div>
+      </div>
 
-      <tr class="cat"><td colspan="3">Marg &amp; Tally Companion (Zero Switching Pain)</td></tr>
-      <tr>
-        <td>Automatic 15-Min Marg &amp; Tally Sync<span class="desc">Keep using Marg or Tally on your billing PC while Ikai updates automatically.</span></td>
-        <td class="col-plan no">-</td>
-        <td class="col-plan pro-yes">✓ Included</td>
-      </tr>
-      <tr>
-        <td>1-Click Marg-to-Tally GST Matching<span class="desc">Spot missing bills, amount differences &amp; date shifts before CA filing + Accountant PDF.</span></td>
-        <td class="col-plan no">-</td>
-        <td class="col-plan pro-yes">✓ Included</td>
-      </tr>
+      <div class="roi-strip">
+        <span data-i18n="roi"><strong>One recovered expiry claim or overdue bill pays for the whole year.</strong> Keep Marg or Tally running untouched, zero card needed, and Base stays free forever.</span>
+        <a href="https://wa.me/917838854327?text=Hi%20Ikai%20Team%2C%20I%20have%20a%20question%20about%20Ikai%20pricing." target="_blank" rel="noopener" style="font-weight:700;color:var(--green);text-decoration:none;white-space:nowrap;" data-i18n="wa_q">Ask on WhatsApp →</a>
+      </div>
+    </div>
+  </section>
 
-      <tr class="cat"><td colspan="3">Cash &amp; Margin Recovery</td></tr>
-      <tr>
-        <td>Daily Udhaar Call List &amp; WhatsApp Nudges<span class="desc">Prioritized "Who to call today" queue to recover overdue payments faster.</span></td>
-        <td class="col-plan no">-</td>
-        <td class="col-plan pro-yes">✓ Included</td>
-      </tr>
-      <tr>
-        <td>Stock Intelligence (Dead Stock, Expiry Claims &amp; Rate Hikes)<span class="desc">Spot stuck cash, claim supplier expiry returns, and catch purchase rate jumps.</span></td>
-        <td class="col-plan no">-</td>
-        <td class="col-plan pro-yes">✓ Included</td>
-      </tr>
-      <tr>
-        <td>Near-Expiry Clearance &amp; 1-Click WhatsApp Status Posters<span class="desc">Find past buyers for expiring batches and generate 9:16 WhatsApp offer posters.</span></td>
-        <td class="col-plan no">-</td>
-        <td class="col-plan pro-yes">✓ Included</td>
-      </tr>
-      <tr>
-        <td>WhatsApp Orders to Clean Drafts &amp; Ask Ikai AI<span class="desc">Convert Hinglish messages and handwritten order photos into bill-ready drafts.</span></td>
-        <td class="col-plan no">-</td>
-        <td class="col-plan pro-yes">✓ Included</td>
-      </tr>
+  <section class="cmp-sec">
+    <div class="wrap">
+      <h2 data-i18n="cmp_h2">Full feature comparison</h2>
+      <p class="cmp-sub sec-sub" data-i18n="cmp_sub">Clear breakdown of what stays free forever on Base and what unlocks in Ikai Pro.</p>
 
-      <tr class="cat"><td colspan="3">Team &amp; Compliance</td></tr>
-      <tr>
-        <td>Multi-Staff Logins &amp; Role Permissions<span class="desc">Separate access for Accountant, Billing Operator, and Owner.</span></td>
-        <td class="col-plan no">-</td>
-        <td class="col-plan pro-yes">✓ Included</td>
-      </tr>
-      <tr>
-        <td>In-WhatsApp GSTIN, Drug Licence &amp; Shop GPS KYC<span class="desc">Collect verified party documents inside WhatsApp in 30 seconds.</span></td>
-        <td class="col-plan no">-</td>
-        <td class="col-plan pro-yes">✓ Included</td>
-      </tr>
-      <tr>
-        <td>1-Click E-Invoice (IRN + Signed QR) &amp; E-Way Bill<span class="desc">For invoices above ₹50,000 or ₹5 Cr+ turnover firms.</span></td>
-        <td class="col-plan no">Optional Add-on</td>
-        <td class="col-plan pro-yes">+₹299/mo</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_feat">Feature</th>
+              <th class="center" data-i18n="th_base">Base (₹0 Forever)</th>
+              <th class="center" data-i18n="th_pro">Ikai Pro (₹399/mo*)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group"><td colspan="3" data-i18n="g1">Daily Billing, Stock &amp; Party Khata</td></tr>
+            <tr>
+              <td><span class="f-name" data-i18n="r1_t">GST Billing &amp; Clean Invoice Templates</span><span class="f-desc" data-i18n="r1_d">Batch, Expiry, HSN, firm logo &amp; UPI QR on every bill.</span></td>
+              <td class="center tick">✓</td>
+              <td class="center tick-pro">✓</td>
+            </tr>
+            <tr>
+              <td><span class="f-name" data-i18n="r2_t">Live Stock, Batches &amp; Expiry Tracking</span><span class="f-desc" data-i18n="r2_d">Check batch-wise stock and expiry dates on phone and PC.</span></td>
+              <td class="center tick">✓</td>
+              <td class="center tick-pro">✓</td>
+            </tr>
+            <tr>
+              <td><span class="f-name" data-i18n="r3_t">Party Khata (Ledger) &amp; Statement PDFs</span><span class="f-desc" data-i18n="r3_d">Instant party balance and full-period Account Statement PDFs.</span></td>
+              <td class="center tick">✓</td>
+              <td class="center tick-pro">✓</td>
+            </tr>
+            <tr>
+              <td><span class="f-name" data-i18n="r4_t">Ctrl+P Print-to-WhatsApp Bills (₹0 cost)</span><span class="f-desc" data-i18n="r4_d">Send GST bills &amp; ledgers directly to buyers on WhatsApp.</span></td>
+              <td class="center tick">✓</td>
+              <td class="center tick-pro">✓</td>
+            </tr>
 
-<p style="font-size:13px;color:#64748b;">*₹399/month billed annually (₹4,788/year, save ₹1,200) or ₹499/month billed monthly per branch. First 2 months of Ikai Pro are included automatically when you start.</p>
+            <tr class="group"><td colspan="3" data-i18n="g2">Marg &amp; Tally Companion (Zero Switching Pain)</td></tr>
+            <tr>
+              <td><span class="f-name" data-i18n="r5_t">Automatic 15-Min Marg &amp; Tally Sync</span><span class="f-desc" data-i18n="r5_d">Keep using Marg or Tally on your billing PC while Ikai updates automatically.</span></td>
+              <td class="center dash">-</td>
+              <td class="center tick-pro">✓</td>
+            </tr>
+            <tr>
+              <td><span class="f-name" data-i18n="r6_t">1-Click Marg-to-Tally GST Matching</span><span class="f-desc" data-i18n="r6_d">Catch missing bills &amp; amount differences before CA filing + Accountant PDF.</span></td>
+              <td class="center dash">-</td>
+              <td class="center tick-pro">✓</td>
+            </tr>
 
-<nav class="guides" aria-label="Ikai guides"><a href="/pricing/">Pricing</a><a href="/whatsapp-invoice-copy/">Invoice help</a><a href="/integrations/marg/">Marg</a><a href="/integrations/tally/">Tally</a><a href="/pharma-erp/">Mobile ERP</a><a href="/security/">Data access</a></nav>
-</main></body></html>
+            <tr class="group"><td colspan="3" data-i18n="g3">Udhaar &amp; Margin Recovery</td></tr>
+            <tr>
+              <td><span class="f-name" data-i18n="r7_t">Daily Udhaar Call List &amp; WhatsApp Nudges</span><span class="f-desc" data-i18n="r7_d">Prioritized "Who to call today" list so overdue cash comes back faster.</span></td>
+              <td class="center dash">-</td>
+              <td class="center tick-pro">✓</td>
+            </tr>
+            <tr>
+              <td><span class="f-name" data-i18n="r8_t">Expiry, Dead-Stock &amp; Rate-Hike Alerts</span><span class="f-desc" data-i18n="r8_d">Spot stuck cash, claim supplier expiry returns &amp; catch purchase rate jumps.</span></td>
+              <td class="center dash">-</td>
+              <td class="center tick-pro">✓</td>
+            </tr>
+            <tr>
+              <td><span class="f-name" data-i18n="r9_t">Near-Expiry Clearance &amp; WhatsApp Offer Posters</span><span class="f-desc" data-i18n="r9_d">Find past buyers and generate 1-click 9:16 WhatsApp Status offer posters.</span></td>
+              <td class="center dash">-</td>
+              <td class="center tick-pro">✓</td>
+            </tr>
+            <tr>
+              <td><span class="f-name" data-i18n="r10_t">WhatsApp Orders to Drafts &amp; Ask Ikai AI</span><span class="f-desc" data-i18n="r10_d">Turn Hinglish messages &amp; handwritten order photos into bill-ready drafts.</span></td>
+              <td class="center dash">-</td>
+              <td class="center tick-pro">✓</td>
+            </tr>
+
+            <tr class="group"><td colspan="3" data-i18n="g4">Team &amp; GST Compliance</td></tr>
+            <tr>
+              <td><span class="f-name" data-i18n="r11_t">Multi-Staff Logins &amp; Role Permissions</span><span class="f-desc" data-i18n="r11_d">Separate access for Accountant, Billing Operator, and Owner.</span></td>
+              <td class="center dash">-</td>
+              <td class="center tick-pro">✓</td>
+            </tr>
+            <tr>
+              <td><span class="f-name" data-i18n="r12_t">WhatsApp GSTIN, Drug Licence &amp; Shop GPS KYC</span><span class="f-desc" data-i18n="r12_d">Collect verified party documents inside WhatsApp in 30 seconds.</span></td>
+              <td class="center dash">-</td>
+              <td class="center tick-pro">✓</td>
+            </tr>
+            <tr>
+              <td><span class="f-name" data-i18n="r13_t">1-Click E-Invoice (IRN + QR) &amp; E-Way Bill</span><span class="f-desc" data-i18n="r13_d">For bills above ₹50,000 or ₹5 Cr+ turnover firms.</span></td>
+              <td class="center" style="font-size:12.5px;color:var(--muted);" data-i18n="opt_lbl">Optional</td>
+              <td class="center tick-pro">+₹299/mo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px;font-size:12.5px;color:var(--muted);" data-i18n="foot_note">*₹399/month billed annually (₹4,788/year, save ₹1,200) or ₹499/month billed monthly per branch. First 2 months of Ikai Pro are included automatically.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>© 2026 Ikai by Synapticks</span>
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="/integrations/marg/">Marg</a>
+        <a href="/integrations/tally/">Tally</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let lang = 'en';
+    let cycle = 'annual';
+    const D = {
+      en: {
+        nav_how: 'How it works', nav_feat: 'Features', nav_price: 'Pricing', nav_sup: 'Support', nav_cta: 'Start free',
+        h1: 'Free forever to start. 2 months of Pro included automatically.',
+        sub: 'Start on Base (₹0 forever) with 2 full months of Ikai Pro unlocked on your real counter. Upgrade only when Ikai saves you money.',
+        bill_mo: 'Monthly', bill_yr: 'Annual', bill_save: 'Save 20%',
+        base_name: 'Base Plan', base_badge: 'FREE FOREVER', base_unit: '/ forever',
+        base_sub: 'No card · No expiry · Unlimited GST bills & party khata',
+        b1: 'GST billing with Batch, Expiry & HSN', b2: 'Live stock & expiry tracking',
+        b3: 'Party khata & PDF statements', b4: 'Ctrl+P WhatsApp bills (₹0 cost)',
+        b5: '100% private data (Web & Android)',
+        pro_name: 'Ikai Pro', pro_badge: '2 MONTHS INCLUDED AUTOMATICALLY', pro_unit: '/ month',
+        pro_yr_sub: 'First 2 months included · Then ₹13/day billed annually (Save ₹1,200/yr)',
+        pro_mo_sub: 'First 2 months included · Then ₹16/day per branch (Cancel anytime)',
+        p0: '<strong>Everything in Base, plus:</strong>',
+        p1: 'Auto-sync Marg & Tally (every 15 min)', p2: '1-click Marg to Tally GST matching',
+        p3: 'Daily udhaar call list & WhatsApp nudges', p4: 'Expiry, dead-stock & rate-hike alerts',
+        p5: '1-click WhatsApp posters for near-expiry stock', p6: 'Staff logins + WhatsApp GSTIN/DL KYC',
+        addon: '<strong>Optional Compliance Add-on (+₹299/mo):</strong> 1-click E-Invoice (IRN + QR) & E-Way Bill for bills above ₹50,000 or ₹5 Cr+ firms.',
+        cta: 'Start free (2 months Pro included) →',
+        roi: '<strong>One recovered expiry claim or overdue bill pays for the whole year.</strong> Keep Marg or Tally running untouched, zero card needed, and Base stays free forever.',
+        wa_q: 'Ask on WhatsApp →',
+        cmp_h2: 'Full feature comparison', cmp_sub: 'Clear breakdown of what stays free forever on Base and what unlocks in Ikai Pro.',
+        th_feat: 'Feature', th_base: 'Base (₹0 Forever)', th_pro: 'Ikai Pro (₹399/mo*)',
+        g1: 'Daily Billing, Stock & Party Khata', g2: 'Marg & Tally Companion (Zero Switching Pain)',
+        g3: 'Udhaar & Margin Recovery', g4: 'Team & GST Compliance',
+        r1_t: 'GST Billing & Clean Invoice Templates', r1_d: 'Batch, Expiry, HSN, firm logo & UPI QR on every bill.',
+        r2_t: 'Live Stock, Batches & Expiry Tracking', r2_d: 'Check batch-wise stock and expiry dates on phone and PC.',
+        r3_t: 'Party Khata (Ledger) & Statement PDFs', r3_d: 'Instant party balance and full-period Account Statement PDFs.',
+        r4_t: 'Ctrl+P Print-to-WhatsApp Bills (₹0 cost)', r4_d: 'Send GST bills & ledgers directly to buyers on WhatsApp.',
+        r5_t: 'Automatic 15-Min Marg & Tally Sync', r5_d: 'Keep using Marg or Tally on your billing PC while Ikai updates automatically.',
+        r6_t: '1-Click Marg-to-Tally GST Matching', r6_d: 'Catch missing bills & amount differences before CA filing + Accountant PDF.',
+        r7_t: 'Daily Udhaar Call List & WhatsApp Nudges', r7_d: 'Prioritized "Who to call today" list so overdue cash comes back faster.',
+        r8_t: 'Expiry, Dead-Stock & Rate-Hike Alerts', r8_d: 'Spot stuck cash, claim supplier expiry returns & catch purchase rate jumps.',
+        r9_t: 'Near-Expiry Clearance & WhatsApp Offer Posters', r9_d: 'Find past buyers and generate 1-click 9:16 WhatsApp Status offer posters.',
+        r10_t: 'WhatsApp Orders to Drafts & Ask Ikai AI', r10_d: 'Turn Hinglish messages & handwritten order photos into bill-ready drafts.',
+        r11_t: 'Multi-Staff Logins & Role Permissions', r11_d: 'Separate access for Accountant, Billing Operator, and Owner.',
+        r12_t: 'WhatsApp GSTIN, Drug Licence & Shop GPS KYC', r12_d: 'Collect verified party documents inside WhatsApp in 30 seconds.',
+        r13_t: '1-Click E-Invoice (IRN + QR) & E-Way Bill', r13_d: 'For bills above ₹50,000 or ₹5 Cr+ turnover firms.',
+        opt_lbl: 'Optional',
+        foot_note: '*₹399/month billed annually (₹4,788/year, save ₹1,200) or ₹499/month billed monthly per branch. First 2 months of Ikai Pro are included automatically.'
+      },
+      hi: {
+        nav_how: 'Kaise shuru karein', nav_feat: 'Features', nav_price: 'Pricing', nav_sup: 'Support', nav_cta: 'Free shuru karein',
+        h1: 'Hamesha free shuru karein. 2 mahine ka Pro apne aap shamil hai.',
+        sub: 'Base plan (₹0 hamesha) par shuru karein, poore 2 mahine ka Ikai Pro apne aap unlocked milta hai. Paisa tabhi dein jab fayda dikhe.',
+        bill_mo: 'Monthly', bill_yr: 'Annual', bill_save: '20% Bachat',
+        base_name: 'Base Plan', base_badge: 'HAMESHA FREE', base_unit: '/ hamesha',
+        base_sub: 'Koi card nahi · Koi expiry nahi · Unlimited GST bills & party khata',
+        b1: 'Batch, Expiry & HSN ke saath GST billing', b2: 'Live stock aur expiry tracking',
+        b3: 'Party khata aur PDF statements', b4: 'Ctrl+P WhatsApp bills (₹0 kharch)',
+        b5: '100% private data (Web aur Android)',
+        pro_name: 'Ikai Pro', pro_badge: '2 MAHINE APNE AAP SHAMIL', pro_unit: '/ mahina',
+        pro_yr_sub: 'Pehle 2 mahine shamil · Phir ₹13/din salana (₹1,200/saal bachein)',
+        pro_mo_sub: 'Pehle 2 mahine shamil · Phir ₹16/din per branch (Kabhi bhi band karein)',
+        p0: '<strong>Base ka sab kuch, plus:</strong>',
+        p1: 'Marg & Tally auto-sync (har 15 min)', p2: '1-click Marg to Tally GST milan',
+        p3: 'Daily udhaar call list & WhatsApp reminders', p4: 'Expiry, dead-stock & rate-hike alerts',
+        p5: 'Near-expiry stock ke 1-click WhatsApp posters', p6: 'Staff logins + WhatsApp GSTIN/DL KYC',
+        addon: '<strong>Optional Compliance Add-on (+₹299/mo):</strong> ₹50,000+ bills ke liye 1-click E-Way Bill aur ₹5 Cr+ firms ke liye E-Invoice (IRN + QR).',
+        cta: 'Free shuru karein (2 mahine Pro shamil) →',
+        roi: '<strong>Ek expiry claim ya overdue bill se poore saal ki fees vasool.</strong> Marg ya Tally bina chhode chalaayein, koi card nahi, aur Base hamesha free rahega.',
+        wa_q: 'WhatsApp par poochein →',
+        cmp_h2: 'Poora feature comparison', cmp_sub: 'Saaf dekhein Base mein kya hamesha free hai aur Ikai Pro mein kya extra milta hai.',
+        th_feat: 'Feature', th_base: 'Base (₹0 Hamesha)', th_pro: 'Ikai Pro (₹399/mo*)',
+        g1: 'Roz ki Billing, Stock aur Party Khata', g2: 'Marg & Tally Sync (Bina Software Badle)',
+        g3: 'Udhaar aur Margin Bachat', g4: 'Staff aur GST Compliance',
+        r1_t: 'GST Billing & Clean Invoice Templates', r1_d: 'Har bill par Batch, Expiry, HSN, firm logo aur UPI QR.',
+        r2_t: 'Live Stock, Batch aur Expiry Tracking', r2_d: 'Phone aur PC par batch-wise stock aur expiry check karein.',
+        r3_t: 'Party Khata aur Account Statement PDFs', r3_d: 'Turant party balance aur poora PDF account statement.',
+        r4_t: 'Ctrl+P Print-to-WhatsApp Bills (₹0 kharch)', r4_d: 'GST bills aur khata seedha WhatsApp par bhejein.',
+        r5_t: 'Automatic 15-Min Marg & Tally Sync', r5_d: 'Billing PC par Marg ya Tally chalate rahein, Ikai apne aap update hoga.',
+        r6_t: '1-Click Marg-to-Tally GST Milan', r6_d: 'CA filing se pehle missing bills aur amount difference pakdein + Accountant PDF.',
+        r7_t: 'Roz ki Udhaar Call List & WhatsApp Nudges', r7_d: 'Pata chale aaj kisse call karna hai taaki overdue paisa jaldi aaye.',
+        r8_t: 'Expiry, Dead-Stock & Rate-Hike Alerts', r8_d: 'Phasa paisa pakdein, supplier expiry return claim karein aur rate jump dekhein.',
+        r9_t: 'Near-Expiry Clearance & WhatsApp Posters', r9_d: 'Purane buyers dhundhein aur 1-click WhatsApp Status offer poster banayein.',
+        r10_t: 'WhatsApp Orders se Drafts & Ask Ikai AI', r10_d: 'Hinglish messages aur handwritten parchi ko seconds mein bill draft banayein.',
+        r11_t: 'Multi-Staff Logins & Role Permissions', r11_d: 'Accountant, Billing Operator aur Owner ke liye alag access.',
+        r12_t: 'WhatsApp par GSTIN, Drug Licence & Shop GPS', r12_d: '30 seconds mein WhatsApp par verified party documents lein.',
+        r13_t: '1-Click E-Invoice (IRN + QR) & E-Way Bill', r13_d: '₹50,000+ bills ya ₹5 Cr+ turnover firms ke liye.',
+        opt_lbl: 'Optional',
+        foot_note: '*₹399/mahina salana (₹4,788/saal, ₹1,200 bachat) ya ₹499/mahina monthly per branch. Pehle 2 mahine ka Ikai Pro apne aap shamil hai.'
+      },
+      'hi-dev': {
+        nav_how: 'कैसे शुरू करें', nav_feat: 'सुविधाएँ', nav_price: 'कीमत', nav_sup: 'सपोर्ट', nav_cta: 'फ्री शुरू करें',
+        h1: 'हमेशा फ्री शुरू करें। 2 महीने का Pro अपने आप शामिल है।',
+        sub: 'Base प्लान (₹0 हमेशा) पर शुरू करें, पूरे 2 महीने का इकाई Pro अपने आप अनलॉक मिलता है। पैसे तभी दें जब फायदा दिखे।',
+        bill_mo: 'मासिक', bill_yr: 'वार्षिक', bill_save: '20% बचत',
+        base_name: 'Base प्लान', base_badge: 'हमेशा फ्री', base_unit: '/ हमेशा',
+        base_sub: 'कोई कार्ड नहीं · कोई एक्सपायरी नहीं · अनलिमिटेड GST बिल और पार्टी खाता',
+        b1: 'बैच, एक्सपायरी और HSN के साथ GST बिलिंग', b2: 'लाइव स्टॉक और एक्सपायरी ट्रैकिंग',
+        b3: 'पार्टी खाता और PDF स्टेटमेंट्स', b4: 'Ctrl+P WhatsApp बिल (₹0 खर्च)',
+        b5: '100% प्राइवेट डेटा (वेब और Android)',
+        pro_name: 'इकाई Pro', pro_badge: '2 महीने अपने आप शामिल', pro_unit: '/ माह',
+        pro_yr_sub: 'पहले 2 महीने शामिल · फिर ₹13/दिन सालाना (₹1,200/वर्ष बचत)',
+        pro_mo_sub: 'पहले 2 महीने शामिल · फिर ₹16/दिन प्रति ब्रांच (कभी भी बंद करें)',
+        p0: '<strong>Base की सभी सुविधाएँ, और साथ में:</strong>',
+        p1: 'Marg & Tally ऑटो-सिंक (हर 15 मिनट)', p2: '1-क्लिक Marg से Tally GST मिलान',
+        p3: 'रोज़ की उधार कॉल लिस्ट और WhatsApp रिमाइंडर', p4: 'एक्सपायरी, डेड-स्टॉक और रेट-हाइक अलर्ट',
+        p5: 'नियर-एक्सपायरी स्टॉक के 1-क्लिक WhatsApp पोस्टर', p6: 'स्टाफ लॉगिन + WhatsApp GSTIN/DL KYC',
+        addon: '<strong>वैकल्पिक ऐड-ऑन (+₹299/माह):</strong> ₹50,000+ बिलों के लिए 1-क्लिक ई-वे बिल और ₹5 करोड़+ फर्मों के लिए ई-इनवॉइस (IRN + QR)।',
+        cta: 'फ्री शुरू करें (2 महीने Pro शामिल) →',
+        roi: '<strong>एक एक्सपायरी क्लेम या ओवरड्यू बिल से पूरे साल की फीस वसूल।</strong> Marg या Tally बिना छोड़े चलाएँ, कोई कार्ड नहीं, और Base हमेशा फ्री रहेगा।',
+        wa_q: 'WhatsApp पर पूछें →',
+        cmp_h2: 'पूरा फीचर तुलना', cmp_sub: 'साफ देखें Base में क्या हमेशा फ्री है और इकाई Pro में क्या अतिरिक्त मिलता है।',
+        th_feat: 'सुविधा', th_base: 'Base (₹0 हमेशा)', th_pro: 'इकाई Pro (₹399/माह*)',
+        g1: 'रोज़ की बिलिंग, स्टॉक और पार्टी खाता', g2: 'Marg & Tally सिंक (बिना सॉफ्टवेयर बदले)',
+        g3: 'उधार और मार्जिन बचत', g4: 'स्टाफ और GST कंप्लायंस',
+        r1_t: 'GST बिलिंग और साफ इनवॉइस टेम्पलेट्स', r1_d: 'हर बिल पर बैच, एक्सपायरी, HSN, फर्म लोगो और UPI QR।',
+        r2_t: 'लाइव स्टॉक, बैच और एक्सपायरी ट्रैकिंग', r2_d: 'फोन और PC पर बैच-वाइज़ स्टॉक और एक्सपायरी चेक करें।',
+        r3_t: 'पार्टी खाता और Account Statement PDFs', r3_d: 'तुरंत पार्टी बैलेंस और पूरा PDF अकाउंट स्टेटमेंट।',
+        r4_t: 'Ctrl+P Print-to-WhatsApp बिल (₹0 खर्च)', r4_d: 'GST बिल और खाता सीधा WhatsApp पर भेजें।',
+        r5_t: 'ऑटोमैटिक 15-मिनट Marg & Tally सिंक', r5_d: 'बिलिंग PC पर Marg या Tally चलाते रहें, इकाई अपने आप अपडेट होगा।',
+        r6_t: '1-क्लिक Marg से Tally GST मिलान', r6_d: 'CA फाइलिंग से पहले मिसिंग बिल और रकम का अंतर पकड़ें + अकाउंटेंट PDF।',
+        r7_t: 'रोज़ की उधार कॉल लिस्ट और WhatsApp रिमाइंडर', r7_d: 'पता चले आज किससे बात करनी है ताकि ओवरड्यू पैसा जल्दी आए।',
+        r8_t: 'एक्सपायरी, डेड-स्टॉक और रेट-हाइक अलर्ट', r8_d: 'फँसा पैसा पकड़ें, सप्लायर एक्सपायरी क्लेम करें और रेट-हाइक जानें।',
+        r9_t: 'नियर-एक्सपायरी क्लियरेंस और WhatsApp पोस्टर', r9_d: 'पुराने ग्राहक ढूँढें और 1-क्लिक WhatsApp स्टेटस ऑफर पोस्टर बनाएँ।',
+        r10_t: 'WhatsApp ऑर्डर से ड्राफ्ट और Ask Ikai AI', r10_d: 'Hinglish मैसेज और हाथ से लिखी पर्ची सेकंडों में बिल ड्राफ्ट बनें।',
+        r11_t: 'मल्टी-स्टाफ लॉगिन और रोल परमिशन', r11_d: 'अकाउंटेंट, बिलिंग ऑपरेटर और ओनर के लिए अलग एक्सेस।',
+        r12_t: 'WhatsApp पर GSTIN, ड्रग लाइसेंस और शॉप GPS', r12_d: '30 सेकंड में WhatsApp पर वेरिफाइड पार्टी डॉक्यूमेंट्स लें।',
+        r13_t: '1-क्लिक ई-इनवॉइस (IRN + QR) और ई-वे बिल', r13_d: '₹50,000+ बिल या ₹5 करोड़+ टर्नओवर फर्मों के लिए।',
+        opt_lbl: 'वैकल्पिक',
+        foot_note: '*₹399/माह सालाना (₹4,788/वर्ष, ₹1,200 बचत) या ₹499/माह मासिक प्रति ब्रांच। पहले 2 महीने का इकाई Pro अपने आप शामिल है।'
+      }
+    };
+
+    function renderPrice() {
+      const d = D[lang] || D.en;
+      document.getElementById('bill-monthly').classList.toggle('active', cycle === 'monthly');
+      document.getElementById('bill-annual').classList.toggle('active', cycle === 'annual');
+      document.getElementById('pro-amt').textContent = cycle === 'annual' ? '₹399' : '₹499';
+      document.getElementById('pro-sub').textContent = cycle === 'annual' ? d.pro_yr_sub : d.pro_mo_sub;
+    }
+
+    function setCycle(c) {
+      cycle = c === 'monthly' ? 'monthly' : 'annual';
+      renderPrice();
+    }
+
+    function setLang(l) {
+      lang = D[l] ? l : 'en';
+      ['en', 'hi', 'hi-dev'].forEach(k => {
+        const el = document.getElementById('lang-' + k);
+        if (el) el.classList.toggle('active', k === lang);
+      });
+      const d = D[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (d[k]) el.innerHTML = d[k];
+      });
+      renderPrice();
+      try { localStorage.setItem('ikai_lang', lang); } catch (_) {}
+    }
+
+    try {
+      const saved = localStorage.getItem('ikai_lang');
+      if (saved && D[saved]) setLang(saved);
+    } catch (_) {}
+  </script>
+</body>
+</html>
