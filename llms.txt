@@ -8,7 +8,7 @@
 - Windows Desktop App (All-in-One Installer): https://app.getikai.com/downloads/Ikai-Setup.exe
 - Android App (Google Play): https://play.google.com/store/apps/details?id=com.ikai.ai
 - Help Center: https://support.getikai.com/ (Full AI-readable docs: https://getikai.com/llms-full.txt)
-- Pricing: https://getikai.com/pricing/ (2-month / 60-day free trial of Ikai Pro, then Pro at ₹499/month or ₹399/month annual per branch, or automatic fallback to Base plan free forever; optional E-Invoice & E-Way Bill add-on at +₹299/month)
+- Pricing: https://getikai.com/pricing/ (Base plan ₹0 forever with 2 months of Ikai Pro included automatically; Ikai Pro ₹399/month annual or ₹499/month per branch; optional E-Invoice & E-Way Bill add-on at +₹299/month)
 - Support Email: support@getikai.com
 - Support WhatsApp: +91 78388 54327 (https://wa.me/917838854327)
 
