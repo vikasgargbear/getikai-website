@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://getikai.com/">
   <meta property="og:title" content="Ikai | Real-Time Operations &amp; WhatsApp Desk for Bharat's Distributors">
-  <meta property="og:description" content="Keep Marg or Tally. Recover overdue cash, catch expiry &amp; rate leaks, and reconcile GST in 1 click. 2-month free Pro trial, then Pro from ₹399/mo or Base free forever.">
+  <meta property="og:description" content="Keep Marg or Tally. Recover overdue cash, catch expiry &amp; rate leaks, and reconcile GST in 1 click. Free forever Base plan with 2 months of Pro included automatically.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -506,15 +506,132 @@
 
     /* Pricing + Direct Sign-Up */
     .pricing-sec {
-      background: var(--surface);
+      background: var(--stone);
       padding: 84px 0;
       border-bottom: 1px solid var(--line);
     }
-    .pricing-grid {
+    .pricing-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .pricing-head .sec-sub { margin-bottom: 0; }
+    .tier-cards {
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 32px;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
       align-items: stretch;
+      margin-bottom: 24px;
+    }
+    .tier-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .tier-card.pro {
+      border: 2px solid var(--ikai-navy);
+      box-shadow: 0 12px 32px rgba(40, 60, 129, 0.08);
+    }
+    .tier-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tier-name {
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .tier-badge.pro {
+      background: var(--ikai-navy-soft);
+      color: var(--ikai-navy);
+    }
+    .tier-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .tier-price {
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+    .tier-card.pro .tier-price { color: var(--ikai-navy); }
+    .tier-unit { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .tier-sub { font-size: 13px; color: var(--ink-2); margin-bottom: 18px; }
+    .tier-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .tier-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .tier-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 800;
+      color: #15803d;
+    }
+    .tier-card.pro .tier-list li::before { color: var(--ikai-navy); }
+    .tier-addon {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--stone);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .zero-harm-band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 22px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: #1e3a8a;
+    }
+    @media (max-width: 780px) {
+      .zero-harm-band { flex-direction: column; align-items: flex-start; }
     }
     .plan-card {
       border: 1px solid var(--line);
@@ -814,7 +931,7 @@
 
     @media (max-width: 960px) {
       .hero { min-height: auto; display: block; padding: 44px 0 56px; }
-      .hero-grid, .steps-grid, .cap-grid, .wt-grid, .apps-grid, .pricing-grid, .faq-split, .foot-cols { grid-template-columns: 1fr; }
+      .hero-grid, .steps-grid, .cap-grid, .wt-grid, .apps-grid, .pricing-grid, .tier-cards, .faq-split, .foot-cols { grid-template-columns: 1fr; }
       .hero-grid, .wt-grid, .faq-split { gap: 36px; }
       .nav-mid, .nav-login { display: none; }
       .steps-sec, .cap-sec, .walkthrough, .apps-sec, .pricing-sec, .faq-sec { padding: 56px 0; }
@@ -870,7 +987,7 @@
       <nav class="nav-mid" aria-label="Primary">
         <a href="#features" data-i18n="nav_features">Features</a>
         <a href="#product" data-i18n="nav_product">Demos</a>
-        <a href="#signup" data-i18n="nav_pricing">Pricing</a>
+        <a href="/pricing/" data-i18n="nav_pricing">Pricing</a>
         <a href="/support/" data-i18n="nav_support">Support</a>
       </nav>
 
@@ -894,7 +1011,7 @@
           <p class="hero-lead" data-i18n="hero_sub">Keep Marg or Tally, or run your entire billing, stock, and accounting on Ikai ERP. Your choice. Recover payments faster, reconcile books in one click, and send bills on WhatsApp.</p>
 
           <div class="hero-actions">
-            <button type="button" class="btn btn-white" onclick="openTrialModal()" data-i18n="hero_cta_1">Start 2-month free Pro trial →</button>
+            <button type="button" class="btn btn-white" onclick="openTrialModal()" data-i18n="hero_cta_1">Start free (2 months Pro included) →</button>
             <a class="btn btn-outline-light" href="https://app.getikai.com/downloads/Ikai-Setup.exe" data-i18n="hero_dl">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg>
               <span>Download Windows App</span>
@@ -942,7 +1059,7 @@
           <div class="step-item">
             <div class="step-num">1</div>
             <h3 data-i18n="st_1_h">Quick Sign-Up</h3>
-            <p data-i18n="st_1_p">Share your firm name, city, and WhatsApp number. Start your 2-month free Pro trial with zero advance payment.</p>
+            <p data-i18n="st_1_p">Share your firm name, city, and WhatsApp number. Start free on Base with 2 months of Pro included automatically.</p>
           </div>
           <div class="step-item">
             <div class="step-num">2</div>
@@ -1077,127 +1194,80 @@
     <!-- PRICING + DIRECT SIGN-UP -->
     <section id="signup" class="pricing-sec">
       <div class="wrap">
-        <h2 class="sec-title" data-i18n="pr_h2">Simple pricing. Zero risk.</h2>
-        <p class="sec-sub" data-i18n="pr_sub">Try Ikai Pro free for 2 full months on your real data. After 60 days, continue on Pro or keep Base free forever.</p>
-
-        <div class="pricing-grid">
-          <div class="plan-card">
-            <div>
-              <div class="billing-toggle" role="group" aria-label="Billing cycle">
-                <button type="button" class="billing-btn" id="bill-monthly" onclick="setBillingCycle('monthly')" data-i18n="bill_mo">Monthly</button>
-                <button type="button" class="billing-btn active" id="bill-annual" onclick="setBillingCycle('annual')">
-                  <span data-i18n="bill_yr">Annual</span>
-                  <span class="save-pill" data-i18n="bill_save">Save 20%</span>
-                </button>
-              </div>
-              <div class="plan-phases">
-                <div class="phase first">
-                  <div class="phase-lbl" data-i18n="ph1_lbl">FIRST 2 MONTHS (PRO)</div>
-                  <div class="phase-amt">₹0</div>
-                  <div class="phase-sub" data-i18n="ph1_sub">Full Pro access on your real data</div>
-                </div>
-                <div class="phase">
-                  <div class="phase-lbl" data-i18n="ph2_lbl">MONTH 3 ONWARDS</div>
-                  <div class="phase-amt" id="plan-price-amt">₹16 <small data-i18n="ph2_unit">/ day</small></div>
-                  <div class="phase-sub" id="plan-price-sub" data-i18n="ph2_sub">₹499/mo Pro · Or Base Plan (₹0 forever)</div>
-                </div>
-              </div>
-
-              <div class="inc-heading" data-i18n="inc_head">INCLUDED IN YOUR 2-MONTH PRO TRIAL</div>
-              <ul class="inc-grid">
-                <li data-i18n="inc_1">Base Free Forever: GST billing, batch stock, ledger &amp; WhatsApp PDFs</li>
-                <li data-i18n="inc_2">Automatic Marg &amp; Tally sync (15-min) with zero switching pain</li>
-                <li data-i18n="inc_3">1-Click Marg to Tally GST reconciliation &amp; Accountant PDF</li>
-                <li data-i18n="inc_4">Ctrl+P Print-to-WhatsApp bill printer (₹0 cost)</li>
-                <li data-i18n="inc_5">Daily collections queue to recover overdue udhaar faster</li>
-                <li data-i18n="inc_6">Stock Intelligence: dead stock, expiry claims &amp; rate-hike alerts</li>
-                <li data-i18n="inc_7">Near-expiry (&lt;90 days) clearance &amp; WhatsApp status posters</li>
-                <li data-i18n="inc_8">In-WhatsApp GSTIN, DL &amp; shop GPS KYC</li>
-              </ul>
-              <div style="margin-top:14px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:13px;color:#334155;" data-i18n="pr_addon">
-                <strong>Optional Add-on (+₹299/mo):</strong> 1-click E-Invoice (IRN + Signed QR) &amp; E-Way Bill automation for bills above ₹50,000 or ₹5 Cr+ firms.
-              </div>
-            </div>
-
-            <div class="plan-guarantee" data-i18n="pr_guar">No advance payment, no credit card, and zero lock-in. After 2 months, upgrade to Pro or automatically fall back to Base (GST billing, stock, ledger &amp; WhatsApp PDFs) free forever.</div>
+        <div class="pricing-head">
+          <div>
+            <h2 class="sec-title" data-i18n="pr_h2">Free forever to start. 2 months of Pro included automatically.</h2>
+            <p class="sec-sub" data-i18n="pr_sub">Try everything on your real counter with zero risk. After 60 days, upgrade only if Ikai saves you money, or keep Base free forever.</p>
           </div>
-
-          <div class="signup-card">
-            <form id="trial-form" onsubmit="handleSignup(event, 'inline')">
-              <div class="step-dots"><span id="f-step-label">Step 1 of 2</span><div class="step-bar"><div class="step-bar-fill" id="f-step-fill"></div></div></div>
-              <h3 data-i18n="form_h3">Start your 2-month free Pro trial</h3>
-              <p class="form-sub" data-i18n="form_sub">Share your firm details and we will activate your trial in 30 minutes.</p>
-
-              <div id="f-step-1">
-                <div class="field">
-                  <label for="f-firm" data-i18n="lbl_firm">Distributor / Firm Name</label>
-                  <input id="f-firm" name="firm" type="text" required placeholder="e.g. Shree Balaji Pharma">
-                </div>
-                <div class="field-row">
-                  <div class="field">
-                    <label for="f-phone" data-i18n="lbl_phone">WhatsApp Number</label>
-                    <input id="f-phone" name="phone" type="tel" required pattern="[0-9+\-\s]{10,15}" placeholder="10-digit WhatsApp no.">
-                  </div>
-                  <div class="field">
-                    <label for="f-email" data-i18n="lbl_email">Business Email</label>
-                    <input id="f-email" name="email" type="email" required placeholder="you@firm.com">
-                  </div>
-                </div>
-                <button type="button" class="btn btn-primary" style="width:100%;margin-top:4px;" onclick="nextSignupStep('f')">Continue →</button>
-              </div>
-
-              <div id="f-step-2" style="display:none;">
-                <div class="field-row">
-                  <div class="field">
-                    <label for="f-name" data-i18n="lbl_name">Your Name</label>
-                    <input id="f-name" name="name" type="text" required placeholder="e.g. Rajesh Gupta">
-                  </div>
-                  <div class="field">
-                    <label for="f-city" data-i18n="lbl_city">City</label>
-                    <input id="f-city" name="city" type="text" required placeholder="e.g. Jaipur">
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="f-erp" data-i18n="lbl_erp">Billing Software</label>
-                  <select id="f-erp" name="software" onchange="toggleOtherErp('f')">
-                    <option value="Marg">Marg ERP</option>
-                    <option value="Tally">Tally</option>
-                    <option value="Both Marg & Tally">Both Marg &amp; Tally</option>
-                    <option value="New to ERP">Starting fresh on Ikai ERP</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-                <div class="field" id="f-erp-other-wrap" style="display:none;">
-                  <label for="f-erp-other" data-i18n="lbl_erp_other">Which billing software?</label>
-                  <input id="f-erp-other" name="software_other" type="text" placeholder="e.g. Busy, Vyapar, Logic ERP">
-                </div>
-                <div class="field">
-                  <label for="f-heard" data-i18n="lbl_heard">How did you hear about us? (optional)</label>
-                  <select id="f-heard" name="heard_from">
-                    <option value="">Select an option</option>
-                    <option value="WhatsApp">WhatsApp</option>
-                    <option value="Friend / Fellow Distributor">Friend / Fellow Distributor</option>
-                    <option value="Instagram">Instagram</option>
-                    <option value="YouTube">YouTube</option>
-                    <option value="Google Search">Google Search</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-                <div style="display:flex;gap:8px;margin-top:4px;">
-                  <button type="button" class="btn btn-secondary" onclick="prevSignupStep('f')">← Back</button>
-                  <button type="submit" class="btn btn-primary" id="submit-btn" style="flex:1;" data-i18n="form_btn">Start 2-month free Pro trial →</button>
-                </div>
-              </div>
-              <div class="form-fine" data-i18n="form_fine">₹0 for 2 months · Free Base plan forever · Pro from ₹399/mo</div>
-            </form>
-
-            <div class="form-success" id="form-success">
-              <h4 data-i18n="ok_h4">Your 2-month free Pro trial is ready</h4>
-              <p data-i18n="ok_p">Download Ikai for your device below — our team will also message you on WhatsApp shortly to help connect Marg or Tally.</p>
-              <div id="inline-device-cta" style="margin-top:16px;display:flex;flex-direction:column;gap:8px;align-items:center;"></div>
-            </div>
+          <div class="billing-toggle" role="group" aria-label="Billing cycle" style="margin-bottom:0;">
+            <button type="button" class="billing-btn" id="bill-monthly" onclick="setBillingCycle('monthly')" data-i18n="bill_mo">Monthly</button>
+            <button type="button" class="billing-btn active" id="bill-annual" onclick="setBillingCycle('annual')">
+              <span data-i18n="bill_yr">Annual</span>
+              <span class="save-pill" data-i18n="bill_save">Save 20%</span>
+            </button>
           </div>
         </div>
+
+        <div class="tier-cards">
+          <!-- CARD 1: BASE FREE FOREVER -->
+          <div class="tier-card">
+            <div>
+              <div class="tier-top">
+                <span class="tier-name" data-i18n="base_name">Base Plan</span>
+                <span class="tier-badge" data-i18n="base_badge">FREE FOREVER</span>
+              </div>
+              <div class="tier-price-row">
+                <span class="tier-price">₹0</span>
+                <span class="tier-unit" data-i18n="base_unit">/ forever</span>
+              </div>
+              <p class="tier-sub" data-i18n="base_sub">No card · No expiry · Unlimited GST bills &amp; party khata</p>
+              <ul class="tier-list">
+                <li data-i18n="base_1">GST billing with Batch, Expiry &amp; HSN</li>
+                <li data-i18n="base_2">Live stock &amp; expiry tracking</li>
+                <li data-i18n="base_3">Party khata &amp; PDF statements</li>
+                <li data-i18n="base_4">Ctrl+P WhatsApp bills (₹0 cost)</li>
+                <li data-i18n="base_5">100% private data (Web &amp; Android)</li>
+              </ul>
+            </div>
+            <button type="button" onclick="openTrialModal()" class="btn btn-secondary" style="width:100%;justify-content:center;" data-i18n="base_cta">Start free with Base →</button>
+          </div>
+
+          <!-- CARD 2: IKAI PRO (2 MONTHS INCLUDED AUTOMATICALLY) -->
+          <div class="tier-card pro">
+            <div>
+              <div class="tier-top">
+                <span class="tier-name" data-i18n="pro_name">Ikai Pro</span>
+                <span class="tier-badge pro" data-i18n="pro_badge">2 MONTHS INCLUDED AUTOMATICALLY</span>
+              </div>
+              <div class="tier-price-row">
+                <span class="tier-price" id="plan-price-amt">₹399</span>
+                <span class="tier-unit" data-i18n="ph2_unit">/ month</span>
+              </div>
+              <p class="tier-sub" id="plan-price-sub" data-i18n="ph2_yr_sub">First 2 months included automatically · Then ₹13/day billed annually (Save ₹1,200/yr)</p>
+              <ul class="tier-list">
+                <li data-i18n="inc_1"><strong>Everything in Base, plus:</strong></li>
+                <li data-i18n="inc_2">Auto-sync Marg &amp; Tally (every 15 min)</li>
+                <li data-i18n="inc_3">1-click Marg to Tally GST matching</li>
+                <li data-i18n="inc_5">Daily udhaar call list &amp; WhatsApp nudges</li>
+                <li data-i18n="inc_6">Expiry, dead-stock &amp; rate-hike alerts</li>
+                <li data-i18n="inc_7">1-click WhatsApp posters for near-expiry stock</li>
+                <li data-i18n="inc_8">Staff logins + WhatsApp GSTIN/DL KYC</li>
+              </ul>
+              <div class="tier-addon" data-i18n="pr_addon">
+                <strong>Optional add-on (+₹299/mo):</strong> 1-click E-Invoice (IRN + QR) &amp; E-Way Bill.
+              </div>
+            </div>
+            <button type="button" onclick="openTrialModal()" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="pro_cta">Start free (2 months Pro included) →</button>
+          </div>
+        </div>
+
+        <div class="zero-harm-band">
+          <span data-i18n="pr_guar"><strong>One recovered expiry claim or overdue bill pays for the whole year.</strong> Keep Marg or Tally running untouched, zero card needed, and Base stays free forever.</span>
+          <a href="/pricing/" style="font-weight:700;color:var(--ikai-navy);white-space:nowrap;text-decoration:none;flex-shrink:0;" data-i18n="pr_compare">See full feature comparison →</a>
+        </div>
+        <p style="font-size:12px;color:var(--muted);text-align:center;margin:0;" data-i18n="pr_usage_note">
+          *24-hour customer WhatsApp replies &amp; Ctrl+P sharing are ₹0. Business-initiated Meta WhatsApp templates/broadcasts and high-volume E-Invoice/E-Way API usage are billed at actual Meta/GSP rates.
+        </p>
       </div>
     </section>
 
@@ -1206,7 +1276,7 @@
       <div class="wrap faq-split">
         <div>
           <h2 class="sec-title" data-i18n="faq_h2">Common questions</h2>
-          <p style="font-size:15px;color:var(--ink-2);" data-i18n="faq_sub">Straight answers before you start your 2-month free Pro trial.</p>
+          <p style="font-size:15px;color:var(--ink-2);" data-i18n="faq_sub">Straight answers before you start free on Ikai.</p>
         </div>
         <div class="faq-list">
           <details class="faq" open>
@@ -1250,7 +1320,7 @@
       <button type="button" class="modal-close" onclick="closeTrialModal()" aria-label="Close">✕</button>
       <form id="modal-trial-form" onsubmit="handleSignup(event, 'modal')">
         <div class="step-dots"><span id="m-step-label">Step 1 of 2</span><div class="step-bar"><div class="step-bar-fill" id="m-step-fill"></div></div></div>
-        <h3 id="modal-title" style="font-size:20px;font-weight:700;margin-bottom:4px;" data-i18n="form_h3">Start your 2-month free Pro trial</h3>
+        <h3 id="modal-title" style="font-size:20px;font-weight:700;margin-bottom:4px;" data-i18n="form_h3">Start free (2 months Pro included)</h3>
         <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:20px;" data-i18n="form_sub">Share your firm details and we will activate your trial in 30 minutes.</p>
 
         <div id="m-step-1">
@@ -1310,14 +1380,14 @@
           </div>
           <div style="display:flex;gap:8px;margin-top:4px;">
             <button type="button" class="btn btn-secondary" onclick="prevSignupStep('m')">← Back</button>
-            <button type="submit" class="btn btn-primary" style="flex:1;" data-i18n="form_btn">Start 2-month free Pro trial →</button>
+            <button type="submit" class="btn btn-primary" style="flex:1;" data-i18n="form_btn">Start free →</button>
           </div>
         </div>
-        <div class="form-fine" data-i18n="form_fine">₹0 for 2 months · Free Base plan forever · Pro from ₹399/mo</div>
+        <div class="form-fine" data-i18n="form_fine">Base free forever · 2 months Pro included · Zero card needed</div>
       </form>
 
       <div class="form-success" id="modal-form-success">
-        <h4 data-i18n="ok_h4">Your 2-month free Pro trial is ready</h4>
+        <h4 data-i18n="ok_h4">Your Ikai account is ready</h4>
         <p data-i18n="ok_p">Download Ikai for your device below — our team will also message you on WhatsApp shortly to help connect Marg or Tally.</p>
         <div id="modal-device-cta" style="margin-top:16px;display:flex;flex-direction:column;gap:8px;align-items:center;"></div>
       </div>
@@ -1384,14 +1454,14 @@
         nav_how: 'How it works', nav_features: 'Features', nav_product: 'Demos', nav_download: 'Download App', nav_pricing: 'Pricing', nav_support: 'Support', nav_login: 'Sign in', nav_cta: 'Try for free',
         hero_h1: 'Real-time operations for Bharat\'s distributors.',
         hero_sub: 'Keep Marg or Tally, or run your entire billing, stock, and accounting on Ikai ERP. Your choice. Recover payments faster, reconcile books in one click, and send bills on WhatsApp.',
-        hero_cta_1: 'Start 2-month free Pro trial →',
+        hero_cta_1: 'Start free (2 months Pro included) →',
         hero_dl: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg><span>Download Windows App</span>',
-        hero_fine: '₹0 for 2 months (Pro) · Base plan <strong>free forever</strong> · Pro from ₹13/day',
+        hero_fine: 'Base plan <strong>free forever</strong> · 2 months of Pro included · Pro from ₹13/day',
         hero_cap: 'Tap screen to play · WhatsApp order & ledger demo',
 
         st_h2: 'Get started in under 10 minutes.',
         st_sub: 'No ERP migration headaches. Your billing operator and accountant keep working exactly as they do today.',
-        st_1_h: 'Quick Sign-Up', st_1_p: 'Share your firm name, city, and WhatsApp number. Start your 2-month free Pro trial with zero advance payment.',
+        st_1_h: 'Quick Sign-Up', st_1_p: 'Share your firm name, city, and WhatsApp number. Start free on Base with 2 months of Pro included automatically.',
         st_2_h: 'Connect Marg/Tally or Start Fresh', st_2_p: 'Sync Marg or Tally every 15 minutes with our lightweight Windows app, or switch directly to Ikai\'s full native ERP for GST billing and batch stock.',
         st_3_h: 'Run Smarter Everywhere', st_3_p: 'Open your phone for daily collections, repeat-order alerts, 1-click Marg to Tally reconciliation, and WhatsApp bill PDFs.',
 
@@ -1419,35 +1489,43 @@
         dl_web_p: 'Open Ikai on any laptop, Mac, or iPhone browser with zero installation. Full Marg to Tally reconciliation, billing, and reports.',
         dl_web_btn: 'Open Web App →',
 
-        pr_h2: 'Simple pricing. Zero risk.',
-        pr_sub: 'Try Ikai Pro free for 2 full months on your real data. After 60 days, continue on Pro or keep Base free forever.',
-        ph1_lbl: 'FIRST 2 MONTHS (PRO)', ph1_sub: 'Full Pro access on your real data',
-        ph2_lbl: 'MONTH 3 ONWARDS', ph2_unit: '/ day', ph2_sub: '₹499/mo Pro · Or Base Plan (₹0 forever)',
+        pr_h2: 'Free forever to start. 2 months of Pro included automatically.',
+        pr_sub: 'Try everything on your real counter with zero risk. After 60 days, upgrade only if Ikai saves you money, or keep Base free forever.',
+        base_name: 'Base Plan', base_badge: 'FREE FOREVER', base_unit: '/ forever',
+        base_sub: 'No card · No expiry · Unlimited GST bills & party khata',
+        base_1: 'GST billing with Batch, Expiry & HSN',
+        base_2: 'Live stock & expiry tracking',
+        base_3: 'Party khata & PDF statements',
+        base_4: 'Ctrl+P WhatsApp bills (₹0 cost)',
+        base_5: '100% private data (Web & Android)',
+        base_cta: 'Start free with Base →',
+        pro_name: 'Ikai Pro', pro_badge: '2 MONTHS INCLUDED AUTOMATICALLY', pro_cta: 'Start free (2 months Pro included) →',
+        ph2_unit: '/ month', ph2_sub: 'First 2 months included · Then ₹16/day per branch',
         bill_mo: 'Monthly', bill_yr: 'Annual', bill_save: 'Save 20%',
-        ph2_yr_amt: '₹13', ph2_yr_sub: '₹399/mo billed annually · Or Base Plan (₹0 forever)',
-        inc_head: 'INCLUDED IN YOUR 2-MONTH PRO TRIAL',
-        inc_1: 'Base Free Forever: GST billing, batch stock, ledger & WhatsApp PDFs',
-        inc_2: 'Automatic Marg & Tally sync (15-min) with zero switching pain',
-        inc_3: '1-Click Marg to Tally GST reconciliation & Accountant PDF',
-        inc_4: 'Ctrl+P Print-to-WhatsApp bill printer (₹0 cost)',
-        inc_5: 'Daily collections queue to recover overdue udhaar faster',
-        inc_6: 'Stock Intelligence: dead stock, expiry claims & rate-hike alerts',
-        inc_7: 'Near-expiry (<90 days) clearance & WhatsApp status posters',
-        inc_8: 'In-WhatsApp GSTIN, DL & shop GPS KYC',
-        pr_guar: 'No advance payment, no credit card, and zero lock-in. After 2 months, upgrade to Pro or automatically fall back to Base (GST billing, stock, ledger & WhatsApp PDFs) free forever.',
-        pr_addon: 'Optional Add-on (+₹299/mo): 1-click E-Invoice (IRN + Signed QR) & E-Way Bill automation for bills above ₹50,000 or ₹5 Cr+ firms.',
+        ph2_yr_amt: '₹399', ph2_yr_sub: 'First 2 months included · Then ₹13/day billed annually',
+        inc_1: '<strong>Everything in Base, plus:</strong>',
+        inc_2: 'Auto-sync Marg & Tally (every 15 min)',
+        inc_3: '1-click Marg to Tally GST matching',
+        inc_5: 'Daily udhaar call list & WhatsApp nudges',
+        inc_6: 'Expiry, dead-stock & rate-hike alerts',
+        inc_7: '1-click WhatsApp posters for near-expiry stock',
+        inc_8: 'Staff logins + WhatsApp GSTIN/DL KYC',
+        pr_guar: '<strong>One recovered expiry claim or overdue bill pays for the whole year.</strong> Keep Marg or Tally running untouched, zero card needed, and Base stays free forever.',
+        pr_compare: 'See full feature comparison →',
+        pr_usage_note: '*24-hour customer WhatsApp replies & Ctrl+P sharing are ₹0. Business-initiated Meta WhatsApp templates/broadcasts and high-volume E-Invoice/E-Way API usage are billed at actual Meta/GSP rates.',
+        pr_addon: '<strong>Optional add-on (+₹299/mo):</strong> 1-click E-Invoice (IRN + QR) & E-Way Bill.',
 
-        form_h3: 'Start your 2-month free Pro trial',
-        form_sub: 'Share your firm details and we will activate your trial in 30 minutes.',
+        form_h3: 'Start free (2 months Pro included)',
+        form_sub: 'Share your firm details and we will activate your account in 30 minutes.',
         lbl_firm: 'Distributor / Firm Name', lbl_name: 'Your Name', lbl_phone: 'WhatsApp Number', lbl_city: 'City', lbl_erp: 'Billing Software', lbl_erp_other: 'Which billing software?', lbl_heard: 'How did you hear about us? (optional)',
         lbl_disc: 'Where did you hear about Ikai? (optional)',
-        form_btn: 'Start 2-month free Pro trial →',
-        form_fine: '₹0 for 2 months · Free Base plan forever · Pro from ₹399/mo',
-        ok_h4: 'Trial request received',
-        ok_p: 'Thank you. Our team will message you on WhatsApp shortly to connect your billing software and activate your 2-month free Pro trial.',
+        form_btn: 'Start free →',
+        form_fine: 'Base free forever · 2 months Pro included · Zero card needed',
+        ok_h4: 'Your Ikai account is ready',
+        ok_p: 'Thank you. Our team will message you on WhatsApp shortly to connect your billing software and activate your account (with 2 months of Pro included).',
 
         faq_h2: 'Common questions',
-        faq_sub: 'Straight answers before you start your 2-month free Pro trial.',
+        faq_sub: 'Straight answers before you start free on Ikai.',
         faq_1_q: 'Do I have to replace Marg or Tally?',
         faq_1_a: 'Your choice. Keep using Marg or Tally while Ikai syncs in the background, or move your complete GST billing, batch inventory, and accounting onto Ikai\'s native ERP whenever you are ready.',
         faq_2_q: 'Is there any advance fee, card, or annual lock-in?',
@@ -1466,14 +1544,14 @@
         nav_how: 'Kaise shuru karein', nav_features: 'Features', nav_product: 'Demos', nav_download: 'Download App', nav_pricing: 'Pricing', nav_support: 'Support', nav_login: 'Sign in', nav_cta: 'Try for free',
         hero_h1: 'Bharat ke distributors ke liye real-time operations.',
         hero_sub: 'Marg ya Tally chalayein, ya poora billing, stock aur accounting Ikai ERP par shift karein. Aapki marzi. Collections tez karein aur WhatsApp par bills bhejein.',
-        hero_cta_1: '2-mahine free Pro trial shuru karein →',
+        hero_cta_1: 'Free shuru karein (2 mahine Pro shamil) →',
         hero_dl: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg><span>Windows App Download</span>',
-        hero_fine: '2 mahine Pro ₹0 · Base plan <strong>hamesha free</strong> · Pro ₹13/din se',
+        hero_fine: 'Base plan <strong>hamesha free</strong> · 2 mahine Pro shamil · Pro ₹13/din se',
         hero_cap: 'Play karne ke liye tap karein · WhatsApp order & ledger demo',
 
         st_h2: '10 minute se kam mein shuru karein.',
         st_sub: 'ERP badalne ki koi jhanjhat nahi. Aapka billing operator aur accountant wahi kaam karte rahenge.',
-        st_1_h: 'Quick Sign-Up', st_1_p: 'Firm ka naam, shehar aur WhatsApp number dein. ₹0 advance ke saath 2-mahine ka free Pro trial shuru karein.',
+        st_1_h: 'Quick Sign-Up', st_1_p: 'Firm ka naam, shehar aur WhatsApp number dein. Base par free shuru karein, 2 mahine ka Pro apne aap shamil hai.',
         st_2_h: 'Marg/Tally Jodein ya Fresh Shuru Karein', st_2_p: 'Windows app se har 15 min Marg/Tally sync karein, ya seedha Ikai ke full native ERP par GST billing aur stock chalayein.',
         st_3_h: 'Har Jagah Smart Control', st_3_p: 'Phone par roz ki collections, repeat-order alerts, 1-click Marg to Tally milan aur WhatsApp bill PDFs chalayein.',
 
@@ -1501,35 +1579,43 @@
         dl_web_p: 'Kisi bhi laptop, Mac ya iPhone browser par bina install kiye Ikai chalayein. Poora Marg-Tally milan aur reports.',
         dl_web_btn: 'Web App Kholein →',
 
-        pr_h2: 'Simple pricing. Zero risk.',
-        pr_sub: 'Poore 2 mahine Ikai Pro free chalayein. 60 din baad Pro continue karein ya Base plan hamesha free rakhein.',
-        ph1_lbl: 'PEHLE 2 MAHINE (PRO)', ph1_sub: 'Aapke real data par full Pro access',
-        ph2_lbl: '3RD MONTH SE', ph2_unit: '/ din', ph2_sub: '₹499/mahina Pro · Ya Base Plan (₹0 hamesha)',
+        pr_h2: 'Hamesha free shuru karein. 2 mahine ka Pro apne aap shamil hai.',
+        pr_sub: 'Bina kisi risk ke apne asli counter par chala kar dekhein. 60 din baad paisa tabhi dein jab fayda dikhe, warna Base plan hamesha free rahega.',
+        base_name: 'Base Plan', base_badge: 'HAMESHA FREE', base_unit: '/ hamesha',
+        base_sub: 'Koi card nahi · Koi expiry nahi · Unlimited GST bills & party khata',
+        base_1: 'Batch, Expiry & HSN ke saath GST billing',
+        base_2: 'Live stock aur expiry tracking',
+        base_3: 'Party khata aur PDF statements',
+        base_4: 'Ctrl+P WhatsApp bills (₹0 kharch)',
+        base_5: '100% private data (Web aur Android)',
+        base_cta: 'Base ke saath free shuru karein →',
+        pro_name: 'Ikai Pro', pro_badge: '2 MAHINE APNE AAP SHAMIL', pro_cta: 'Free shuru karein (2 mahine Pro shamil) →',
+        ph2_unit: '/ mahina', ph2_sub: 'Pehle 2 mahine shamil · Phir ₹16/din per branch',
         bill_mo: 'Monthly', bill_yr: 'Annual', bill_save: '20% Bachat',
-        ph2_yr_amt: '₹13', ph2_yr_sub: '₹399/mahina salana · Ya Base Plan (₹0 hamesha)',
-        inc_head: '2-MAHINE PRO TRIAL MEIN SAB SHAMIL',
-        inc_1: 'Base Hamesha Free: GST billing, stock, khata aur WhatsApp PDFs',
-        inc_2: 'Automatic Marg aur Tally sync (har 15 min), bina software badle',
-        inc_3: '1-Click Marg to Tally GST milan & Accountant PDF',
-        inc_4: 'Ctrl+P Print-to-WhatsApp bill printer (₹0 cost)',
-        inc_5: 'Roz ki collections queue, overdue udhaar jaldi wapas paayein',
-        inc_6: 'Stock Intelligence: dead stock, expiry claim & rate-hike alerts',
-        inc_7: 'Near-expiry (<90 din) offers aur WhatsApp status posters',
-        inc_8: 'WhatsApp ke andar GSTIN, DL aur GPS KYC',
-        pr_guar: 'Koi advance nahi, koi card nahi, koi lock-in nahi. 2 mahine baad Pro lein ya automatically Base plan (GST billing, stock, khata, WhatsApp PDF) hamesha free chalayein.',
-        pr_addon: 'Optional Add-on (+₹299/mo): ₹50,000+ bills ke liye 1-click E-Way Bill aur ₹5 Cr+ firms ke liye E-Invoice (IRN + QR) automation.',
+        ph2_yr_amt: '₹399', ph2_yr_sub: 'Pehle 2 mahine shamil · Phir ₹13/din salana',
+        inc_1: '<strong>Base ka sab kuch, plus:</strong>',
+        inc_2: 'Marg & Tally auto-sync (har 15 min)',
+        inc_3: '1-click Marg to Tally GST milan',
+        inc_5: 'Daily udhaar call list & WhatsApp reminders',
+        inc_6: 'Expiry, dead-stock & rate-hike alerts',
+        inc_7: 'Near-expiry stock ke 1-click WhatsApp posters',
+        inc_8: 'Staff logins + WhatsApp GSTIN/DL KYC',
+        pr_guar: '<strong>Ek expiry claim ya overdue bill se poore saal ki fees vasool.</strong> Marg ya Tally bina chhode chalaayein, koi card nahi, aur Base hamesha free rahega.',
+        pr_compare: 'Poora feature comparison dekhein →',
+        pr_usage_note: '*24-hour window replies aur Ctrl+P sharing ₹0 hain. Business-initiated Meta WhatsApp broadcasts/templates aur high-volume E-Invoice/E-Way API usage actual Meta/GSP rates par alag se bill hota hai.',
+        pr_addon: '<strong>Optional add-on (+₹299/mo):</strong> 1-click E-Invoice (IRN + QR) & E-Way Bill.',
 
-        form_h3: 'Apna 2-month free Pro trial shuru karein',
-        form_sub: 'Firm ki details bharein aur 30 minute mein trial activate ho jaayega.',
+        form_h3: 'Free shuru karein (2 mahine Pro shamil)',
+        form_sub: 'Firm ki details bharein aur 30 minute mein account activate ho jaayega.',
         lbl_firm: 'Distributor / Firm ka Naam', lbl_name: 'Aapka Naam', lbl_phone: 'WhatsApp Number', lbl_city: 'Shehar (City)', lbl_erp: 'Billing Software', lbl_erp_other: 'Kaunsa billing software?', lbl_heard: 'Ikai ke baare mein kaise pata chala? (optional)',
         lbl_disc: 'Ikai ke baare mein kahan se pata chala? (optional)',
-        form_btn: '2-mahine free Pro trial shuru karein →',
-        form_fine: '2 mahine ₹0 · Base plan hamesha free · Pro ₹399/mo se',
-        ok_h4: 'Trial request mil gayi hai',
-        ok_p: 'Dhanyavaad. Hamari team jald hi aapke WhatsApp par sampark karke aapka 2-month free Pro trial activate kar degi.',
+        form_btn: 'Free shuru karein →',
+        form_fine: 'Base hamesha free · 2 mahine Pro shamil · Koi card nahi',
+        ok_h4: 'Aapka Ikai account ready hai',
+        ok_p: 'Dhanyavaad. Hamari team jald hi aapke WhatsApp par sampark karke aapka account activate kar degi (2 mahine Pro shamil).',
 
         faq_h2: 'Common sawaal',
-        faq_sub: '2-month free Pro trial shuru karne se pehle seedhe jawaab.',
+        faq_sub: 'Ikai par free shuru karne se pehle seedhe jawaab.',
         faq_1_q: 'Kya mujhe Marg ya Tally chhodna padega?',
         faq_1_a: 'Aapki marzi. Chahein toh Marg ya Tally chalate rahein aur Ikai background mein sync karega, ya jab ready hon poora GST billing, batch stock aur accounting Ikai ke native ERP par shift kar lein.',
         faq_2_q: 'Kya koi advance, card ya annual lock-in hai?',
@@ -1548,14 +1634,14 @@
         nav_how: 'कैसे शुरू करें', nav_features: 'सुविधाएँ', nav_product: 'डेमो', nav_download: 'ऐप डाउनलोड', nav_pricing: 'कीमत', nav_support: 'सपोर्ट', nav_login: 'लॉगिन', nav_cta: 'फ्री ट्राय करें',
         hero_h1: 'भारत के डिस्ट्रीब्यूटर के लिए रीयल-टाइम ऑपरेशंस।',
         hero_sub: 'Marg या Tally चलाएँ, या पूरा बिलिंग, स्टॉक और अकाउंटिंग इकाई ERP पर शिफ्ट करें। आपकी मर्ज़ी। कलेक्शन तेज़ करें और WhatsApp पर बिल भेजें।',
-        hero_cta_1: '2 महीने फ्री Pro ट्रायल शुरू करें →',
+        hero_cta_1: 'फ्री शुरू करें (2 महीने Pro शामिल) →',
         hero_dl: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg><span>Windows ऐप डाउनलोड</span>',
-        hero_fine: '2 महीने Pro ₹0 · Base प्लान <strong>हमेशा फ्री</strong> · Pro ₹13/दिन से',
+        hero_fine: 'Base प्लान <strong>हमेशा फ्री</strong> · 2 महीने Pro शामिल · Pro ₹13/दिन से',
         hero_cap: 'प्ले करने के लिए टैप करें · WhatsApp ऑर्डर व खाता डेमो',
 
         st_h2: '10 मिनट से कम में शुरुआत करें।',
         st_sub: 'ERP बदलने की कोई झंझट नहीं। आपका बिलिंग ऑपरेटर और अकाउंटेंट पहले की तरह काम करते रहेंगे।',
-        st_1_h: 'आसान साइन-अप', st_1_p: 'फर्म का नाम, शहर और WhatsApp नंबर दें। ₹0 एडवांस के साथ 2 महीने का फ्री Pro ट्रायल शुरू करें।',
+        st_1_h: 'आसान साइन-अप', st_1_p: 'फर्म का नाम, शहर और WhatsApp नंबर दें। Base पर फ्री शुरू करें, 2 महीने का Pro अपने आप शामिल है।',
         st_2_h: 'Marg/Tally जोड़ें या नया शुरू करें', st_2_p: 'Windows ऐप से हर 15 मिनट Marg/Tally सिंक करें, या सीधे इकाई के फुल नेटिव ERP पर GST बिलिंग और बैच स्टॉक चलाएँ।',
         st_3_h: 'हर जगह स्मार्ट कंट्रोल', st_3_p: 'फोन पर रोज़ का कलेक्शन, रिपीट-ऑर्डर अलर्ट, 1-क्लिक Marg से Tally मिलान और WhatsApp बिल PDF चलाएँ।',
 
@@ -1583,35 +1669,43 @@
         dl_web_p: 'किसी भी लैपटॉप, Mac या iPhone ब्राउज़र पर बिना इंस्टॉल किए इकाई चलाएँ। पूरा Marg-Tally मिलान और रिपोर्ट्स।',
         dl_web_btn: 'वेब ऐप खोलें →',
 
-        pr_h2: 'सीधी कीमत। ज़ीरो रिस्क।',
-        pr_sub: 'पूरे 2 महीने इकाई Pro फ्री चलाएँ। 60 दिन बाद Pro चुनें या Base प्लान हमेशा फ्री रखें।',
-        ph1_lbl: 'पहले 2 महीने (PRO)', ph1_sub: 'आपके असली डेटा पर फुल Pro एक्सेस',
-        ph2_lbl: 'तीसरे महीने से', ph2_unit: '/ दिन', ph2_sub: '₹499/माह Pro · या Base प्लान (₹0 हमेशा)',
+        pr_h2: 'हमेशा फ्री शुरू करें। 2 महीने का Pro अपने आप शामिल है।',
+        pr_sub: 'बिना किसी रिस्क के अपने असली काउंटर पर चलाकर देखें। 60 दिन बाद पैसे तभी दें जब फायदा दिखे, वरना Base प्लान हमेशा फ्री रहेगा।',
+        base_name: 'Base प्लान', base_badge: 'हमेशा फ्री', base_unit: '/ हमेशा',
+        base_sub: 'कोई कार्ड नहीं · कोई एक्सपायरी नहीं · अनलिमिटेड GST बिल और पार्टी खाता',
+        base_1: 'बैच, एक्सपायरी और HSN के साथ GST बिलिंग',
+        base_2: 'लाइव स्टॉक और एक्सपायरी ट्रैकिंग',
+        base_3: 'पार्टी खाता और PDF स्टेटमेंट्स',
+        base_4: 'Ctrl+P WhatsApp बिल (₹0 खर्च)',
+        base_5: '100% प्राइवेट डेटा (वेब और Android)',
+        base_cta: 'Base के साथ फ्री शुरू करें →',
+        pro_name: 'इकाई Pro', pro_badge: '2 महीने अपने आप शामिल', pro_cta: 'फ्री शुरू करें (2 महीने Pro शामिल) →',
+        ph2_unit: '/ माह', ph2_sub: 'पहले 2 महीने शामिल · फिर ₹16/दिन प्रति ब्रांच',
         bill_mo: 'मासिक', bill_yr: 'वार्षिक', bill_save: '20% बचत',
-        ph2_yr_amt: '₹13', ph2_yr_sub: '₹399/माह सालाना · या Base प्लान (₹0 हमेशा)',
-        inc_head: '2 महीने के PRO ट्रायल में सब शामिल',
-        inc_1: 'Base हमेशा फ्री: GST बिलिंग, स्टॉक, खाता और WhatsApp PDF',
-        inc_2: 'ऑटोमैटिक Marg और Tally सिंक (हर 15 मिनट), बिना सॉफ्टवेयर बदले',
-        inc_3: '1-क्लिक Marg से Tally GST मिलान और अकाउंटेंट PDF',
-        inc_4: 'Ctrl+P Print-to-WhatsApp बिल प्रिंटर (₹0 खर्च)',
-        inc_5: 'रोज़ की कलेक्शन लिस्ट, ओवरड्यू उधार जल्दी वसूलें',
-        inc_6: 'स्टॉक इंटेलिजेंस: डेड स्टॉक, एक्सपायरी क्लेम व रेट-हाइक अलर्ट',
-        inc_7: 'नियर-एक्सपायरी (<90 दिन) ऑफर और WhatsApp स्टेटस पोस्टर',
-        inc_8: 'WhatsApp के अंदर GSTIN, DL और GPS KYC',
-        pr_guar: 'कोई एडवांस नहीं, कोई कार्ड नहीं, कोई लॉक-इन नहीं। 2 महीने बाद Pro लें या ऑटोमैटिक Base प्लान (GST बिलिंग, स्टॉक, खाता, WhatsApp PDF) हमेशा फ्री चलाएँ।',
-        pr_addon: 'वैकल्पिक ऐड-ऑन (+₹299/माह): ₹50,000+ बिलों के लिए 1-क्लिक ई-वे बिल और ₹5 करोड़+ फर्मों के लिए ई-इनवॉइस (IRN + QR) ऑटोमेशन।',
+        ph2_yr_amt: '₹399', ph2_yr_sub: 'पहले 2 महीने शामिल · फिर ₹13/दिन सालाना',
+        inc_1: '<strong>Base की सभी सुविधाएँ, और साथ में:</strong>',
+        inc_2: 'Marg & Tally ऑटो-सिंक (हर 15 मिनट)',
+        inc_3: '1-क्लिक Marg से Tally GST मिलान',
+        inc_5: 'रोज़ की उधार कॉल लिस्ट और WhatsApp रिमाइंडर',
+        inc_6: 'एक्सपायरी, डेड-स्टॉक और रेट-हाइक अलर्ट',
+        inc_7: 'नियर-एक्सपायरी स्टॉक के 1-क्लिक WhatsApp पोस्टर',
+        inc_8: 'स्टाफ लॉगिन + WhatsApp GSTIN/DL KYC',
+        pr_guar: '<strong>एक एक्सपायरी क्लेम या ओवरड्यू बिल से पूरे साल की फीस वसूल।</strong> Marg या Tally बिना छोड़े चलाएँ, कोई कार्ड नहीं, और Base हमेशा फ्री रहेगा।',
+        pr_compare: 'पूरा फीचर तुलना देखें →',
+        pr_usage_note: '*24-घंटे की विंडो में रिप्लाई और Ctrl+P शेयरिंग ₹0 हैं। बिज़नेस-इनिशिएटेड Meta WhatsApp ब्रॉडकास्ट/टेम्पलेट और हाई-वॉल्यूम ई-इनवॉइस/ई-वे API उपयोग वास्तविक Meta/GSP दरों पर अलग से बिल होता है।',
+        pr_addon: '<strong>वैकल्पिक ऐड-ऑन (+₹299/माह):</strong> 1-क्लिक ई-इनवॉइस (IRN + QR) व ई-वे बिल।',
 
-        form_h3: 'अपना 2-महीने का फ्री Pro ट्रायल शुरू करें',
-        form_sub: 'फर्म की जानकारी भरें और 30 मिनट में ट्रायल चालू हो जाएगा।',
+        form_h3: 'फ्री शुरू करें (2 महीने Pro शामिल)',
+        form_sub: 'फर्म की जानकारी भरें और 30 मिनट में अकाउंट चालू हो जाएगा।',
         lbl_firm: 'डिस्ट्रीब्यूटर / फर्म का नाम', lbl_name: 'आपका नाम', lbl_phone: 'WhatsApp नंबर', lbl_city: 'शहर', lbl_erp: 'बिलिंग सॉफ्टवेयर', lbl_erp_other: 'कौन सा बिलिंग सॉफ्टवेयर?', lbl_heard: 'इकाई के बारे में कैसे पता चला? (वैकल्पिक)',
         lbl_disc: 'इकाई के बारे में कहाँ से पता चला? (वैकल्पिक)',
-        form_btn: '2 महीने फ्री Pro ट्रायल शुरू करें →',
-        form_fine: '2 महीने ₹0 · Base प्लान हमेशा फ्री · Pro ₹399/माह से',
-        ok_h4: 'ट्रायल रिक्वेस्ट मिल गई है',
-        ok_p: 'धन्यवाद। हमारी टीम जल्द ही आपके WhatsApp पर संपर्क करके आपका 2-महीने का फ्री Pro ट्रायल चालू कर देगी।',
+        form_btn: 'फ्री शुरू करें →',
+        form_fine: 'Base हमेशा फ्री · 2 महीने Pro शामिल · कोई कार्ड नहीं',
+        ok_h4: 'आपका इकाई अकाउंट तैयार है',
+        ok_p: 'धन्यवाद। हमारी टीम जल्द ही आपके WhatsApp पर संपर्क करके आपका अकाउंट चालू कर देगी (2 महीने Pro शामिल)।',
 
         faq_h2: 'आम सवाल',
-        faq_sub: '2-महीने का फ्री Pro ट्रायल शुरू करने से पहले सीधे जवाब।',
+        faq_sub: 'इकाई पर फ्री शुरू करने से पहले सीधे जवाब।',
         faq_1_q: 'क्या मुझे Marg या Tally छोड़ना पड़ेगा?',
         faq_1_a: 'आपकी मर्ज़ी। चाहें तो Marg या Tally चलाते रहें और इकाई बैकग्राउंड में सिंक करेगा, या जब तैयार हों पूरा GST बिलिंग, बैच इन्वेंटरी और अकाउंटिंग इकाई के नेटिव ERP पर शिफ्ट कर लें।',
         faq_2_q: 'क्या कोई एडवांस, कार्ड या सालाना लॉक-इन है?',
@@ -1755,11 +1849,11 @@
       if (yrBtn) yrBtn.classList.toggle('active', billingCycle === 'annual');
       if (amtEl && subEl) {
         if (billingCycle === 'annual') {
-          amtEl.innerHTML = (dict.ph2_yr_amt || '₹13') + ' <small>' + (dict.ph2_unit || '/ day') + '</small>';
-          subEl.textContent = dict.ph2_yr_sub || '₹399/month billed annually (₹4,788/yr · Save ₹1,200)';
+          amtEl.textContent = dict.ph2_yr_amt || '₹399';
+          subEl.textContent = dict.ph2_yr_sub || '₹0 for first 2 months · Then ₹13/day billed annually (Save ₹1,200/yr)';
         } else {
-          amtEl.innerHTML = '₹16 <small>' + (dict.ph2_unit || '/ day') + '</small>';
-          subEl.textContent = dict.ph2_sub || '₹499/month per branch · Less than a cup of chai';
+          amtEl.textContent = '₹499';
+          subEl.textContent = dict.ph2_sub || '₹0 for first 2 months · Then ₹16/day per branch (Cancel anytime)';
         }
       }
     }
@@ -1897,7 +1991,7 @@
 
       const target = detectDeviceTarget();
       const waText = encodeURIComponent(
-        'Hi Ikai Support, I just started my 2-month free Pro trial.\nFirm: ' + (data.firm || '') +
+        'Hi Ikai Support, I just signed up for Ikai (Base free + 2 months Pro included).\nFirm: ' + (data.firm || '') +
         '\nName: ' + (data.name || '') + '\nCity: ' + (data.city || '') + '\nSoftware: ' + (payload.billing_software || '')
       );
       const ctaEl = document.getElementById(source === 'modal' ? 'modal-device-cta' : 'inline-device-cta');
