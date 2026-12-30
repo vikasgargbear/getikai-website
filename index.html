@@ -1974,8 +1974,14 @@
         language: lang
       };
 
-      // Best-effort non-blocking lead delivery (never block user with an error popup)
+      // Best-effort non-blocking lead delivery (instant Support Inbox webhook + FormSubmit backup)
       try {
+        fetch('https://aaso-whatsapp-collections-production.up.railway.app/public/website-lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(() => {});
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 5000);
         await fetch(SIGNUP_ENDPOINT, {
