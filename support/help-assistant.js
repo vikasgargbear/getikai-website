@@ -153,23 +153,55 @@
     return div;
   }
 
+  function scoreGuide(g, words) {
+    if (!words.length) return 0;
+    const hay = [g.title, g.title_hi, g.summary, g.category, ...(g.keywords || []), ...(g.steps || []), g.tip].join(' ').toLowerCase();
+    let score = 0;
+    for (const w of words) {
+      if ((g.keywords || []).some(k => k.toLowerCase().includes(w))) score += 3;
+      else if ((g.title + ' ' + (g.title_hi || '')).toLowerCase().includes(w)) score += 2;
+      else if (hay.includes(w)) score += 1;
+    }
+    return score;
+  }
+
   function matchLocalGuide(question) {
     const words = question.toLowerCase().replace(/[^a-z0-9+ ]+/g, ' ').split(/\s+/).filter(w => w.length > 2);
     let best = null;
     let bestScore = 0;
     for (const g of getGuides()) {
-      const hay = [g.title, g.summary, ...(g.keywords || []), ...(g.steps || [])].join(' ').toLowerCase();
-      let score = 0;
-      for (const w of words) {
-        if ((g.keywords || []).some(k => k.includes(w))) score += 3;
-        else if (hay.includes(w)) score += 1;
-      }
+      const score = scoreGuide(g, words);
       if (score > bestScore) {
         bestScore = score;
         best = g;
       }
     }
     return bestScore >= 2 ? best : null;
+  }
+
+  function buildGuidesContext(question, maxChars = 4800) {
+    const words = question.toLowerCase().replace(/[^a-z0-9+ ]+/g, ' ').split(/\s+/).filter(w => w.length > 2);
+    const ranked = getGuides()
+      .map((g, idx) => ({ g, idx, score: scoreGuide(g, words) }))
+      .sort((a, b) => (b.score - a.score) || (a.idx - b.idx));
+
+    const lines = [];
+    let total = 0;
+    const FULL_COUNT = 5;
+    for (let i = 0; i < ranked.length; i++) {
+      const { g } = ranked[i];
+      const entry = i < FULL_COUNT
+        ? `${g.title} (${g.category}): ${g.summary} Steps: ${(g.steps || []).join(' | ')}${g.tip ? ' Tip: ' + g.tip : ''}`
+        : `${g.title} (${g.category}): ${g.summary}`;
+      if (total + entry.length + 1 > maxChars) {
+        const remaining = maxChars - total - 1;
+        if (remaining > 80) lines.push(entry.slice(0, remaining));
+        break;
+      }
+      lines.push(entry);
+      total += entry.length + 1;
+    }
+    return lines.join('\n');
   }
 
   window.sendQuestion = async function (event) {
@@ -191,10 +223,7 @@
       return `<br><br><a class="btn btn-primary" style="display:inline-flex;background:#15803d;color:#fff;padding:7px 12px;border-radius:8px;font-size:12.5px;text-decoration:none;margin-top:4px;" href="https://wa.me/917838854327?text=${msg}" target="_blank" rel="noopener">WhatsApp Support par baat karein →</a>`;
     };
 
-    const guidesContext = getGuides()
-      .map(g => `${g.title} (${g.category}): ${g.summary} Steps: ${(g.steps || []).join(' | ')}`)
-      .join('\n')
-      .slice(0, 4800);
+    const guidesContext = buildGuidesContext(q, 4800);
 
     if (WORKER_ENDPOINT) {
       const thinking = appendMsg('Soch raha hoon...', 'bot');

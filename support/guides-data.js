@@ -249,5 +249,165 @@ window.IKAI_GUIDES = [
       'Tap Share Receipt on WhatsApp to send instant confirmation to the party.'
     ],
     tip: 'If you still enter receipts in Tally, wait for the next 15-minute sync so you don’t double-enter the same receipt.'
+  },
+  {
+    id: 'troubleshoot-ctrl-p-printer',
+    category: 'Troubleshooting',
+    title: '“Ikai WhatsApp” printer not showing on Ctrl+P — how to fix',
+    title_hi: 'Ctrl+P dabane par “Ikai WhatsApp” printer nahi dikh raha — kaise theek karein',
+    summary: 'Quick fixes when the Ikai WhatsApp virtual printer is missing or does not open WhatsApp after printing.',
+    appHash: '#/master/data-migration?tab=sync',
+    keywords: ['printer', 'ctrl+p', 'not showing', 'missing printer', 'whatsapp printer', 'not opening', 'print issue', 'fix', 'troubleshoot'],
+    steps: [
+      'Make sure the Ikai Desktop App is installed on the same Windows PC where you run Marg, Tally, or Busy (download from app.getikai.com/downloads/Ikai-Setup.exe).',
+      'Re-run Ikai-Setup.exe and verify that "WhatsApp Bill Printer" is checked during installation — this safely repairs the printer driver without losing any data.',
+      'Check the Windows system tray (bottom-right near the clock) to confirm the Ikai icon is running and signed in.',
+      'If WhatsApp does not open automatically after printing, make sure WhatsApp Desktop or WhatsApp Web is logged in on that PC, then try Ctrl+P again.'
+    ],
+    tip: 'Do not set "Ikai WhatsApp" as your default Windows printer if you also print paper bills — pick it only when you want to send a bill on WhatsApp.'
+  },
+  {
+    id: 'troubleshoot-sync-not-updating',
+    category: 'Troubleshooting',
+    title: 'Marg or Tally data not syncing every 15 minutes — how to fix',
+    title_hi: 'Marg ya Tally ka data sync nahi ho raha — kaise theek karein',
+    summary: 'Resolve delayed sync, offline indicators, or missing recent bills from Marg ERP or TallyPrime.',
+    appHash: '#/master/data-migration?tab=sync',
+    keywords: ['sync', 'not syncing', 'offline', 'delayed', 'missing bills', 'marg sync', 'tally sync', '15 min', 'troubleshoot', 'fix'],
+    steps: [
+      'Check that your billing PC has an active internet connection and the Ikai Desktop App is running in the Windows system tray.',
+      'Open Masters & Settings → Data Sync in Ikai to check the "Last synced" timestamp and any folder warning.',
+      'If you moved your Marg or Tally company folder or started a new Financial Year folder, open the Ikai Desktop App settings and click "Change folder" to point to the active folder.',
+      'Click "Sync Now" to trigger an immediate sync. After a long offline break, give it 1–2 minutes to finish before checking recent bills.'
+    ],
+    tip: 'Tally does not need to stay open for sync to work, as long as the Windows PC is powered on and connected to the internet.'
+  },
+  {
+    id: 'troubleshoot-print-layout',
+    category: 'Troubleshooting',
+    title: 'Invoice PDF or thermal print cut off / logo missing — how to fix',
+    title_hi: 'Bill print cut ho raha hai ya logo nahi aa raha — kaise theek karein',
+    summary: 'Fix paper size mismatches (A4, A5, Thermal), cut-off margins, or missing company logos on printed bills.',
+    appHash: '#/master/company',
+    keywords: ['print', 'layout', 'cut off', 'thermal', 'a4', 'a5', 'logo', 'pdf', 'margin', 'scale', 'troubleshoot'],
+    steps: [
+      'In your browser or PDF print dialog, set Scale to "100%" (or "Fit to printable area") and set Margins to "Default" — avoid "None" or custom zoom.',
+      'Match the paper size in the printer dialog to the paper loaded in your printer (A4, A5, or Thermal 80mm / 58mm).',
+      'If your company logo is missing on invoices, open Masters & Settings → Company and re-upload a clean PNG or JPG logo (under 500 KB) and click Save.',
+      'If print preview does not load, refresh the page or download the PDF first and print from your PDF viewer.'
+    ],
+    tip: 'Always print one test bill after changing printer or paper size before peak counter hours.'
+  },
+  {
+    id: 'troubleshoot-login-access',
+    category: 'Troubleshooting',
+    title: 'Can’t log in, OTP not arriving, or “Access Denied” — how to fix',
+    title_hi: 'Login nahi ho raha, OTP nahi aa raha, ya Access Denied dikh raha hai',
+    summary: 'Step-by-step recovery for login errors, expired sessions, missing OTPs, and staff permission blocks.',
+    appHash: '#/home',
+    keywords: ['login', 'password', 'otp', 'access denied', 'permission', 'locked', 'session expired', 'cannot login', 'troubleshoot'],
+    steps: [
+      'Double-check your registered mobile number or email (ensure Caps Lock is off if using a password) and click "Forgot Password" if needed.',
+      'If you see "Session expired", simply log in again — Ikai signs out inactive sessions automatically to protect your business data.',
+      'If a staff member sees "Access Denied" on a screen (like Reports or Settings), ask your Admin to enable that permission under Masters & Settings → Users & Roles.',
+      'If the page stays blank or keeps logging you out, clear browser cookies/cache for app.getikai.com or try Chrome in normal mode (with cookies enabled).'
+    ],
+    tip: 'Still stuck? Tap WhatsApp Support (+91 78388 54327) with a screenshot of the message and your registered mobile number.'
+  },
+  {
+    id: 'company-profile-gst-bank',
+    category: 'Settings',
+    title: 'How to set up Company Profile, GSTIN, Bank / UPI QR & Logo',
+    title_hi: 'Company Profile, GSTIN, Bank / UPI QR aur Logo kaise set karein',
+    summary: 'Configure the business name, address, GSTIN, Drug Licence, logo, and UPI/bank details printed on every bill.',
+    appHash: '#/master/company',
+    keywords: ['company', 'profile', 'gstin', 'bank', 'upi', 'qr', 'logo', 'drug licence', 'dl', 'address', 'settings', 'terms'],
+    steps: [
+      'Go to Masters & Settings → Company from the left menu.',
+      'Fill in your Legal/Trade Name, complete address with State & PIN code (used to auto-detect CGST+SGST vs. IGST), GSTIN, and Drug Licence numbers.',
+      'Add your Bank Account (Account No., IFSC, Bank Name) and UPI ID so every sales invoice PDF includes a 1-tap UPI payment QR for faster collections.',
+      'Upload your company logo (PNG/JPG) and enter default invoice Terms & Conditions, then click Save.'
+    ],
+    tip: 'Double-check your registered State in Company Profile — Ikai uses it to automatically decide intra-state (CGST+SGST) vs. inter-state (IGST) tax.'
+  },
+  {
+    id: 'team-users-roles',
+    category: 'Settings',
+    title: 'How to add staff members and control permissions (Roles)',
+    title_hi: 'Staff (Users) kaise add karein aur unke permissions / roles kaise set karein',
+    summary: 'Give operators, salesmen, and accountants their own logins with exact screen-level access.',
+    appHash: '#/master/users',
+    keywords: ['user', 'staff', 'team', 'role', 'permission', 'admin', 'salesman', 'operator', 'accountant', 'deactivate', 'revoke'],
+    steps: [
+      'Go to Masters & Settings → Users & Roles (Admin access required).',
+      'Click Add User and enter the staff member’s name, mobile number/email, and assign a Role (Admin, Manager, Billing Operator, Salesperson, or Accountant).',
+      'Review what the role can access — for example, letting billing operators create invoices while keeping profit margins, settings, or deletions restricted to Admin.',
+      'If a staff member leaves your firm, click Deactivate / Revoke Access immediately instead of deleting them so all past bill history stays intact.'
+    ],
+    tip: 'Never share one Admin login across the whole counter — individual logins let you see who created or edited each bill.'
+  },
+  {
+    id: 'einvoice-eway-bill',
+    category: 'GST & Reports',
+    title: 'How to generate E-Invoice (IRN + QR) and E-Way Bill',
+    title_hi: 'E-Invoice (IRN + QR) aur E-Way Bill kaise banayein',
+    summary: 'Generate GST-compliant IRN QR codes and E-Way Bills directly from your sales invoices in one click.',
+    appHash: '#/gst',
+    keywords: ['e-invoice', 'einvoice', 'irn', 'e-way', 'eway', 'eway bill', 'qr', '50000', 'compliance', 'gst'],
+    steps: [
+      'Make sure both your Company GSTIN and the Buyer’s GSTIN + PIN code are filled in accurately, and items have valid HSN codes.',
+      'Create and save your GST Sales Invoice as usual.',
+      'Open the saved invoice and click "Generate E-Invoice (IRN)" or "Generate E-Way Bill" (for dispatches above ₹50,000, enter transporter/vehicle details).',
+      'Once generated, the official IRN & signed QR code appear automatically on the invoice PDF ready for print or WhatsApp.'
+    ],
+    tip: '1-click E-Invoice & E-Way Bill is available as an optional Compliance Add-on (+₹299/month per branch).'
+  },
+  {
+    id: 'gst-reports-gstr1',
+    category: 'GST & Reports',
+    title: 'How to download GSTR-1, GSTR-3B, and HSN Summary for your CA',
+    title_hi: 'CA ke liye GSTR-1, GSTR-3B aur HSN Summary kaise download karein',
+    summary: 'Export clean monthly or quarterly GST filing reports (Excel / JSON) without manual spreadsheet work.',
+    appHash: '#/gst',
+    keywords: ['gstr-1', 'gstr1', 'gstr-3b', 'gstr3b', 'hsn', 'gst report', 'ca', 'filing', 'tax', 'export', 'json', 'excel'],
+    steps: [
+      'Open GST / Reports from the left menu in Ikai.',
+      'Choose the report you need: GSTR-1 (B2B, B2C, Credit/Debit Notes), HSN Summary, or GSTR-3B summary.',
+      'Select the filing month or quarter and review any highlighted warnings (such as missing party GSTIN or HSN code).',
+      'Click Export (Excel or GSTR-1 JSON) and share the file directly with your CA on WhatsApp.'
+    ],
+    tip: 'If you also use Marg and Tally, run Marg ↔ Tally Reconciliation first so your GSTR-1 matches your accountant’s books before filing.'
+  },
+  {
+    id: 'sales-stock-reports',
+    category: 'GST & Reports',
+    title: 'How to view Sales, Stock Valuation, and Near-Expiry reports',
+    title_hi: 'Sales, Stock Valuation aur Near-Expiry reports kaise dekhein',
+    summary: 'Track daily/monthly sales, party-wise buying, inventory value, and batches expiring in the next 90 days.',
+    appHash: '#/reports',
+    keywords: ['report', 'sales report', 'stock report', 'valuation', 'expiry report', 'near expiry', 'outstanding report', 'aging', 'export'],
+    steps: [
+      'Open Reports from the left menu in Ikai.',
+      'Pick the report category: Sales (daily, party-wise, product-wise), Stock (current stock, valuation, near-expiry <90 days), or Outstanding (receivables/payables aging).',
+      'Filter by date range, party, category, or branch to narrow down the view.',
+      'Click Export (Excel or PDF) to save or share the report with partners or staff.'
+    ],
+    tip: 'Check the Near-Expiry (<90 days) report every Monday so you can return slow-moving batches to suppliers before the return window closes.'
+  },
+  {
+    id: 'pricing-trial-privacy-faq',
+    category: 'FAQ',
+    title: 'Pricing, Free Base Plan, 2-Month Pro Trial & Data Privacy FAQ',
+    title_hi: 'Pricing, Free Base Plan, 2-Month Pro Trial aur Data Privacy FAQ',
+    summary: 'Answers on what stays ₹0 forever, how the 2-month Pro trial works, multi-branch pricing, and party data privacy.',
+    appHash: '#/home',
+    keywords: ['pricing', 'price', 'free', 'base plan', 'pro', 'trial', 'privacy', 'private', 'data', 'safe', 'multi-branch', 'upgrade', 'faq', 'cost'],
+    steps: [
+      'Base Plan is ₹0 forever (no credit card, no expiry): includes unlimited GST billing, batch stock, party khata, and Ctrl+P WhatsApp bills.',
+      '2 Months of Ikai Pro are unlocked automatically when you sign up — including 15-min Marg & Tally sync, 1-click Reconciliation, Collections queue, WhatsApp order parsing, and Customer KYC.',
+      'After 2 months, continue on Ikai Pro for ₹399/month (billed annually at ₹4,788/year — 20% off) or ₹499/month per branch, or stay on the Free Base Plan with zero lock-in. Optional E-Invoice & E-Way Bill add-on is +₹299/month.',
+      '100% Private Data: Ikai is never a B2B marketplace. Your buyers, rates, margins, and ledgers are strictly yours and are never shared with any other distributor or third party.'
+    ],
+    tip: 'You can keep using Marg or Tally alongside Ikai via 15-minute sync, or switch to Ikai as your full native ERP whenever you are ready.'
   }
 ];

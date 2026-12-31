@@ -90,3 +90,74 @@ Tip: If a purchase bill is still pending, Ikai highlights the stock gap clearly 
 1. For customer receipts: Go to Payments -> Payment Entry, select the Customer, enter Amount and Mode (Cash, UPI, Bank, Cheque), and click Save.
 2. For supplier payments: Go to Payments -> Supplier Payment, select the Supplier, enter amount & mode, and save.
 3. Tap Share Receipt on WhatsApp for instant confirmation.
+
+---
+
+## Troubleshooting Guides
+
+## Guide 15: "Ikai WhatsApp" printer not showing on Ctrl+P — how to fix
+1. Make sure the Ikai Desktop App is installed on the same Windows PC running Marg, Tally, or Busy (https://app.getikai.com/downloads/Ikai-Setup.exe).
+2. Re-run Ikai-Setup.exe and confirm "WhatsApp Bill Printer" is checked to safely repair the printer driver without losing data.
+3. Check the Windows system tray (bottom-right) to confirm Ikai is running and signed in.
+4. Make sure WhatsApp Desktop or WhatsApp Web is logged in on that PC, then press Ctrl+P again.
+
+## Guide 16: Marg or Tally data not syncing every 15 minutes — how to fix
+1. Check that the billing PC has internet access and the Ikai Desktop App is running in the Windows system tray.
+2. Open Masters & Settings -> Data Sync in Ikai to inspect the "Last synced" timestamp and any folder warning.
+3. If your Marg or Tally company folder moved (or a new Financial Year folder started), click "Change folder" in the Ikai Desktop App to point to the active folder.
+4. Click "Sync Now" for an immediate refresh. Note: Tally does not need to stay open for 15-minute sync to run.
+
+## Guide 17: Invoice PDF or thermal print cut off / logo missing — how to fix
+1. In the browser or PDF print dialog, set Scale to "100%" (or "Fit to printable area") and Margins to "Default".
+2. Match the selected paper size (A4, A5, or Thermal 80mm / 58mm) to the paper loaded in your printer.
+3. If your logo is missing, open Masters & Settings -> Company, re-upload a clean PNG/JPG logo under 500 KB, and click Save.
+4. If print preview does not load, download the PDF first and print from your PDF viewer.
+
+## Guide 18: Can't log in, OTP not arriving, or "Access Denied" — how to fix
+1. Verify your registered mobile number or email (check Caps Lock if using a password) and use "Forgot Password" if needed.
+2. If you see "Session expired", log in again — inactive sessions sign out automatically for security.
+3. If a staff member sees "Access Denied", ask an Admin to grant that screen's permission under Masters & Settings -> Users & Roles.
+4. If the page stays blank or logs out repeatedly, clear cookies/cache for app.getikai.com and ensure cookies are enabled.
+
+---
+
+## Settings, GST & Reports
+
+## Guide 19: How to set up Company Profile, GSTIN, Bank / UPI QR & Logo
+1. Go to Masters & Settings -> Company.
+2. Enter Legal/Trade Name, complete address with State & PIN code (used to auto-detect CGST+SGST vs. IGST), GSTIN, and Drug Licence numbers.
+3. Add Bank Account details and UPI ID so every invoice PDF prints a 1-tap UPI payment QR.
+4. Upload your logo (PNG/JPG) and default invoice Terms & Conditions, then click Save.
+
+## Guide 20: How to add staff members and control permissions (Roles)
+1. Go to Masters & Settings -> Users & Roles (Admin access required).
+2. Click Add User, enter their name and mobile/email, and assign a Role (Admin, Manager, Billing Operator, Salesperson, or Accountant).
+3. Restrict sensitive screens (like profit margins, settings, or deletions) to Admin while keeping billing fast for operators.
+4. When staff leave, click Deactivate / Revoke Access instead of deleting so historical bill logs stay intact.
+
+## Guide 21: How to generate E-Invoice (IRN + QR) and E-Way Bill
+1. Ensure both Company GSTIN and Buyer GSTIN + PIN code are filled in accurately, and items have valid HSN codes.
+2. Create and save your GST Sales Invoice as usual.
+3. Open the saved invoice and click "Generate E-Invoice (IRN)" or "Generate E-Way Bill" (add transporter/vehicle details for dispatches above ₹50,000).
+4. The official IRN and signed QR code appear automatically on the invoice PDF. Available as an optional Compliance Add-on (+₹299/month per branch).
+
+## Guide 22: How to download GSTR-1, GSTR-3B, and HSN Summary for your CA
+1. Open GST / Reports from the left menu.
+2. Choose GSTR-1 (B2B, B2C, Credit/Debit Notes), HSN Summary, or GSTR-3B summary.
+3. Select the month or quarter and resolve any flagged missing GSTIN or HSN warnings.
+4. Click Export (Excel or GSTR-1 JSON) and share directly with your CA on WhatsApp.
+
+## Guide 23: How to view Sales, Stock Valuation, and Near-Expiry reports
+1. Open Reports from the left menu.
+2. Pick Sales (daily, party-wise, product-wise), Stock (current stock, valuation, near-expiry <90 days), or Outstanding (receivables/payables aging).
+3. Filter by date range, party, category, or branch, and click Export (Excel or PDF).
+
+---
+
+## Frequently Asked Questions (FAQ)
+
+## Guide 24: Pricing, Free Base Plan, 2-Month Pro Trial & Data Privacy FAQ
+- Base Plan: ₹0 forever (no card, no expiry) — unlimited GST billing, batch stock, party khata, and Ctrl+P WhatsApp bills.
+- Ikai Pro Trial: 2 full months of Ikai Pro are unlocked automatically on signup (15-min Marg & Tally sync, 1-click Reconciliation, Collections queue, WhatsApp order parsing, Customer KYC).
+- After 2 months: Continue on Ikai Pro at ₹399/month (annual: ₹4,788/year, 20% off) or ₹499/month per branch, or stay on the Free Base Plan with zero lock-in. Optional E-Invoice & E-Way Bill add-on is +₹299/month.
+- Data Privacy: 100% private. Ikai is never a B2B marketplace and never shares your buyers, rates, margins, or ledgers with anyone.
