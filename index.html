@@ -267,96 +267,122 @@
     .hero-meta a:hover { color: #bfdbfe; }
     .hero .device-caption { color: rgba(255, 255, 255, 0.8); }
 
-    /* Railway-style Interactive Device Switcher Stage */
+    /* Railway-style Interactive Daily Workflow Stage */
     .hero-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       width: 100%;
     }
-    .device-switcher {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 999px;
+    .wf-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 16px;
       background: rgba(15, 23, 42, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(8px);
       margin-bottom: 18px;
+      max-width: 480px;
     }
-    .device-tab {
+    .wf-tab {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       border: 0;
       background: transparent;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.82);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 999px;
+      padding: 7px 13px;
+      border-radius: 11px;
       cursor: pointer;
       transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
     }
-    .device-tab:hover { color: #ffffff; }
-    .device-tab.active {
+    .wf-tab:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+    .wf-tab.active {
       background: #ffffff;
       color: var(--ikai-navy);
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
     }
 
-    .stage-panel { display: none; width: 100%; justify-content: center; }
-    .stage-panel.active { display: flex; flex-direction: column; align-items: center; animation: stageFade 0.22s ease; }
-    @keyframes stageFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Desktop App Window Frame (16:9) */
-    .desktop-chassis {
-      width: 100%;
-      max-width: 620px;
-      border-radius: 16px;
-      background: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+    /* Try-Free Modal with Built-in Setup Video */
+    .modal-card.modal-wide {
+      max-width: 900px;
+      padding: 0;
       overflow: hidden;
-      box-shadow:
-        0 30px 70px -20px rgba(8, 15, 38, 0.62),
-        0 0 0 1px rgba(255, 255, 255, 0.08);
+      max-height: 92vh;
+      overflow-y: auto;
     }
-    .desktop-bar {
-      height: 34px;
-      background: #1e293b;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 0 14px;
+    .modal-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: stretch;
+    }
+    .modal-video-col {
+      background: linear-gradient(155deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .modal-video-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.72);
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .desktop-dots { display: inline-flex; gap: 6px; }
-    .desktop-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
-    .desktop-dots span:nth-child(1) { background: #f87171; }
-    .desktop-dots span:nth-child(2) { background: #fbbf24; }
-    .desktop-dots span:nth-child(3) { background: #4ade80; }
-    .desktop-url {
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 6px;
-      padding: 2px 12px;
-      font-size: 11px;
-      color: #cbd5e1;
-      font-weight: 500;
+    .modal-video-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
     }
-    .desktop-screen {
+    .modal-device-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .modal-dev-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .modal-dev-btn.active {
+      background: #ffffff;
+      color: var(--ikai-navy);
+    }
+    .modal-video-box {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #0b1224;
-      cursor: pointer;
+      border-radius: 12px;
       overflow: hidden;
+      background: #020617;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
     }
-    .desktop-screen video {
+    .modal-video-box.is-mobile {
+      max-width: 220px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+    }
+    .modal-video-box video {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -364,7 +390,22 @@
       object-fit: cover;
       display: block;
     }
-    .desktop-screen.playing .phone-play { opacity: 0; pointer-events: none; }
+    .modal-video-box.playing .phone-play { opacity: 0; pointer-events: none; }
+    .modal-video-note {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.5;
+    }
+    .modal-form-col {
+      padding: 28px;
+      background: var(--surface);
+      position: relative;
+    }
+    @media (max-width: 820px) {
+      .modal-split { grid-template-columns: 1fr; }
+      .modal-video-col { padding: 20px 18px; }
+      .modal-form-col { padding: 22px 20px; }
+    }
 
     /* Sound Toggle Floating Pill */
     .sound-pill {
@@ -1208,55 +1249,31 @@
         </div>
 
         <div class="hero-stage">
-          <div class="device-switcher" role="tablist" aria-label="Choose onboarding walkthrough">
-            <button type="button" class="device-tab active" id="tab-desktop" role="tab" aria-selected="true" onclick="setHeroDevice('desktop')" data-i18n="hero_tab_desktop">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-              <span>Windows Desktop</span>
-            </button>
-            <button type="button" class="device-tab" id="tab-mobile" role="tab" aria-selected="false" onclick="setHeroDevice('mobile')" data-i18n="hero_tab_mobile">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-              <span>Mobile App</span>
-            </button>
+          <div class="wf-switcher" id="hero-wf-tabs" role="tablist" aria-label="Choose daily distributor workflow">
+            <button type="button" class="wf-tab active" role="tab" aria-selected="true" onclick="setHeroWorkflow(0)" data-i18n="hwf_0">Overdue Collections</button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" onclick="setHeroWorkflow(1)" data-i18n="hwf_1">Repeat Orders</button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" onclick="setHeroWorkflow(2)" data-i18n="hwf_2">WhatsApp Bill</button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" onclick="setHeroWorkflow(3)" data-i18n="hwf_3">Expiry Recovery</button>
           </div>
 
-          <!-- DESKTOP ONBOARDING PANEL (16:9) -->
-          <div class="stage-panel active" id="panel-desktop">
-            <div class="desktop-chassis">
-              <div class="desktop-bar">
-                <span class="desktop-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="desktop-url">Ikai Desktop · app.getikai.com</span>
-                <span style="width:39px;"></span>
+          <div class="phone-chassis">
+            <div class="phone-screen playing" id="hero-wf-screen" role="button" tabindex="0" aria-label="Play or pause workflow demo" onclick="toggleVideoPlay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleVideoPlay(this);}">
+              <div class="phone-status">
+                <span>9:41</span>
+                <span class="phone-island"></span>
+                <span class="phone-icons">
+                  <svg width="13" height="10" viewBox="0 0 13 10" fill="currentColor"><rect x="0" y="6.5" width="2.1" height="3.5" rx="0.5"/><rect x="3.4" y="4.5" width="2.1" height="5.5" rx="0.5"/><rect x="6.8" y="2.2" width="2.1" height="7.8" rx="0.5"/><rect x="10.2" y="0" width="2.1" height="10" rx="0.5"/></svg>
+                  <svg width="12" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 3.2C4.3 0.3 9.7 0.3 13 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M3.4 5.7C5.4 3.9 8.6 3.9 10.6 5.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7" cy="8.5" r="1.2" fill="currentColor"/></svg>
+                  <svg width="19" height="10" viewBox="0 0 21 11" fill="none"><rect x="0.7" y="0.7" width="16.6" height="9.6" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="12.2" height="6.2" rx="1.1" fill="currentColor"/><path d="M19 3.6v3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </span>
               </div>
-              <div class="desktop-screen playing" id="hero-desktop-screen" role="button" tabindex="0" aria-label="Play or pause Windows Desktop onboarding video" onclick="toggleVideoPlay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleVideoPlay(this);}">
-                <video id="hero-video-desktop" autoplay playsinline muted loop preload="auto" src="/videos/hero-onboarding-desktop-en.mp4"></video>
-                <div class="phone-play"><div class="phone-play-btn">▶</div></div>
-                <button type="button" class="sound-pill" id="sound-desktop" onclick="event.stopPropagation();toggleVideoMute('hero-video-desktop', this)" aria-label="Toggle video sound">🔇 Tap for sound</button>
-              </div>
+              <video id="hero-wf-video" autoplay playsinline muted loop preload="auto" src="/videos/demo-collections.mp4"></video>
+              <div class="phone-play"><div class="phone-play-btn">▶</div></div>
+              <button type="button" class="sound-pill" id="sound-hero" onclick="event.stopPropagation();toggleVideoMute('hero-wf-video', this)" aria-label="Toggle video sound">🔇 Sound</button>
+              <div class="phone-homebar"></div>
             </div>
-            <div class="device-caption" id="hero-cap-desktop" data-i18n="hero_cap_desktop">How to install &amp; start on Windows PC · Tap video to pause or unmute</div>
           </div>
-
-          <!-- MOBILE ONBOARDING PANEL (9:16) -->
-          <div class="stage-panel" id="panel-mobile">
-            <div class="phone-chassis">
-              <div class="phone-screen playing" id="hero-mobile-screen" role="button" tabindex="0" aria-label="Play or pause Mobile App onboarding video" onclick="toggleVideoPlay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleVideoPlay(this);}">
-                <div class="phone-status">
-                  <span>9:41</span>
-                  <span class="phone-island"></span>
-                  <span class="phone-icons">
-                    <svg width="13" height="10" viewBox="0 0 13 10" fill="currentColor"><rect x="0" y="6.5" width="2.1" height="3.5" rx="0.5"/><rect x="3.4" y="4.5" width="2.1" height="5.5" rx="0.5"/><rect x="6.8" y="2.2" width="2.1" height="7.8" rx="0.5"/><rect x="10.2" y="0" width="2.1" height="10" rx="0.5"/></svg>
-                    <svg width="12" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 3.2C4.3 0.3 9.7 0.3 13 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M3.4 5.7C5.4 3.9 8.6 3.9 10.6 5.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="7" cy="8.5" r="1.2" fill="currentColor"/></svg>
-                    <svg width="19" height="10" viewBox="0 0 21 11" fill="none"><rect x="0.7" y="0.7" width="16.6" height="9.6" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="12.2" height="6.2" rx="1.1" fill="currentColor"/><path d="M19 3.6v3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                  </span>
-                </div>
-                <video id="hero-video-mobile" playsinline muted loop preload="metadata" src="/videos/hero-onboarding-mobile-en.mp4"></video>
-                <div class="phone-play"><div class="phone-play-btn">▶</div></div>
-                <button type="button" class="sound-pill" id="sound-mobile" onclick="event.stopPropagation();toggleVideoMute('hero-video-mobile', this)" aria-label="Toggle video sound">🔇 Sound</button>
-                <div class="phone-homebar"></div>
-              </div>
-            </div>
-            <div class="device-caption" id="hero-cap-mobile" data-i18n="hero_cap_mobile">How to start on Android &amp; Mobile Web · Tap video to pause or unmute</div>
-          </div>
+          <div class="device-caption" id="hero-wf-cap">Daily overdue follow-up queue · 1-tap Call &amp; WhatsApp Ledger PDF</div>
         </div>
       </div>
     </section>
@@ -1527,10 +1544,29 @@
     </section>
   </main>
 
-  <!-- DIRECT TRIAL MODAL -->
+  <!-- DIRECT TRIAL MODAL (WITH BUILT-IN QUICK-START ONBOARDING VIDEO) -->
   <div class="modal-bg" id="trial-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if(event.target===this) closeTrialModal()">
-    <div class="modal-card">
-      <button type="button" class="modal-close" onclick="closeTrialModal()" aria-label="Close">✕</button>
+    <div class="modal-card modal-wide">
+      <button type="button" class="modal-close" style="z-index:10;" onclick="closeTrialModal()" aria-label="Close">✕</button>
+      <div class="modal-split">
+        <div class="modal-video-col">
+          <div class="modal-video-head">
+            <span class="modal-video-title" data-i18n="mod_vid_title">Watch: 3-Min Setup Guide</span>
+            <div class="modal-device-tabs" role="tablist" aria-label="Choose setup guide device">
+              <button type="button" class="modal-dev-btn active" id="mdev-desktop" onclick="setModalDevice('desktop')">Windows PC</button>
+              <button type="button" class="modal-dev-btn" id="mdev-mobile" onclick="setModalDevice('mobile')">Mobile App</button>
+            </div>
+          </div>
+          <div class="modal-video-box playing" id="modal-video-box" role="button" tabindex="0" aria-label="Play or pause setup guide" onclick="toggleVideoPlay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleVideoPlay(this);}">
+            <video id="modal-onboard-video" playsinline muted loop preload="metadata"></video>
+            <div class="phone-play"><div class="phone-play-btn">▶</div></div>
+            <button type="button" class="sound-pill" id="sound-modal" onclick="event.stopPropagation();toggleVideoMute('modal-onboard-video', this)" aria-label="Toggle setup guide sound">🔇 Sound</button>
+          </div>
+          <div class="modal-video-note" data-i18n="mod_vid_note">
+            Download <strong>Ikai-Setup.exe</strong> (20 MB) → Sign in with Google/WhatsApp → Enter firm details → Sync MARG/Tally or start billing. Same login works on Android.
+          </div>
+        </div>
+        <div class="modal-form-col">
       <form id="modal-trial-form" onsubmit="handleSignup(event, 'modal')">
         <div class="step-dots"><span id="m-step-label">Step 1 of 2</span><div class="step-bar"><div class="step-bar-fill" id="m-step-fill"></div></div></div>
         <h3 id="modal-title" style="font-size:20px;font-weight:700;margin-bottom:4px;" data-i18n="form_h3">Start free (2 months Pro included)</h3>
@@ -1604,6 +1640,8 @@
         <p data-i18n="ok_p">Download Ikai for your device below — our team will also message you on WhatsApp shortly to help connect Marg or Tally.</p>
         <div id="modal-device-cta" style="margin-top:16px;display:flex;flex-direction:column;gap:8px;align-items:center;"></div>
       </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1660,7 +1698,8 @@
     let lang = 'en';
     let billingCycle = 'annual';
     let activeStep = 0;
-    let heroDevice = window.innerWidth < 768 ? 'mobile' : 'desktop';
+    let heroWorkflowIdx = 0;
+    let modalDevice = window.innerWidth < 768 ? 'mobile' : 'desktop';
 
     const T = {
       en: {
@@ -1675,10 +1714,9 @@
         hero_dl: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg><span>Download Windows App</span>',
         hero_fine: 'Base plan <strong>free forever</strong> · Pro from ₹13/day',
         hero_and_link: 'Get Android App',
-        hero_tab_desktop: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Windows Desktop</span>',
-        hero_tab_mobile: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><span>Mobile App</span>',
-        hero_cap_desktop: 'How to install & start on Windows PC · Tap video to pause or unmute',
-        hero_cap_mobile: 'How to start on Android & Mobile Web · Tap video to pause or unmute',
+        hwf_0: 'Overdue Collections', hwf_1: 'Repeat Orders', hwf_2: 'WhatsApp Bill', hwf_3: 'Expiry Recovery',
+        mod_vid_title: 'Watch: 3-Min Setup Guide',
+        mod_vid_note: 'Download <strong>Ikai-Setup.exe</strong> (20 MB) → Sign in with Google/WhatsApp → Enter firm details → Sync MARG/Tally or start billing. Same login works on Android.',
 
         st_h2: 'Get started in under 10 minutes.',
         st_sub: 'No ERP migration headaches. Your billing operator and accountant keep working exactly as they do today.',
@@ -1773,10 +1811,9 @@
         hero_dl: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg><span>Windows App Download</span>',
         hero_fine: 'Base plan <strong>hamesha free</strong> · Pro ₹13/din se',
         hero_and_link: 'Android App Lein',
-        hero_tab_desktop: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Windows Desktop</span>',
-        hero_tab_mobile: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><span>Mobile App</span>',
-        hero_cap_desktop: 'Windows PC par install aur shuru kaise karein · Awaaz ke liye unmute dabayein',
-        hero_cap_mobile: 'Android aur Mobile par shuru kaise karein · Awaaz ke liye unmute dabayein',
+        hwf_0: 'Overdue Collections', hwf_1: 'Repeat Orders', hwf_2: 'WhatsApp Bill', hwf_3: 'Expiry Recovery',
+        mod_vid_title: 'Dekhein: 3-Minute Setup Guide',
+        mod_vid_note: '<strong>Ikai-Setup.exe</strong> (20 MB) download karein → Google/WhatsApp se login karein → Firm details bharein → Marg/Tally sync ya seedha billing shuru karein.',
 
         st_h2: '10 minute se kam mein shuru karein.',
         st_sub: 'ERP badalne ki koi jhanjhat nahi. Aapka billing operator aur accountant wahi kaam karte rahenge.',
@@ -1871,10 +1908,9 @@
         hero_dl: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg><span>Windows ऐप डाउनलोड</span>',
         hero_fine: 'Base प्लान <strong>हमेशा फ्री</strong> · Pro ₹13/दिन से',
         hero_and_link: 'Android ऐप लें',
-        hero_tab_desktop: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Windows डेस्कटॉप</span>',
-        hero_tab_mobile: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><span>मोबाइल ऐप</span>',
-        hero_cap_desktop: 'Windows PC पर इंस्टॉल और शुरू कैसे करें · आवाज़ के लिए अनम्यूट दबाएँ',
-        hero_cap_mobile: 'Android और मोबाइल पर शुरू कैसे करें · आवाज़ के लिए अनम्यूट दबाएँ',
+        hwf_0: 'बकाया कलेक्शन', hwf_1: 'रिपीट ऑर्डर', hwf_2: 'WhatsApp बिल', hwf_3: 'एक्सपायरी रिकवरी',
+        mod_vid_title: 'देखें: 3-मिनट सेटअप गाइड',
+        mod_vid_note: '<strong>Ikai-Setup.exe</strong> (20 MB) डाउनलोड करें → Google/WhatsApp से लॉगिन करें → फर्म डिटेल्स भरें → Marg/Tally सिंक या सीधी बिलिंग शुरू करें।',
 
         st_h2: '10 मिनट से कम में शुरुआत करें।',
         st_sub: 'ERP बदलने की कोई झंझट नहीं। आपका बिलिंग ऑपरेटर और अकाउंटेंट पहले की तरह काम करते रहेंगे।',
@@ -1990,66 +2026,88 @@
       }
     ];
 
-    function getHeroVideoLang() {
+    const heroWorkflows = [
+      {
+        video: '/videos/demo-collections.mp4',
+        en: 'Daily overdue follow-up queue · 1-tap Call & WhatsApp Ledger PDF',
+        hi: 'Roz ki overdue list · 1-tap Call aur WhatsApp Ledger PDF',
+        'hi-dev': 'रोज़ की बकाया लिस्ट · 1-टैप कॉल और WhatsApp खाता PDF'
+      },
+      {
+        video: '/videos/demo-quiet-buyers.mp4',
+        en: 'Spot silent regular buyers early · 1-tap WhatsApp check-in',
+        hi: 'Silent regular buyers turant pakdein · 1-tap WhatsApp check-in',
+        'hi-dev': 'साइलेंट रेगुलर पार्टियाँ तुरंत पकड़ें · 1-टैप WhatsApp चेक-इन'
+      },
+      {
+        video: '/videos/demo-whatsapp-order.mp4',
+        en: 'WhatsApp order photo or text → SKU-matched GST bill in seconds',
+        hi: 'WhatsApp order photo ya text → seconds mein GST bill ready',
+        'hi-dev': 'WhatsApp ऑर्डर फोटो या टेक्स्ट → सेकंडों में GST बिल तैयार'
+      },
+      {
+        video: '/videos/demo-expiry-recovery.mp4',
+        en: 'Catch <90d near-expiry stock & share branded WhatsApp offer posters',
+        hi: '<90d near-expiry stock pakdein aur WhatsApp offer poster bhejein',
+        'hi-dev': '90 दिन में एक्सपायर होने वाले बैच पकड़ें और ऑफर पोस्टर भेजें'
+      }
+    ];
+
+    function setHeroWorkflow(idx) {
+      heroWorkflowIdx = Math.max(0, Math.min(heroWorkflows.length - 1, idx));
+      const wf = heroWorkflows[heroWorkflowIdx];
+      document.querySelectorAll('#hero-wf-tabs .wf-tab').forEach((btn, i) => {
+        btn.classList.toggle('active', i === heroWorkflowIdx);
+        btn.setAttribute('aria-selected', String(i === heroWorkflowIdx));
+      });
+      const vid = document.getElementById('hero-wf-video');
+      const scr = document.getElementById('hero-wf-screen');
+      const cap = document.getElementById('hero-wf-cap');
+      if (cap) cap.textContent = wf[lang] || wf.en;
+      if (vid) {
+        if (vid.getAttribute('data-src') !== wf.video) {
+          vid.setAttribute('data-src', wf.video);
+          vid.src = wf.video;
+          vid.load();
+        }
+        try { vid.currentTime = 0; } catch (_) {}
+        vid.play().then(() => { if (scr) scr.classList.add('playing'); }).catch(() => { if (scr) scr.classList.remove('playing'); });
+      }
+    }
+
+    function getOnboardingVideoLang() {
       return lang === 'en' ? 'en' : 'hi';
     }
 
-    function syncHeroVideos(forceRestart) {
-      const vLang = getHeroVideoLang();
-      const desktopVid = document.getElementById('hero-video-desktop');
-      const mobileVid = document.getElementById('hero-video-mobile');
-      const desktopSrc = '/videos/hero-onboarding-desktop-' + vLang + '.mp4';
-      const mobileSrc = '/videos/hero-onboarding-mobile-' + vLang + '.mp4';
-
-      [
-        { vid: desktopVid, src: desktopSrc, active: heroDevice === 'desktop', screenId: 'hero-desktop-screen' },
-        { vid: mobileVid, src: mobileSrc, active: heroDevice === 'mobile', screenId: 'hero-mobile-screen' }
-      ].forEach(({ vid, src, active, screenId }) => {
-        if (!vid) return;
-        const scr = document.getElementById(screenId);
-        const changed = vid.getAttribute('data-src') !== src;
-        if (changed) {
-          vid.setAttribute('data-src', src);
-          vid.src = src;
-          vid.load();
-        }
-        if (active) {
-          if (forceRestart) { try { vid.currentTime = 0; } catch (_) {} }
-          vid.play().then(() => { if (scr) scr.classList.add('playing'); }).catch(() => { if (scr) scr.classList.remove('playing'); });
-        } else {
-          vid.pause();
-          if (scr) scr.classList.remove('playing');
-        }
-      });
+    function syncModalOnboardingVideo(autoPlay) {
+      const vid = document.getElementById('modal-onboard-video');
+      const box = document.getElementById('modal-video-box');
+      if (!vid || !box) return;
+      const src = '/videos/hero-onboarding-' + modalDevice + '-' + getOnboardingVideoLang() + '.mp4';
+      box.classList.toggle('is-mobile', modalDevice === 'mobile');
+      if (vid.getAttribute('data-src') !== src) {
+        vid.setAttribute('data-src', src);
+        vid.src = src;
+        vid.load();
+      }
+      if (autoPlay) {
+        pauseOtherVideos(vid);
+        try { vid.currentTime = 0; } catch (_) {}
+        vid.play().then(() => box.classList.add('playing')).catch(() => box.classList.remove('playing'));
+      }
     }
 
-    function setHeroDevice(device) {
-      heroDevice = device === 'mobile' ? 'mobile' : 'desktop';
-      const tabDesktop = document.getElementById('tab-desktop');
-      const tabMobile = document.getElementById('tab-mobile');
-      const panelDesktop = document.getElementById('panel-desktop');
-      const panelMobile = document.getElementById('panel-mobile');
-      if (tabDesktop) {
-        tabDesktop.classList.toggle('active', heroDevice === 'desktop');
-        tabDesktop.setAttribute('aria-selected', String(heroDevice === 'desktop'));
-      }
-      if (tabMobile) {
-        tabMobile.classList.toggle('active', heroDevice === 'mobile');
-        tabMobile.setAttribute('aria-selected', String(heroDevice === 'mobile'));
-      }
-      if (panelDesktop) panelDesktop.classList.toggle('active', heroDevice === 'desktop');
-      if (panelMobile) panelMobile.classList.toggle('active', heroDevice === 'mobile');
-      syncHeroVideos(true);
+    function setModalDevice(dev) {
+      modalDevice = dev === 'mobile' ? 'mobile' : 'desktop';
+      document.getElementById('mdev-desktop')?.classList.toggle('active', modalDevice === 'desktop');
+      document.getElementById('mdev-mobile')?.classList.toggle('active', modalDevice === 'mobile');
+      const isOpen = document.getElementById('trial-modal')?.classList.contains('open');
+      syncModalOnboardingVideo(Boolean(isOpen));
     }
 
     function updateSoundPill(vid, btn) {
       if (!vid || !btn) return;
-      const isCompact = btn.id !== 'sound-desktop';
-      if (vid.muted) {
-        btn.textContent = isCompact ? '🔇 Sound' : (lang === 'en' ? '🔇 Tap for sound' : '🔇 Awaaz on karein');
-      } else {
-        btn.textContent = isCompact ? '🔊 On' : (lang === 'en' ? '🔊 Sound on' : '🔊 Awaaz chalu');
-      }
+      btn.textContent = vid.muted ? '🔇 Sound' : '🔊 On';
     }
 
     function toggleVideoMute(videoId, btn) {
@@ -2094,10 +2152,10 @@
     }
 
     function pauseOtherVideos(exceptVid) {
-      document.querySelectorAll('.phone-screen video, .desktop-screen video').forEach(v => {
+      document.querySelectorAll('.phone-screen video, .modal-video-box video').forEach(v => {
         if (v !== exceptVid && !v.paused) {
           v.pause();
-          const scr = v.closest('.phone-screen, .desktop-screen');
+          const scr = v.closest('.phone-screen, .modal-video-box');
           if (scr) scr.classList.remove('playing');
         }
       });
@@ -2137,9 +2195,14 @@
       });
       renderBillingCycle();
       renderWalkthrough(false);
-      syncHeroVideos(false);
-      updateSoundPill(document.getElementById('hero-video-desktop'), document.getElementById('sound-desktop'));
-      updateSoundPill(document.getElementById('hero-video-mobile'), document.getElementById('sound-mobile'));
+      const wf = heroWorkflows[heroWorkflowIdx];
+      const cap = document.getElementById('hero-wf-cap');
+      if (cap && wf) cap.textContent = wf[lang] || wf.en;
+      if (document.getElementById('trial-modal')?.classList.contains('open')) {
+        syncModalOnboardingVideo(true);
+      }
+      updateSoundPill(document.getElementById('hero-wf-video'), document.getElementById('sound-hero'));
+      updateSoundPill(document.getElementById('modal-onboard-video'), document.getElementById('sound-modal'));
       updateSoundPill(document.getElementById('wt-video'), document.getElementById('sound-wt'));
     }
 
@@ -2238,6 +2301,7 @@
       const m = document.getElementById('trial-modal');
       m.classList.add('open');
       document.body.style.overflow = 'hidden';
+      setModalDevice(modalDevice);
       const firstInput = document.getElementById('m-firm');
       if (firstInput) setTimeout(() => firstInput.focus(), 50);
     }
@@ -2245,6 +2309,11 @@
     function closeTrialModal() {
       document.getElementById('trial-modal').classList.remove('open');
       document.body.style.overflow = '';
+      const mv = document.getElementById('modal-onboard-video');
+      if (mv && !mv.paused) {
+        mv.pause();
+        document.getElementById('modal-video-box')?.classList.remove('playing');
+      }
     }
 
     document.addEventListener('keydown', (e) => {
@@ -2338,7 +2407,7 @@
     let savedLang = 'en';
     try { savedLang = localStorage.getItem('ikai_lang') || 'en'; } catch (_) {}
     setLang(savedLang);
-    setHeroDevice(heroDevice);
+    setHeroWorkflow(0);
   </script>
 </body>
 </html>
