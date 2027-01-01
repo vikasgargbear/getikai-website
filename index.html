@@ -378,20 +378,27 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      background: #ffffff;
+      color: var(--ikai-navy);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
       transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
       white-space: nowrap;
     }
-    .hero-sound-btn:hover { background: #ffffff; color: var(--ikai-navy); transform: translateY(-1px); }
-    .hero-sound-btn.unmuted { background: #ffffff; color: var(--ikai-navy); border-color: #ffffff; }
+    .hero-sound-btn:hover { background: #eff6ff; transform: translateY(-1px); }
+    .hero-sound-btn.unmuted {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: none;
+    }
+    .hero-sound-btn.unmuted:hover { background: rgba(255, 255, 255, 0.24); }
     .hero-video-footer .device-caption { margin-top: 0; text-align: left; }
 
     /* Try-Free Modal with Built-in Setup Video */
@@ -2142,6 +2149,9 @@
       return document.getElementById(isMobile ? 'hero-wf-video' : 'hero-desk-video');
     }
 
+    const ICON_SOUND_ON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    const ICON_SOUND_OFF = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
     function updateHeroSoundBtn() {
       const btn = document.getElementById('sound-hero');
       const vid = getActiveHeroVideo();
@@ -2149,9 +2159,11 @@
       const isMuted = vid.muted;
       btn.classList.toggle('unmuted', !isMuted);
       if (isMuted) {
-        btn.textContent = lang === 'en' ? '🔇 Turn on sound' : (lang === 'hi' ? '🔇 Awaaz on karein' : '🔇 आवाज़ चालू करें');
+        const lbl = lang === 'en' ? 'Unmute video' : (lang === 'hi' ? 'Awaaz ON karein' : 'आवाज़ चालू करें');
+        btn.innerHTML = ICON_SOUND_ON + '<span>' + lbl + '</span>';
       } else {
-        btn.textContent = lang === 'en' ? '🔊 Mute sound' : (lang === 'hi' ? '🔊 Awaaz band karein' : '🔊 आवाज़ बंद करें');
+        const lbl = lang === 'en' ? 'Mute' : (lang === 'hi' ? 'Mute' : 'म्यूट');
+        btn.innerHTML = ICON_SOUND_OFF + '<span>' + lbl + '</span>';
       }
     }
 
