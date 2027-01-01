@@ -28,6 +28,18 @@
 - [Purchase Return & Debit Note (DN)](https://support.getikai.com/#purchase-return-dn): Return expired or damaged batches to suppliers and track credit claims.
 - [Customer Receipts & Supplier Payments](https://support.getikai.com/#record-receipt-payment): Record Cash, UPI, NEFT, or Cheque receipts and send WhatsApp confirmations.
 
+## Troubleshooting, Settings, GST & FAQ
+- ["Ikai WhatsApp" Printer Not Showing on Ctrl+P](https://support.getikai.com/#troubleshoot-ctrl-p-printer): Repair the virtual printer driver and fix WhatsApp not opening on print.
+- [Marg or Tally Sync Not Updating](https://support.getikai.com/#troubleshoot-sync-not-updating): Fix offline indicators, moved Financial Year folders, and delayed 15-minute syncs.
+- [Print Layout Cut Off or Logo Missing](https://support.getikai.com/#troubleshoot-print-layout): Fix A4, A5, and thermal 80mm/58mm scaling, margins, and company logo printing.
+- [Login, OTP & Access Denied Fixes](https://support.getikai.com/#troubleshoot-login-access): Recover forgotten passwords, expired sessions, and staff permission blocks.
+- [Company Profile, GSTIN, Bank / UPI QR & Logo](https://support.getikai.com/#company-profile-gst-bank): Configure legal details, Drug Licence, UPI payment QR, and default invoice terms.
+- [Team Users & Role Permissions](https://support.getikai.com/#team-users-roles): Add operators, salesmen, and accountants with screen-level access and instant revocation.
+- [E-Invoice (IRN + QR) & E-Way Bill](https://support.getikai.com/#einvoice-eway-bill): Generate 1-click IRN QR codes and E-Way Bills for ₹50,000+ dispatches (+₹299/mo add-on).
+- [GSTR-1, GSTR-3B & HSN Summary Reports](https://support.getikai.com/#gst-reports-gstr1): Export Excel and GSTR-1 JSON files for your CA on WhatsApp.
+- [Sales, Stock Valuation & Near-Expiry Reports](https://support.getikai.com/#sales-stock-reports): Track daily sales, inventory value, receivables aging, and <90-day expiring batches.
+- [Pricing, Free Base Plan, 2-Month Pro Trial & Privacy FAQ](https://support.getikai.com/#pricing-trial-privacy-faq): Clear answers on ₹0 forever Base plan, Pro trial, multi-branch pricing, and 100% private data.
+
 ## Comparisons & Industry Guides
 - [Best GST Billing & ERP Software for Indian Pharma Distributors (2026)](https://getikai.com/compare/best-pharma-distributor-software-india/): Side-by-side comparison of Ikai Pharma ERP, Marg ERP 9+, MargBooks, SwilERP, eVitalRx, Busy, TallyPrime, and GoFrugal.
 - [Ikai vs Marg ERP 9+ & MargBooks](https://getikai.com/compare/marg-erp-alternative/): Modern cloud + Windows + Android pharma ERP at ₹499/month (works alongside Marg via 15-min sync or as a full native replacement).
