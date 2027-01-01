@@ -1403,64 +1403,6 @@
       </div>
     </section>
 
-    <!-- CAPABILITIES GRID -->
-    <section id="features" class="cap-sec">
-      <div class="wrap">
-        <h2 class="sec-title" data-i18n="cp_h2">Everything your counter needs, in one place.</h2>
-        <p class="sec-sub" data-i18n="cp_sub">Built for high-volume Indian wholesale and pharma counters running on 2 to 3% net margins.</p>
-
-        <div class="cap-grid">
-          <div class="cap-cell">
-            <h3 data-i18n="cp_1_h">Daily Collections &amp; Repeat Orders</h3>
-            <p data-i18n="cp_1_p">Know who owes money today, which accounts are slipping past credit days, and which regular buyers haven't ordered recently.</p>
-          </div>
-          <div class="cap-cell">
-            <h3 data-i18n="cp_2_h">Ctrl+P Bill to WhatsApp</h3>
-            <p data-i18n="cp_2_p">Press Ctrl+P in Marg, Tally, or Busy and select Ikai WhatsApp to send verified GST bills, ledger PDFs, and 1-tap UPI links.</p>
-          </div>
-          <div class="cap-cell">
-            <h3 data-i18n="cp_3_h">1-Click Marg to Tally Reconciliation</h3>
-            <p data-i18n="cp_3_p">Catch missing bills, amount differences, and date shifts before GST filing, and export a ready Accountant PDF in one click.</p>
-          </div>
-          <div class="cap-cell">
-            <h3 data-i18n="cp_4_h">WhatsApp Orders to Clean Drafts</h3>
-            <p data-i18n="cp_4_p">Turn abbreviated Hinglish texts and handwritten order photos into clean, SKU-matched order drafts in seconds.</p>
-          </div>
-          <div class="cap-cell">
-            <h3 data-i18n="cp_5_h">Near-Expiry &amp; GST/DL KYC</h3>
-            <p data-i18n="cp_5_p">Spot batches expiring within 90 days before write-offs, and collect missing GSTIN, Drug Licence photos, and shop GPS pins inside WhatsApp.</p>
-          </div>
-          <div class="cap-cell">
-            <h3 data-i18n="cp_6_h">Full Native ERP. 100% Private.</h3>
-            <p data-i18n="cp_6_p">Ready to move beyond legacy software? Run GST billing, purchases, batch stock, and ledgers directly on Ikai. Your party data stays strictly yours, never a marketplace.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE PRODUCT WALKTHROUGH -->
-    <section id="product" class="walkthrough">
-      <div class="wrap">
-        <h2 class="sec-title" data-i18n="wt_h2">See each workflow run on real distributor screens.</h2>
-        <p class="sec-sub" data-i18n="wt_sub">Click any workflow on the left to watch it in action.</p>
-
-        <div class="wt-grid">
-          <div class="wt-list" id="wt-list"></div>
-
-          <div class="device-col">
-            <div class="phone-chassis" style="padding:8px;border-radius:38px;">
-              <div class="phone-screen" id="wt-screen" style="border-radius:30px;" role="button" tabindex="0" aria-label="Play workflow walkthrough" onclick="toggleVideoPlay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleVideoPlay(this);}">
-                <video id="wt-video" playsinline muted loop preload="metadata"></video>
-                <div class="phone-play"><div class="phone-play-btn">▶</div></div>
-                <button type="button" class="sound-pill" id="sound-wt" onclick="event.stopPropagation();toggleVideoMute('wt-video', this)" aria-label="Toggle walkthrough sound">🔇 Sound</button>
-              </div>
-            </div>
-            <div class="device-caption" id="wt-cap"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- DOWNLOAD APP BAND (WINDOWS + MOBILE/WEB) -->
     <section id="download" class="apps-sec">
       <div class="wrap">
@@ -1471,8 +1413,8 @@
           <div class="app-card">
             <div>
               <h3 data-i18n="dl_win_h">Windows Desktop App</h3>
-              <p data-i18n="dl_win_p">All-in-one installer for your billing PC: Ikai Desktop workspace, 15-minute automatic Marg &amp; Tally sync, and Ctrl+P WhatsApp bill printer.</p>
-              <div class="app-card-meta">Windows 10 &amp; 11 · Version 1.0.0 · 20 MB</div>
+              <p data-i18n="dl_win_p">All-in-one installer for your billing PC: Ikai Desktop workspace, automatic Marg &amp; Tally sync, and Ctrl+P WhatsApp bill printer.</p>
+              <div class="app-card-meta">Windows 10 &amp; 11 · Free download</div>
             </div>
             <div class="app-card-actions">
               <a class="btn btn-white" href="https://app.getikai.com/downloads/Ikai-Setup.exe" download="Ikai-Setup-1.0.0.exe" data-i18n="dl_win_btn">
@@ -1505,6 +1447,64 @@
             <div class="app-card-actions">
               <a class="btn btn-outline-light" href="https://app.getikai.com" data-i18n="dl_web_btn">Open Web App →</a>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PRODUCT WALKTHROUGH -->
+    <section id="product" class="walkthrough">
+      <div class="wrap">
+        <h2 class="sec-title" data-i18n="wt_h2">See each workflow run on real distributor screens.</h2>
+        <p class="sec-sub" data-i18n="wt_sub">Click any workflow on the left to watch it in action.</p>
+
+        <div class="wt-grid">
+          <div class="wt-list" id="wt-list"></div>
+
+          <div class="device-col">
+            <div class="phone-chassis" style="padding:8px;border-radius:38px;">
+              <div class="phone-screen" id="wt-screen" style="border-radius:30px;" role="button" tabindex="0" aria-label="Play workflow walkthrough" onclick="toggleVideoPlay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleVideoPlay(this);}">
+                <video id="wt-video" playsinline muted loop preload="metadata"></video>
+                <div class="phone-play"><div class="phone-play-btn">▶</div></div>
+                <button type="button" class="sound-pill" id="sound-wt" onclick="event.stopPropagation();toggleVideoMute('wt-video', this)" aria-label="Toggle walkthrough sound">🔇 Sound</button>
+              </div>
+            </div>
+            <div class="device-caption" id="wt-cap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES GRID -->
+    <section id="features" class="cap-sec">
+      <div class="wrap">
+        <h2 class="sec-title" data-i18n="cp_h2">Everything your counter needs, in one place.</h2>
+        <p class="sec-sub" data-i18n="cp_sub">Built for high-volume Indian wholesale and pharma counters running on 2 to 3% net margins.</p>
+
+        <div class="cap-grid">
+          <div class="cap-cell">
+            <h3 data-i18n="cp_1_h">Daily Collections &amp; Repeat Orders</h3>
+            <p data-i18n="cp_1_p">Know who owes money today, which accounts are slipping past credit days, and which regular buyers haven't ordered recently.</p>
+          </div>
+          <div class="cap-cell">
+            <h3 data-i18n="cp_2_h">Ctrl+P Bill to WhatsApp</h3>
+            <p data-i18n="cp_2_p">Press Ctrl+P in Marg, Tally, or Busy and select Ikai WhatsApp to send verified GST bills, ledger PDFs, and 1-tap UPI links.</p>
+          </div>
+          <div class="cap-cell">
+            <h3 data-i18n="cp_3_h">1-Click Marg to Tally Reconciliation</h3>
+            <p data-i18n="cp_3_p">Catch missing bills, amount differences, and date shifts before GST filing, and export a ready Accountant PDF in one click.</p>
+          </div>
+          <div class="cap-cell">
+            <h3 data-i18n="cp_4_h">WhatsApp Orders to Clean Drafts</h3>
+            <p data-i18n="cp_4_p">Turn abbreviated Hinglish texts and handwritten order photos into clean, SKU-matched order drafts in seconds.</p>
+          </div>
+          <div class="cap-cell">
+            <h3 data-i18n="cp_5_h">Near-Expiry &amp; GST/DL KYC</h3>
+            <p data-i18n="cp_5_p">Spot batches expiring within 90 days before write-offs, and collect missing GSTIN, Drug Licence photos, and shop GPS pins inside WhatsApp.</p>
+          </div>
+          <div class="cap-cell">
+            <h3 data-i18n="cp_6_h">Full Native ERP. 100% Private.</h3>
+            <p data-i18n="cp_6_p">Ready to move beyond legacy software? Run GST billing, purchases, batch stock, and ledgers directly on Ikai. Your party data stays strictly yours, never a marketplace.</p>
           </div>
         </div>
       </div>
@@ -1746,7 +1746,7 @@
         dl_h2: 'Run Ikai on your billing PC and phone.',
         dl_sub: 'One installer for your Windows counter PC, plus instant mobile and web access from anywhere.',
         dl_win_h: 'Windows Desktop App',
-        dl_win_p: 'All-in-one installer for your billing PC: Ikai Desktop workspace, 15-minute automatic Marg & Tally sync, and Ctrl+P WhatsApp bill printer.',
+        dl_win_p: 'All-in-one installer for your billing PC: Ikai Desktop workspace, automatic Marg & Tally sync, and Ctrl+P WhatsApp bill printer.',
         dl_win_btn: '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5L7.3 1.6v6H1v-5.1zm7.2-1L15 .5v7.1H8.2v-6.1zM1 8.4h6.3v6L1 13.5V8.4zm7.2 0H15v7.1l-6.8-1V8.4z"/></svg><span>Download for Windows</span>',
         dl_and_h: 'Android App',
         dl_and_p: 'Run your business from your pocket. Check today\'s collections, send party ledgers on WhatsApp, and track stock shortages anywhere.',
