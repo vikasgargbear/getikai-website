@@ -1297,8 +1297,8 @@
 
       <div class="nav-end">
         <select class="lang-select" id="lang-select" aria-label="Language" onchange="setLang(this.value, true)">
-          <option value="hi" selected>Hinglish</option>
-          <option value="en">English</option>
+          <option value="en" selected>English</option>
+          <option value="hi">Hinglish</option>
           <option value="hi-dev">हिन्दी</option>
         </select>
         <button type="button" class="btn btn-primary btn-sm" onclick="openTrialModal()" data-i18n="nav_cta">Try for free</button>
@@ -1353,7 +1353,7 @@
                 <span style="width:39px;"></span>
               </div>
               <div class="desktop-screen playing" id="hero-desk-screen" role="button" tabindex="0" aria-label="Play or pause desktop workflow demo" onclick="toggleVideoPlay(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleVideoPlay(this);}">
-                <video id="hero-desk-video" autoplay playsinline muted loop preload="auto" src="/videos/desk-collections-hi.mp4"></video>
+                <video id="hero-desk-video" autoplay playsinline muted loop preload="auto" src="/videos/desk-collections-en.mp4"></video>
                 <div class="phone-play"><div class="phone-play-btn">▶</div></div>
               </div>
             </div>
@@ -1704,7 +1704,7 @@
   <script>
     const SIGNUP_ENDPOINT = 'https://formsubmit.co/ajax/ikaisupport@gmail.com';
 
-    let lang = 'hi';
+    let lang = 'en';
     let billingCycle = 'annual';
     let activeStep = 0;
     let heroWorkflowIdx = 0;
@@ -2258,7 +2258,7 @@
     }
 
     function setLang(newLang, userPicked) {
-      if (!T[newLang]) newLang = 'hi';
+      if (!T[newLang]) newLang = 'en';
       lang = newLang;
       if (userPicked) { try { localStorage.setItem('ikai_lang_pref', lang); } catch (_) {} }
       document.documentElement.lang = lang === 'hi-dev' ? 'hi' : 'en';
@@ -2477,8 +2477,8 @@
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    let savedLang = 'hi';
-    try { savedLang = localStorage.getItem('ikai_lang_pref') || 'hi'; } catch (_) {}
+    let savedLang = 'en';
+    try { savedLang = localStorage.getItem('ikai_lang_pref') || 'en'; } catch (_) {}
     setLang(savedLang, false);
     setHeroWorkflow(0);
   </script>
