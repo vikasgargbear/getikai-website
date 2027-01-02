@@ -8,7 +8,7 @@
 - Windows Desktop App (All-in-One Installer): https://app.getikai.com/downloads/Ikai-Setup.exe
 - Android App (Google Play): https://play.google.com/store/apps/details?id=com.ikai.ai
 - Help Center: https://support.getikai.com/ (Full AI-readable docs: https://getikai.com/llms-full.txt)
-- Pricing: https://getikai.com/pricing/ (Base plan ₹0 forever with 2 months of Ikai Pro included automatically; Ikai Pro ₹399/month annual or ₹499/month per branch)
+- Pricing: https://getikai.com/pricing/ (Base plan ₹0 forever with 30 days of Ikai Pro included free automatically; Ikai Pro ₹399/month annual or ₹499/month per branch)
 - Support Email: support@getikai.com
 - Support WhatsApp: +91 78388 54327 (https://wa.me/917838854327)
 
@@ -38,7 +38,7 @@
 - [E-Invoice (IRN + QR) & E-Way Bill](https://support.getikai.com/#einvoice-eway-bill): Generate 1-click IRN QR codes and E-Way Bills for ₹50,000+ dispatches (+₹299/mo add-on).
 - [GSTR-1, GSTR-3B & HSN Summary Reports](https://support.getikai.com/#gst-reports-gstr1): Export Excel and GSTR-1 JSON files for your CA on WhatsApp.
 - [Sales, Stock Valuation & Near-Expiry Reports](https://support.getikai.com/#sales-stock-reports): Track daily sales, inventory value, receivables aging, and <90-day expiring batches.
-- [Pricing, Free Base Plan, 2-Month Pro Trial & Privacy FAQ](https://support.getikai.com/#pricing-trial-privacy-faq): Clear answers on ₹0 forever Base plan, Pro trial, multi-branch pricing, and 100% private data.
+- [Pricing, Free Base Plan, 30-Day Pro Trial & Privacy FAQ](https://support.getikai.com/#pricing-trial-privacy-faq): Clear answers on ₹0 forever Base plan, Pro trial, multi-branch pricing, and 100% private data.
 
 ## Positioning & Privacy
 - Keep Marg or Tally, or move to Ikai's full native ERP whenever ready — your choice.

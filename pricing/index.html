@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pricing | Ikai — Free Base Plan &amp; Ikai Pro</title>
-  <meta name="description" content="Compare Ikai Base (₹0 forever) and Ikai Pro (2 months included automatically, then ₹399/mo annual or ₹499/mo). One recovered expiry claim or overdue bill pays for the whole year.">
+  <meta name="description" content="Compare Ikai Base (₹0 forever) and Ikai Pro (30 days free included automatically, then ₹399/mo annual or ₹499/mo). One recovered expiry claim or overdue bill pays for the whole year.">
   <link rel="canonical" href="https://getikai.com/pricing/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/ikai-mark.svg">
@@ -407,8 +407,8 @@
   <section class="hero">
     <div class="wrap hero-row">
       <div>
-        <h1 data-i18n="h1">Free forever to start. 2 months of Pro included automatically.</h1>
-        <p data-i18n="sub">Start on Base (₹0 forever) with 2 full months of Ikai Pro unlocked on your real counter. Upgrade only when Ikai saves you money.</p>
+        <h1 data-i18n="h1">Free forever to start. 30 days of Pro free automatically.</h1>
+        <p data-i18n="sub">Start on Base (₹0 forever) with 30 days of Ikai Pro unlocked free on your real counter. Upgrade only when Ikai saves you money.</p>
       </div>
       <div class="billing-toggle" role="group" aria-label="Billing cycle">
         <button type="button" class="billing-btn" id="bill-monthly" onclick="setCycle('monthly')" data-i18n="bill_mo">Monthly</button>
@@ -449,13 +449,13 @@
           <div>
             <div class="tier-head">
               <span class="tier-title" data-i18n="pro_name">Ikai Pro</span>
-              <span class="badge pro" data-i18n="pro_badge">2 MONTHS INCLUDED AUTOMATICALLY</span>
+              <span class="badge pro" data-i18n="pro_badge">30 DAYS FREE INCLUDED</span>
             </div>
             <div class="price-line">
               <span class="price-num" id="pro-amt">₹399</span>
               <span class="price-unit" data-i18n="pro_unit">/ month</span>
             </div>
-            <p class="price-sub" id="pro-sub" data-i18n="pro_yr_sub">First 2 months included · Then ₹13/day billed annually (Save ₹1,200/yr)</p>
+            <p class="price-sub" id="pro-sub" data-i18n="pro_yr_sub">First 30 days free · Then ₹13/day billed annually (Save ₹1,200/yr)</p>
             <ul class="feat-list">
               <li data-i18n="p0"><strong>Everything in Base, plus:</strong></li>
               <li data-i18n="p1">Auto-sync Marg &amp; Tally (every 15 min)</li>
@@ -570,7 +570,7 @@
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px;font-size:12.5px;color:var(--muted);" data-i18n="foot_note">*₹399/month billed annually (₹4,788/year, save ₹1,200) or ₹499/month billed monthly per branch. First 2 months of Ikai Pro are included automatically. Replies inside WhatsApp's 24-hour window and Ctrl+P sharing are ₹0; business-initiated Meta WhatsApp broadcasts/templates and high-volume E-Invoice/E-Way API usage beyond standard fair-use limits are billed separately at actual Meta/GSP rates.</p>
+      <p style="margin-top:14px;font-size:12.5px;color:var(--muted);" data-i18n="foot_note">*₹399/month billed annually (₹4,788/year, save ₹1,200) or ₹499/month billed monthly per branch. First 30 days of Ikai Pro are included free automatically. Replies inside WhatsApp's 24-hour window and Ctrl+P sharing are ₹0; business-initiated Meta WhatsApp broadcasts/templates and high-volume E-Invoice/E-Way API usage beyond standard fair-use limits are billed separately at actual Meta/GSP rates.</p>
     </div>
   </section>
 
@@ -594,17 +594,17 @@
     const D = {
       en: {
         nav_how: 'How it works', nav_feat: 'Features', nav_price: 'Pricing', nav_sup: 'Support', nav_cta: 'Start free',
-        h1: 'Free forever to start. 2 months of Pro included automatically.',
-        sub: 'Start on Base (₹0 forever) with 2 full months of Ikai Pro unlocked on your real counter. Upgrade only when Ikai saves you money.',
+        h1: 'Free forever to start. 30 days of Pro free automatically.',
+        sub: 'Start on Base (₹0 forever) with 30 days of Ikai Pro unlocked free on your real counter. Upgrade only when Ikai saves you money.',
         bill_mo: 'Monthly', bill_yr: 'Annual', bill_save: 'Save 20%',
         base_name: 'Base Plan', base_badge: 'FREE FOREVER', base_unit: '/ forever',
         base_sub: 'No card · No expiry · Unlimited GST bills & party khata',
         b1: 'GST billing with Batch, Expiry & HSN', b2: 'Live stock & expiry tracking',
         b3: 'Party khata & PDF statements', b4: 'Ctrl+P WhatsApp bills (₹0 cost)',
         b5: '100% private data (Web & Android)',
-        pro_name: 'Ikai Pro', pro_badge: '2 MONTHS INCLUDED AUTOMATICALLY', pro_unit: '/ month',
-        pro_yr_sub: 'First 2 months included · Then ₹13/day billed annually (Save ₹1,200/yr)',
-        pro_mo_sub: 'First 2 months included · Then ₹16/day per branch (Cancel anytime)',
+        pro_name: 'Ikai Pro', pro_badge: '30 DAYS FREE INCLUDED', pro_unit: '/ month',
+        pro_yr_sub: 'First 30 days free · Then ₹13/day billed annually (Save ₹1,200/yr)',
+        pro_mo_sub: 'First 30 days free · Then ₹16/day per branch (Cancel anytime)',
         p0: '<strong>Everything in Base, plus:</strong>',
         p1: 'Auto-sync Marg & Tally (every 15 min)', p2: '1-click Marg to Tally GST matching',
         p3: 'Daily udhaar call list & WhatsApp nudges', p4: 'Expiry, dead-stock & rate-hike alerts',
@@ -631,27 +631,27 @@
         r12_t: 'WhatsApp GSTIN, Drug Licence & Shop GPS KYC', r12_d: 'Collect verified party documents inside WhatsApp in 30 seconds.',
         r13_t: '1-Click E-Invoice (IRN + QR) & E-Way Bill', r13_d: 'For bills above ₹50,000 or ₹5 Cr+ turnover firms.',
         opt_lbl: 'Optional',
-        foot_note: '*₹399/month billed annually (₹4,788/year, save ₹1,200) or ₹499/month billed monthly per branch. First 2 months of Ikai Pro are included automatically. Replies inside WhatsApp\'s 24-hour window and Ctrl+P sharing are ₹0; business-initiated Meta WhatsApp broadcasts/templates and high-volume E-Invoice/E-Way API usage beyond standard fair-use limits are billed separately at actual Meta/GSP rates.'
+        foot_note: '*₹399/month billed annually (₹4,788/year, save ₹1,200) or ₹499/month billed monthly per branch. First 30 days of Ikai Pro are included free automatically. Replies inside WhatsApp\'s 24-hour window and Ctrl+P sharing are ₹0; business-initiated Meta WhatsApp broadcasts/templates and high-volume E-Invoice/E-Way API usage beyond standard fair-use limits are billed separately at actual Meta/GSP rates.'
       },
       hi: {
         nav_how: 'Kaise shuru karein', nav_feat: 'Features', nav_price: 'Pricing', nav_sup: 'Support', nav_cta: 'Free shuru karein',
-        h1: 'Hamesha free shuru karein. 2 mahine ka Pro apne aap shamil hai.',
-        sub: 'Base plan (₹0 hamesha) par shuru karein, poore 2 mahine ka Ikai Pro apne aap unlocked milta hai. Paisa tabhi dein jab fayda dikhe.',
+        h1: 'Hamesha free shuru karein. 30 din ka Pro apne aap free shamil hai.',
+        sub: 'Base plan (₹0 hamesha) par shuru karein, poore 30 din ka Ikai Pro apne aap free unlocked milta hai. Paisa tabhi dein jab fayda dikhe.',
         bill_mo: 'Monthly', bill_yr: 'Annual', bill_save: '20% Bachat',
         base_name: 'Base Plan', base_badge: 'HAMESHA FREE', base_unit: '/ hamesha',
         base_sub: 'Koi card nahi · Koi expiry nahi · Unlimited GST bills & party khata',
         b1: 'Batch, Expiry & HSN ke saath GST billing', b2: 'Live stock aur expiry tracking',
         b3: 'Party khata aur PDF statements', b4: 'Ctrl+P WhatsApp bills (₹0 kharch)',
         b5: '100% private data (Web aur Android)',
-        pro_name: 'Ikai Pro', pro_badge: '2 MAHINE APNE AAP SHAMIL', pro_unit: '/ mahina',
-        pro_yr_sub: 'Pehle 2 mahine shamil · Phir ₹13/din salana (₹1,200/saal bachein)',
-        pro_mo_sub: 'Pehle 2 mahine shamil · Phir ₹16/din per branch (Kabhi bhi band karein)',
+        pro_name: 'Ikai Pro', pro_badge: '30 DIN FREE SHAMIL', pro_unit: '/ mahina',
+        pro_yr_sub: 'Pehle 30 din free · Phir ₹13/din salana (₹1,200/saal bachein)',
+        pro_mo_sub: 'Pehle 30 din free · Phir ₹16/din per branch (Kabhi bhi band karein)',
         p0: '<strong>Base ka sab kuch, plus:</strong>',
         p1: 'Marg & Tally auto-sync (har 15 min)', p2: '1-click Marg to Tally GST milan',
         p3: 'Daily udhaar call list & WhatsApp reminders', p4: 'Expiry, dead-stock & rate-hike alerts',
         p5: 'Near-expiry stock ke 1-click WhatsApp posters', p6: 'Staff logins + WhatsApp GSTIN/DL KYC',
         addon: '<strong>Optional Compliance Add-on (+₹299/mo):</strong> ₹50,000+ bills ke liye 1-click E-Way Bill aur ₹5 Cr+ firms ke liye E-Invoice (IRN + QR).',
-        cta: 'Free shuru karein (2 mahine Pro shamil) →',
+        cta: 'Free shuru karein (30 din Pro free) →',
         roi: '<strong>Ek expiry claim ya overdue bill se poore saal ki fees vasool.</strong> Marg ya Tally bina chhode chalaayein, koi card nahi, aur Base hamesha free rahega.',
         wa_q: 'WhatsApp par poochein →',
         cmp_h2: 'Poora feature comparison', cmp_sub: 'Saaf dekhein Base mein kya hamesha free hai aur Ikai Pro mein kya extra milta hai.',
@@ -672,27 +672,27 @@
         r12_t: 'WhatsApp par GSTIN, Drug Licence & Shop GPS', r12_d: '30 seconds mein WhatsApp par verified party documents lein.',
         r13_t: '1-Click E-Invoice (IRN + QR) & E-Way Bill', r13_d: '₹50,000+ bills ya ₹5 Cr+ turnover firms ke liye.',
         opt_lbl: 'Optional',
-        foot_note: '*₹399/mahina salana (₹4,788/saal, ₹1,200 bachat) ya ₹499/mahina monthly per branch. Pehle 2 mahine ka Ikai Pro apne aap shamil hai. 24-hour window mein replies aur Ctrl+P sharing ₹0 hain; business-initiated Meta WhatsApp broadcasts/templates aur high-volume E-Invoice/E-Way API usage actual Meta/GSP rates par alag se bill hota hai.'
+        foot_note: '*₹399/mahina salana (₹4,788/saal, ₹1,200 bachat) ya ₹499/mahina monthly per branch. Pehle 30 din ka Ikai Pro apne aap free shamil hai. 24-hour window mein replies aur Ctrl+P sharing ₹0 hain; business-initiated Meta WhatsApp broadcasts/templates aur high-volume E-Invoice/E-Way API usage actual Meta/GSP rates par alag se bill hota hai.'
       },
       'hi-dev': {
         nav_how: 'कैसे शुरू करें', nav_feat: 'सुविधाएँ', nav_price: 'कीमत', nav_sup: 'सपोर्ट', nav_cta: 'फ्री शुरू करें',
-        h1: 'हमेशा फ्री शुरू करें। 2 महीने का Pro अपने आप शामिल है।',
-        sub: 'Base प्लान (₹0 हमेशा) पर शुरू करें, पूरे 2 महीने का इकाई Pro अपने आप अनलॉक मिलता है। पैसे तभी दें जब फायदा दिखे।',
+        h1: 'हमेशा फ्री शुरू करें। 30 दिन का Pro अपने आप फ्री शामिल है।',
+        sub: 'Base प्लान (₹0 हमेशा) पर शुरू करें, पूरे 30 दिन का इकाई Pro अपने आप फ्री अनलॉक मिलता है। पैसे तभी दें जब फायदा दिखे।',
         bill_mo: 'मासिक', bill_yr: 'वार्षिक', bill_save: '20% बचत',
         base_name: 'Base प्लान', base_badge: 'हमेशा फ्री', base_unit: '/ हमेशा',
         base_sub: 'कोई कार्ड नहीं · कोई एक्सपायरी नहीं · अनलिमिटेड GST बिल और पार्टी खाता',
         b1: 'बैच, एक्सपायरी और HSN के साथ GST बिलिंग', b2: 'लाइव स्टॉक और एक्सपायरी ट्रैकिंग',
         b3: 'पार्टी खाता और PDF स्टेटमेंट्स', b4: 'Ctrl+P WhatsApp बिल (₹0 खर्च)',
         b5: '100% प्राइवेट डेटा (वेब और Android)',
-        pro_name: 'इकाई Pro', pro_badge: '2 महीने अपने आप शामिल', pro_unit: '/ माह',
-        pro_yr_sub: 'पहले 2 महीने शामिल · फिर ₹13/दिन सालाना (₹1,200/वर्ष बचत)',
-        pro_mo_sub: 'पहले 2 महीने शामिल · फिर ₹16/दिन प्रति ब्रांच (कभी भी बंद करें)',
+        pro_name: 'इकाई Pro', pro_badge: '30 दिन फ्री शामिल', pro_unit: '/ माह',
+        pro_yr_sub: 'पहले 30 दिन फ्री · फिर ₹13/दिन सालाना (₹1,200/वर्ष बचत)',
+        pro_mo_sub: 'पहले 30 दिन फ्री · फिर ₹16/दिन प्रति ब्रांच (कभी भी बंद करें)',
         p0: '<strong>Base की सभी सुविधाएँ, और साथ में:</strong>',
         p1: 'Marg & Tally ऑटो-सिंक (हर 15 मिनट)', p2: '1-क्लिक Marg से Tally GST मिलान',
         p3: 'रोज़ की उधार कॉल लिस्ट और WhatsApp रिमाइंडर', p4: 'एक्सपायरी, डेड-स्टॉक और रेट-हाइक अलर्ट',
         p5: 'नियर-एक्सपायरी स्टॉक के 1-क्लिक WhatsApp पोस्टर', p6: 'स्टाफ लॉगिन + WhatsApp GSTIN/DL KYC',
         addon: '<strong>वैकल्पिक ऐड-ऑन (+₹299/माह):</strong> ₹50,000+ बिलों के लिए 1-क्लिक ई-वे बिल और ₹5 करोड़+ फर्मों के लिए ई-इनवॉइस (IRN + QR)।',
-        cta: 'फ्री शुरू करें (2 महीने Pro शामिल) →',
+        cta: 'फ्री शुरू करें (30 दिन Pro फ्री) →',
         roi: '<strong>एक एक्सपायरी क्लेम या ओवरड्यू बिल से पूरे साल की फीस वसूल।</strong> Marg या Tally बिना छोड़े चलाएँ, कोई कार्ड नहीं, और Base हमेशा फ्री रहेगा।',
         wa_q: 'WhatsApp पर पूछें →',
         cmp_h2: 'पूरा फीचर तुलना', cmp_sub: 'साफ देखें Base में क्या हमेशा फ्री है और इकाई Pro में क्या अतिरिक्त मिलता है।',
@@ -713,7 +713,7 @@
         r12_t: 'WhatsApp पर GSTIN, ड्रग लाइसेंस और शॉप GPS', r12_d: '30 सेकंड में WhatsApp पर वेरिफाइड पार्टी डॉक्यूमेंट्स लें।',
         r13_t: '1-क्लिक ई-इनवॉइस (IRN + QR) और ई-वे बिल', r13_d: '₹50,000+ बिल या ₹5 करोड़+ टर्नओवर फर्मों के लिए।',
         opt_lbl: 'वैकल्पिक',
-        foot_note: '*₹399/माह सालाना (₹4,788/वर्ष, ₹1,200 बचत) या ₹499/माह मासिक प्रति ब्रांच। पहले 2 महीने का इकाई Pro अपने आप शामिल है। 24-घंटे की विंडो में रिप्लाई और Ctrl+P शेयरिंग ₹0 हैं; बिज़नेस-इनिशिएटेड Meta WhatsApp ब्रॉडकास्ट/टेम्पलेट और हाई-वॉल्यूम ई-इनवॉइस/ई-वे API उपयोग वास्तविक Meta/GSP दरों पर अलग से बिल होता है।'
+        foot_note: '*₹399/माह सालाना (₹4,788/वर्ष, ₹1,200 बचत) या ₹499/माह मासिक प्रति ब्रांच। पहले 30 दिन का इकाई Pro अपने आप फ्री शामिल है। 24-घंटे की विंडो में रिप्लाई और Ctrl+P शेयरिंग ₹0 हैं; बिज़नेस-इनिशिएटेड Meta WhatsApp ब्रॉडकास्ट/टेम्पलेट और हाई-वॉल्यूम ई-इनवॉइस/ई-वे API उपयोग वास्तविक Meta/GSP दरों पर अलग से बिल होता है।'
       }
     };
 
