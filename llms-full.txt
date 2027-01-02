@@ -4,7 +4,7 @@ Operated by Synapticks Technologies Private Limited (Gurugram, Haryana, India).
 Website: https://getikai.com/ | App: https://app.getikai.com/ | Help: https://support.getikai.com/ | Support: support@getikai.com
 
 ## Pricing & Trial
-- Base Plan: ₹0 forever (GST billing, stock, party khata, Ctrl+P WhatsApp bills). First 2 months of Ikai Pro are included automatically with zero card or lock-in.
+- Base Plan: ₹0 forever (GST billing, stock, party khata, Ctrl+P WhatsApp bills). First 30 days of Ikai Pro are included free automatically with zero card or lock-in.
 - Month 2 onwards: ₹16/day (₹499/month per branch), or 20% off on annual billing (₹13/day · ₹399/month · ₹4,788/year, saving ₹1,200/year).
 - Includes: Your own WhatsApp Business number setup, 15-minute automatic Marg & Tally sync, 1-click Marg to Tally reconciliation & Accountant PDF, Ctrl+P Print-to-WhatsApp bill printer (₹0), daily collections queue, WhatsApp text/photo order parsing, near-expiry (<90 days) alerts, and WhatsApp GST/DL/GPS KYC.
 
@@ -156,8 +156,8 @@ Tip: If a purchase bill is still pending, Ikai highlights the stock gap clearly 
 
 ## Frequently Asked Questions (FAQ)
 
-## Guide 24: Pricing, Free Base Plan, 2-Month Pro Trial & Data Privacy FAQ
+## Guide 24: Pricing, Free Base Plan, 30-Day Pro Trial & Data Privacy FAQ
 - Base Plan: ₹0 forever (no card, no expiry) — unlimited GST billing, batch stock, party khata, and Ctrl+P WhatsApp bills.
-- Ikai Pro Trial: 2 full months of Ikai Pro are unlocked automatically on signup (15-min Marg & Tally sync, 1-click Reconciliation, Collections queue, WhatsApp order parsing, Customer KYC).
-- After 2 months: Continue on Ikai Pro at ₹399/month (annual: ₹4,788/year, 20% off) or ₹499/month per branch, or stay on the Free Base Plan with zero lock-in. Optional E-Invoice & E-Way Bill add-on is +₹299/month.
+- Ikai Pro Trial: 30 days of Ikai Pro are unlocked free automatically on signup (15-min Marg & Tally sync, 1-click Reconciliation, Collections queue, WhatsApp order parsing, Customer KYC).
+- After 30 days: Continue on Ikai Pro at ₹399/month (annual: ₹4,788/year, 20% off) or ₹499/month per branch, or stay on the Free Base Plan with zero lock-in. Optional E-Invoice & E-Way Bill add-on is +₹299/month.
 - Data Privacy: 100% private. Ikai is never a B2B marketplace and never shares your buyers, rates, margins, or ledgers with anyone.

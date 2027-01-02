@@ -1683,6 +1683,10 @@
             <li><a href="https://app.getikai.com">Web Workspace</a></li>
             <li><a href="/integrations/marg/">Marg ERP</a></li>
             <li><a href="/integrations/tally/">TallyPrime</a></li>
+            <li><a href="/compare/marg-erp-alternative/">Marg ERP Alternative</a></li>
+            <li><a href="/compare/best-pharma-distributor-software-india/">Best Pharma Software India</a></li>
+            <li><a href="/guides/marg-to-tally-gst-reconciliation/">Marg to Tally GST Guide</a></li>
+            <li><a href="/partners/">Tech Partner Program</a></li>
           </ul>
         </div>
         <div class="foot-col">
@@ -1765,10 +1769,10 @@
         base_4: 'Ctrl+P WhatsApp bills (₹0 cost)',
         base_5: '100% private data (Web & Android)',
         base_cta: 'Start free with Base →',
-        pro_name: 'Ikai Pro', pro_badge: '2 MONTHS INCLUDED AUTOMATICALLY', pro_cta: 'Start for free →',
-        ph2_unit: '/ month', ph2_sub: 'First 2 months included · Then ₹16/day per branch',
+        pro_name: 'Ikai Pro', pro_badge: '30 DAYS FREE INCLUDED', pro_cta: 'Start for free →',
+        ph2_unit: '/ month', ph2_sub: 'First 30 days free · Then ₹16/day per branch',
         bill_mo: 'Monthly', bill_yr: 'Annual', bill_save: 'Save 20%',
-        ph2_yr_amt: '₹399', ph2_yr_sub: 'First 2 months included · Then ₹13/day billed annually',
+        ph2_yr_amt: '₹399', ph2_yr_sub: 'First 30 days free · Then ₹13/day billed annually',
         inc_1: '<strong>Everything in Base, plus:</strong>',
         inc_2: 'Auto-sync Marg & Tally (every 15 min)',
         inc_3: '1-click Marg to Tally GST matching',
@@ -1861,9 +1865,9 @@
         base_5: '100% private data (Web aur Android)',
         base_cta: 'Base ke saath free shuru karein →',
         pro_name: 'Ikai Pro', pro_badge: 'FREE TO TRY', pro_cta: 'Start for free →',
-        ph2_unit: '/ mahina', ph2_sub: 'Pehle 2 mahine shamil · Phir ₹16/din per branch',
+        ph2_unit: '/ mahina', ph2_sub: 'Pehle 30 din free · Phir ₹16/din per branch',
         bill_mo: 'Monthly', bill_yr: 'Annual', bill_save: '20% Bachat',
-        ph2_yr_amt: '₹399', ph2_yr_sub: 'Pehle 2 mahine shamil · Phir ₹13/din salana',
+        ph2_yr_amt: '₹399', ph2_yr_sub: 'Pehle 30 din free · Phir ₹13/din salana',
         inc_1: '<strong>Base ka sab kuch, plus:</strong>',
         inc_2: 'Marg & Tally auto-sync (har 15 min)',
         inc_3: '1-click Marg to Tally GST milan',
@@ -1956,9 +1960,9 @@
         base_5: '100% प्राइवेट डेटा (वेब और Android)',
         base_cta: 'Base के साथ फ्री शुरू करें →',
         pro_name: 'इकाई Pro', pro_badge: 'फ्री ट्राय करें', pro_cta: 'फ्री शुरू करें →',
-        ph2_unit: '/ माह', ph2_sub: 'पहले 2 महीने शामिल · फिर ₹16/दिन प्रति ब्रांच',
+        ph2_unit: '/ माह', ph2_sub: 'पहले 30 दिन फ्री · फिर ₹16/दिन प्रति ब्रांच',
         bill_mo: 'मासिक', bill_yr: 'वार्षिक', bill_save: '20% बचत',
-        ph2_yr_amt: '₹399', ph2_yr_sub: 'पहले 2 महीने शामिल · फिर ₹13/दिन सालाना',
+        ph2_yr_amt: '₹399', ph2_yr_sub: 'पहले 30 दिन फ्री · फिर ₹13/दिन सालाना',
         inc_1: '<strong>Base की सभी सुविधाएँ, और साथ में:</strong>',
         inc_2: 'Marg & Tally ऑटो-सिंक (हर 15 मिनट)',
         inc_3: '1-क्लिक Marg से Tally GST मिलान',
@@ -2295,10 +2299,10 @@
       if (amtEl && subEl) {
         if (billingCycle === 'annual') {
           amtEl.textContent = dict.ph2_yr_amt || '₹399';
-          subEl.textContent = dict.ph2_yr_sub || '₹0 for first 2 months · Then ₹13/day billed annually (Save ₹1,200/yr)';
+          subEl.textContent = dict.ph2_yr_sub || 'First 30 days free · Then ₹13/day billed annually (Save ₹1,200/yr)';
         } else {
           amtEl.textContent = '₹499';
-          subEl.textContent = dict.ph2_sub || '₹0 for first 2 months · Then ₹16/day per branch (Cancel anytime)';
+          subEl.textContent = dict.ph2_sub || 'First 30 days free · Then ₹16/day per branch (Cancel anytime)';
         }
       }
     }
@@ -2448,7 +2452,7 @@
 
       const target = detectDeviceTarget();
       const waText = encodeURIComponent(
-        'Hi Ikai Support, I just signed up for Ikai (Base free + 2 months Pro included).\nFirm: ' + (data.firm || '') +
+        'Hi Ikai Support, I just signed up for Ikai (Base free + 30 days Pro free).\nFirm: ' + (data.firm || '') +
         '\nName: ' + (data.name || '') + '\nCity: ' + (data.city || '') + '\nSoftware: ' + (payload.billing_software || '')
       );
       const ctaEl = document.getElementById(source === 'modal' ? 'modal-device-cta' : 'inline-device-cta');

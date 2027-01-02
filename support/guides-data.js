@@ -397,15 +397,15 @@ window.IKAI_GUIDES = [
   {
     id: 'pricing-trial-privacy-faq',
     category: 'FAQ',
-    title: 'Pricing, Free Base Plan, 2-Month Pro Trial & Data Privacy FAQ',
-    title_hi: 'Pricing, Free Base Plan, 2-Month Pro Trial aur Data Privacy FAQ',
-    summary: 'Answers on what stays ₹0 forever, how the 2-month Pro trial works, multi-branch pricing, and party data privacy.',
+    title: 'Pricing, Free Base Plan, 30-Day Pro Trial & Data Privacy FAQ',
+    title_hi: 'Pricing, Free Base Plan, 30-Day Pro Trial aur Data Privacy FAQ',
+    summary: 'Answers on what stays ₹0 forever, how the 30-day Pro trial works, multi-branch pricing, and party data privacy.',
     appHash: '#/home',
     keywords: ['pricing', 'price', 'free', 'base plan', 'pro', 'trial', 'privacy', 'private', 'data', 'safe', 'multi-branch', 'upgrade', 'faq', 'cost'],
     steps: [
       'Base Plan is ₹0 forever (no credit card, no expiry): includes unlimited GST billing, batch stock, party khata, and Ctrl+P WhatsApp bills.',
-      '2 Months of Ikai Pro are unlocked automatically when you sign up — including 15-min Marg & Tally sync, 1-click Reconciliation, Collections queue, WhatsApp order parsing, and Customer KYC.',
-      'After 2 months, continue on Ikai Pro for ₹399/month (billed annually at ₹4,788/year — 20% off) or ₹499/month per branch, or stay on the Free Base Plan with zero lock-in. Optional E-Invoice & E-Way Bill add-on is +₹299/month.',
+      '30 days of Ikai Pro are unlocked free automatically when you sign up — including 15-min Marg & Tally sync, 1-click Reconciliation, Collections queue, WhatsApp order parsing, and Customer KYC.',
+      'After 30 days, continue on Ikai Pro for ₹399/month (billed annually at ₹4,788/year — 20% off) or ₹499/month per branch, or stay on the Free Base Plan with zero lock-in. Optional E-Invoice & E-Way Bill add-on is +₹299/month.',
       '100% Private Data: Ikai is never a B2B marketplace. Your buyers, rates, margins, and ledgers are strictly yours and are never shared with any other distributor or third party.'
     ],
     tip: 'You can keep using Marg or Tally alongside Ikai via 15-minute sync, or switch to Ikai as your full native ERP whenever you are ready.'
